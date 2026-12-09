@@ -1,0 +1,390 @@
+[
+  {
+    "id": "usr_00000001",
+    "email": "aarav.patel@example.org",
+    "passwordHash": "$2b$10$synthetic.hash.placeholder",
+    "role": "creator",
+    "displayName": "Aarav Patel",
+    "avatarUrl": "/demo/avatars/ap.svg",
+    "createdAt": "2026-11-06T13:00:08.398Z",
+    "lastLoginAt": "2026-12-05T13:00:08.399Z"
+  },
+  {
+    "id": "usr_00000002",
+    "email": "zoya.khan@example.org",
+    "passwordHash": "$2b$10$synthetic.hash.placeholder",
+    "role": "creator",
+    "displayName": "Zoya Khan",
+    "avatarUrl": "/demo/avatars/zk.svg",
+    "createdAt": "2026-10-27T13:00:08.400Z",
+    "lastLoginAt": "2026-12-04T13:00:08.400Z"
+  },
+  {
+    "id": "usr_00000003",
+    "email": "raghav.sharma@example.com",
+    "passwordHash": "$2b$10$synthetic.hash.placeholder",
+    "role": "brand",
+    "displayName": "Raghav Sharma",
+    "avatarUrl": "/demo/avatars/rs.svg",
+    "createdAt": "2026-10-17T13:00:08.401Z",
+    "lastLoginAt": "2026-12-03T13:00:08.401Z"
+  },
+  {
+    "id": "usr_00000100",
+    "email": "sonal.shastri@example.com",
+    "passwordHash": "$2b$10$synthetic.hash.placeholder",
+    "role": "creator",
+    "displayName": "Sonal Shastri",
+    "avatarUrl": "/demo/avatars/ss.svg",
+    "createdAt": "2026-09-27T13:00:08.401Z",
+    "lastLoginAt": "2026-11-30T13:00:08.401Z"
+  },
+  {
+    "id": "usr_00000101",
+    "email": "manav.agarwal@example.org",
+    "passwordHash": "$2b$10$synthetic.hash.placeholder",
+    "role": "creator",
+    "displayName": "Manav Agarwal",
+    "avatarUrl": "/demo/avatars/ma.svg",
+    "createdAt": "2026-09-16T13:00:08.401Z",
+    "lastLoginAt": "2026-12-02T13:00:08.401Z"
+  },
+  {
+    "id": "usr_00000102",
+    "email": "amit.deshmukh@example.org",
+    "passwordHash": "$2b$10$synthetic.hash.placeholder",
+    "role": "creator",
+    "displayName": "Amit Deshmukh",
+    "avatarUrl": "/demo/avatars/ad.svg",
+    "createdAt": "2026-10-25T13:00:08.401Z",
+    "lastLoginAt": "2026-12-03T13:00:08.401Z"
+  },
+  {
+    "id": "usr_00000103",
+    "email": "raju.saji@example.org",
+    "passwordHash": "$2b$10$synthetic.hash.placeholder",
+    "role": "creator",
+    "displayName": "Raju Saji",
+    "avatarUrl": "/demo/avatars/rs.svg",
+    "createdAt": "2026-09-26T13:00:08.401Z",
+    "lastLoginAt": "2026-12-05T13:00:08.401Z"
+  },
+  {
+    "id": "usr_00000104",
+    "email": "shanaya.mandal@example.com",
+    "passwordHash": "$2b$10$synthetic.hash.placeholder",
+    "role": "creator",
+    "displayName": "Shanaya Mandal",
+    "avatarUrl": "/demo/avatars/sm.svg",
+    "createdAt": "2026-09-04T13:00:08.401Z",
+    "lastLoginAt": "2026-12-01T13:00:08.401Z"
+  },
+  {
+    "id": "usr_00000105",
+    "email": "siddhesh.deshpande@example.com",
+    "passwordHash": "$2b$10$synthetic.hash.placeholder",
+    "role": "creator",
+    "displayName": "Siddhesh Deshpande",
+    "avatarUrl": "/demo/avatars/sd.svg",
+    "createdAt": "2026-10-25T13:00:08.402Z",
+    "lastLoginAt": "2026-12-06T13:00:08.402Z"
+  },
+  {
+    "id": "usr_00000106",
+    "email": "rushabh.jadeja@example.com",
+    "passwordHash": "$2b$10$synthetic.hash.placeholder",
+    "role": "creator",
+    "displayName": "Rushabh Jadeja",
+    "avatarUrl": "/demo/avatars/rj.svg",
+    "createdAt": "2026-08-22T13:00:08.402Z",
+    "lastLoginAt": "2026-12-01T13:00:08.402Z"
+  },
+  {
+    "id": "usr_00000107",
+    "email": "rohan.roy@example.org",
+    "passwordHash": "$2b$10$synthetic.hash.placeholder",
+    "role": "creator",
+    "displayName": "Rohan Roy",
+    "avatarUrl": "/demo/avatars/rr.svg",
+    "createdAt": "2026-10-18T13:00:08.402Z",
+    "lastLoginAt": "2026-12-04T13:00:08.402Z"
+  },
+  {
+    "id": "usr_00000108",
+    "email": "darshan.doshi@example.com",
+    "passwordHash": "$2b$10$synthetic.hash.placeholder",
+    "role": "creator",
+    "displayName": "Darshan Doshi",
+    "avatarUrl": "/demo/avatars/dd.svg",
+    "createdAt": "2026-10-04T13:00:08.402Z",
+    "lastLoginAt": "2026-12-03T13:00:08.402Z"
+  },
+  {
+    "id": "usr_00000109",
+    "email": "madhav.kulkarni@example.com",
+    "passwordHash": "$2b$10$synthetic.hash.placeholder",
+    "role": "creator",
+    "displayName": "Madhav Kulkarni",
+    "avatarUrl": "/demo/avatars/mk.svg",
+    "createdAt": "2026-10-28T13:00:08.402Z",
+    "lastLoginAt": "2026-12-01T13:00:08.402Z"
+  },
+  {
+    "id": "usr_00000110",
+    "email": "madhavan.reddy@example.com",
+    "passwordHash": "$2b$10$synthetic.hash.placeholder",
+    "role": "creator",
+    "displayName": "Madhavan Reddy",
+    "avatarUrl": "/demo/avatars/mr.svg",
+    "createdAt": "2026-11-16T13:00:08.402Z",
+    "lastLoginAt": "2026-12-01T13:00:08.402Z"
+  },
+  {
+    "id": "usr_00000111",
+    "email": "bhavna.sisodia@example.com",
+    "passwordHash": "$2b$10$synthetic.hash.placeholder",
+    "role": "creator",
+    "displayName": "Bhavna Sisodia",
+    "avatarUrl": "/demo/avatars/bs.svg",
+    "createdAt": "2026-08-24T13:00:08.402Z",
+    "lastLoginAt": "2026-12-05T13:00:08.402Z"
+  },
+  {
+    "id": "usr_00000112",
+    "email": "rajinder.virdi@example.com",
+    "passwordHash": "$2b$10$synthetic.hash.placeholder",
+    "role": "creator",
+    "displayName": "Rajinder Virdi",
+    "avatarUrl": "/demo/avatars/rv.svg",
+    "createdAt": "2026-10-25T13:00:08.402Z",
+    "lastLoginAt": "2026-12-06T13:00:08.402Z"
+  },
+  {
+    "id": "usr_00000113",
+    "email": "aditi.naqvi@example.org",
+    "passwordHash": "$2b$10$synthetic.hash.placeholder",
+    "role": "creator",
+    "displayName": "Aditi Naqvi",
+    "avatarUrl": "/demo/avatars/an.svg",
+    "createdAt": "2026-08-27T13:00:08.402Z",
+    "lastLoginAt": "2026-12-02T13:00:08.402Z"
+  },
+  {
+    "id": "usr_00000114",
+    "email": "prajakta.salunkhe@example.com",
+    "passwordHash": "$2b$10$synthetic.hash.placeholder",
+    "role": "creator",
+    "displayName": "Prajakta Salunkhe",
+    "avatarUrl": "/demo/avatars/ps.svg",
+    "createdAt": "2026-08-25T13:00:08.402Z",
+    "lastLoginAt": "2026-12-06T13:00:08.402Z"
+  },
+  {
+    "id": "usr_00000115",
+    "email": "amrutha.saji@example.com",
+    "passwordHash": "$2b$10$synthetic.hash.placeholder",
+    "role": "creator",
+    "displayName": "Amrutha Saji",
+    "avatarUrl": "/demo/avatars/as.svg",
+    "createdAt": "2026-09-09T13:00:08.403Z",
+    "lastLoginAt": "2026-12-03T13:00:08.403Z"
+  },
+  {
+    "id": "usr_00000116",
+    "email": "avni.mandal@example.com",
+    "passwordHash": "$2b$10$synthetic.hash.placeholder",
+    "role": "creator",
+    "displayName": "Avni Mandal",
+    "avatarUrl": "/demo/avatars/am.svg",
+    "createdAt": "2026-11-24T13:00:08.403Z",
+    "lastLoginAt": "2026-12-03T13:00:08.403Z"
+  },
+  {
+    "id": "usr_00000117",
+    "email": "kunal.tilak@example.com",
+    "passwordHash": "$2b$10$synthetic.hash.placeholder",
+    "role": "creator",
+    "displayName": "Kunal Tilak",
+    "avatarUrl": "/demo/avatars/kt.svg",
+    "createdAt": "2026-09-19T13:00:08.403Z",
+    "lastLoginAt": "2026-12-03T13:00:08.403Z"
+  },
+  {
+    "id": "usr_00000118",
+    "email": "rishi.roy@example.org",
+    "passwordHash": "$2b$10$synthetic.hash.placeholder",
+    "role": "creator",
+    "displayName": "Rishi Roy",
+    "avatarUrl": "/demo/avatars/rr.svg",
+    "createdAt": "2026-11-03T13:00:08.403Z",
+    "lastLoginAt": "2026-12-04T13:00:08.403Z"
+  },
+  {
+    "id": "usr_00000119",
+    "email": "navjot.khosa@example.org",
+    "passwordHash": "$2b$10$synthetic.hash.placeholder",
+    "role": "creator",
+    "displayName": "Navjot Khosa",
+    "avatarUrl": "/demo/avatars/nk.svg",
+    "createdAt": "2026-10-30T13:00:08.403Z",
+    "lastLoginAt": "2026-12-03T13:00:08.403Z"
+  },
+  {
+    "id": "usr_00000120",
+    "email": "nisha.shinde@example.com",
+    "passwordHash": "$2b$10$synthetic.hash.placeholder",
+    "role": "creator",
+    "displayName": "Nisha Shinde",
+    "avatarUrl": "/demo/avatars/ns.svg",
+    "createdAt": "2026-09-02T13:00:08.403Z",
+    "lastLoginAt": "2026-12-04T13:00:08.403Z"
+  },
+  {
+    "id": "usr_00000121",
+    "email": "gayatri.joshi@example.com",
+    "passwordHash": "$2b$10$synthetic.hash.placeholder",
+    "role": "creator",
+    "displayName": "Gayatri Joshi",
+    "avatarUrl": "/demo/avatars/gj.svg",
+    "createdAt": "2026-11-26T13:00:08.403Z",
+    "lastLoginAt": "2026-12-04T13:00:08.403Z"
+  },
+  {
+    "id": "usr_00000122",
+    "email": "kavya.trivedi@example.org",
+    "passwordHash": "$2b$10$synthetic.hash.placeholder",
+    "role": "creator",
+    "displayName": "Kavya Trivedi",
+    "avatarUrl": "/demo/avatars/kt.svg",
+    "createdAt": "2026-08-31T13:00:08.403Z",
+    "lastLoginAt": "2026-12-04T13:00:08.403Z"
+  },
+  {
+    "id": "usr_00000123",
+    "email": "pranav.sharma@example.com",
+    "passwordHash": "$2b$10$synthetic.hash.placeholder",
+    "role": "creator",
+    "displayName": "Pranav Sharma",
+    "avatarUrl": "/demo/avatars/ps.svg",
+    "createdAt": "2026-10-15T13:00:08.403Z",
+    "lastLoginAt": "2026-12-01T13:00:08.403Z"
+  },
+  {
+    "id": "usr_00000124",
+    "email": "sumer.jadeja@example.org",
+    "passwordHash": "$2b$10$synthetic.hash.placeholder",
+    "role": "creator",
+    "displayName": "Sumer Jadeja",
+    "avatarUrl": "/demo/avatars/sj.svg",
+    "createdAt": "2026-11-19T13:00:08.403Z",
+    "lastLoginAt": "2026-12-03T13:00:08.403Z"
+  },
+  {
+    "id": "usr_00000200",
+    "email": "hello.neemtree_personal_care@example.org",
+    "passwordHash": "$2b$10$synthetic.hash.placeholder",
+    "role": "brand",
+    "displayName": "NeemTree Personal Care",
+    "createdAt": "2026-08-20T13:00:08.403Z",
+    "lastLoginAt": "2026-12-04T13:00:08.403Z"
+  },
+  {
+    "id": "usr_00000201",
+    "email": "hello.darjeeling_dreams@example.org",
+    "passwordHash": "$2b$10$synthetic.hash.placeholder",
+    "role": "brand",
+    "displayName": "Darjeeling Dreams",
+    "createdAt": "2026-10-30T13:00:08.403Z",
+    "lastLoginAt": "2026-12-03T13:00:08.403Z"
+  },
+  {
+    "id": "usr_00000202",
+    "email": "hello.kashi_crafts@example.org",
+    "passwordHash": "$2b$10$synthetic.hash.placeholder",
+    "role": "brand",
+    "displayName": "Kashi Crafts",
+    "createdAt": "2026-11-06T13:00:08.403Z",
+    "lastLoginAt": "2026-12-06T13:00:08.403Z"
+  },
+  {
+    "id": "usr_00000203",
+    "email": "hello.monsoon_threads@example.org",
+    "passwordHash": "$2b$10$synthetic.hash.placeholder",
+    "role": "brand",
+    "displayName": "Monsoon Threads",
+    "createdAt": "2026-11-04T13:00:08.403Z",
+    "lastLoginAt": "2026-12-01T13:00:08.403Z"
+  },
+  {
+    "id": "usr_00000204",
+    "email": "hello.spicetrail_foods@example.org",
+    "passwordHash": "$2b$10$synthetic.hash.placeholder",
+    "role": "brand",
+    "displayName": "SpiceTrail Foods",
+    "createdAt": "2026-09-14T13:00:08.403Z",
+    "lastLoginAt": "2026-11-30T13:00:08.403Z"
+  },
+  {
+    "id": "usr_00000205",
+    "email": "hello.saffron_skincare@example.org",
+    "passwordHash": "$2b$10$synthetic.hash.placeholder",
+    "role": "brand",
+    "displayName": "Saffron Skincare",
+    "createdAt": "2026-10-30T13:00:08.403Z",
+    "lastLoginAt": "2026-12-05T13:00:08.403Z"
+  },
+  {
+    "id": "usr_00000206",
+    "email": "hello.vividh_cosmetics@example.org",
+    "passwordHash": "$2b$10$synthetic.hash.placeholder",
+    "role": "brand",
+    "displayName": "Vividh Cosmetics",
+    "createdAt": "2026-10-28T13:00:08.403Z",
+    "lastLoginAt": "2026-12-05T13:00:08.403Z"
+  },
+  {
+    "id": "usr_00000207",
+    "email": "hello.rupeewise_fintech@example.org",
+    "passwordHash": "$2b$10$synthetic.hash.placeholder",
+    "role": "brand",
+    "displayName": "RupeeWise Fintech",
+    "createdAt": "2026-11-21T13:00:08.403Z",
+    "lastLoginAt": "2026-12-05T13:00:08.403Z"
+  },
+  {
+    "id": "usr_00000208",
+    "email": "hello.chai_tapri_co@example.org",
+    "passwordHash": "$2b$10$synthetic.hash.placeholder",
+    "role": "brand",
+    "displayName": "Chai Tapri Co.",
+    "createdAt": "2026-11-01T13:00:08.403Z",
+    "lastLoginAt": "2026-12-05T13:00:08.403Z"
+  },
+  {
+    "id": "usr_00000209",
+    "email": "hello.rupeewise_fintech@example.org",
+    "passwordHash": "$2b$10$synthetic.hash.placeholder",
+    "role": "brand",
+    "displayName": "RupeeWise Fintech",
+    "createdAt": "2026-08-23T13:00:08.403Z",
+    "lastLoginAt": "2026-12-02T13:00:08.403Z"
+  },
+  {
+    "id": "usr_00000210",
+    "email": "hello.assamleaf_teas@example.org",
+    "passwordHash": "$2b$10$synthetic.hash.placeholder",
+    "role": "brand",
+    "displayName": "AssamLeaf Teas",
+    "createdAt": "2026-11-08T13:00:08.403Z",
+    "lastLoginAt": "2026-12-04T13:00:08.403Z"
+  },
+  {
+    "id": "usr_00000211",
+    "email": "hello.northeast_weaves@example.org",
+    "passwordHash": "$2b$10$synthetic.hash.placeholder",
+    "role": "brand",
+    "displayName": "NorthEast Weaves",
+    "createdAt": "2026-11-27T13:00:08.403Z",
+    "lastLoginAt": "2026-12-01T13:00:08.403Z"
+  }
+]

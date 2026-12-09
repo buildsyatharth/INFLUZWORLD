@@ -1,0 +1,12 @@
+[
+  { "id": "pay_001", "assignmentId": "asg_005", "creatorInr": 36000, "editorInr": 12000, "platformInr": 12000, "status": "released" },
+  { "id": "pay_002", "assignmentId": "asg_006", "creatorInr": 33000, "editorInr": 11000, "platformInr": 11000, "status": "released" },
+  { "id": "pay_003", "assignmentId": "asg_011", "creatorInr": 33000, "editorInr": 11000, "platformInr": 11000, "status": "pending" },
+  { "id": "pay_004", "assignmentId": "asg_012", "creatorInr": 30000, "editorInr": 10000, "platformInr": 10000, "status": "pending" },
+  { "id": "pay_005", "assignmentId": "asg_017", "creatorInr": 24000, "editorInr": 8000, "platformInr": 8000, "status": "released" },
+  { "id": "pay_006", "assignmentId": "asg_018", "creatorInr": 22800, "editorInr": 7600, "platformInr": 7600, "status": "released" },
+  { "id": "pay_007", "assignmentId": "asg_023", "creatorInr": 25200, "editorInr": 8400, "platformInr": 8400, "status": "pending" },
+  { "id": "pay_008", "assignmentId": "asg_024", "creatorInr": 46800, "editorInr": 15600, "platformInr": 15600, "status": "pending" },
+  { "id": "pay_009", "assignmentId": "asg_029", "creatorInr": 13800, "editorInr": 4600, "platformInr": 4600, "status": "pending" },
+  { "id": "pay_010", "assignmentId": "asg_030", "creatorInr": 22800, "editorInr": 7600, "platformInr": 7600, "status": "released" }
+]
