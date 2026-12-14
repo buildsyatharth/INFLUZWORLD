@@ -1,0 +1,12 @@
+[
+  { "id": "le_001", "userId": "usr_001", "email": "alex@example.com", "role": "freelancer", "timestamp": "2026-04-01T08:00:00Z" },
+  { "id": "le_002", "userId": "usr_002", "email": "jordan@example.com", "role": "creator", "timestamp": "2026-04-01T09:00:00Z" },
+  { "id": "le_003", "userId": "usr_003", "email": "sam@example.com", "role": "brand", "timestamp": "2026-04-01T10:00:00Z" },
+  { "id": "le_004", "userId": "usr_001", "email": "alex@example.com", "role": "freelancer", "timestamp": "2026-04-02T08:30:00Z" },
+  { "id": "le_005", "userId": "usr_002", "email": "jordan@example.com", "role": "creator", "timestamp": "2026-04-02T09:30:00Z" },
+  { "id": "le_006", "userId": "usr_003", "email": "sam@example.com", "role": "brand", "timestamp": "2026-04-02T10:30:00Z" },
+  { "id": "le_007", "userId": "usr_004", "email": "maya@example.com", "role": "creator", "timestamp": "2026-04-03T08:00:00Z" },
+  { "id": "le_008", "userId": "usr_005", "email": "diego@example.com", "role": "freelancer", "timestamp": "2026-04-03T09:00:00Z" },
+  { "id": "le_009", "userId": "usr_006", "email": "zara@example.com", "role": "creator", "timestamp": "2026-04-03T10:00:00Z" },
+  { "id": "le_010", "userId": "usr_001", "email": "alex@example.com", "role": "freelancer", "timestamp": "2026-04-04T08:00:00Z" }
+]
