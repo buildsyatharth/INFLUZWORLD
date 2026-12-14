@@ -70,7 +70,6 @@ import {
   BrandProfileCreateInput,
   CampaignCreateInput,
   Platform,
-  CreatorAvailability,
 } from "@/lib/schemas"
 import {
   formatINR,
@@ -517,6 +516,7 @@ export function generateSeedData(rng?: SeededRNG): SeedData {
         companySize: brandProfile.companySize,
         monthlyBudgetBandInr: brandProfile.monthlyBudgetBandInr,
         website: brandProfile.website,
+        verified: brandProfile.verified,
         description: brandProfile.description ?? undefined,
       })
     }
@@ -670,6 +670,7 @@ export function generateSeedData(rng?: SeededRNG): SeedData {
       companySize: brandProfile.companySize,
       monthlyBudgetBandInr: brandProfile.monthlyBudgetBandInr,
       website: brandProfile.website,
+      verified: brandProfile.verified,
       description: brandProfile.description ?? undefined,
     })
   }

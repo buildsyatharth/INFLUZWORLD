@@ -38,7 +38,8 @@ export function useCreators(initialQuery: CreatorListQuery) {
   }, [load]);
 
   useEffect(() => {
-    void load(initialQuery);
+    const timer = setTimeout(() => void load(initialQuery), 0);
+    return () => clearTimeout(timer);
   }, [load, initialQuery]);
 
   return {

@@ -60,7 +60,7 @@ export default function DashboardPage() {
             <div className="w-12 h-12 bg-sapphire-600 rounded-xl flex items-center justify-center text-white mb-4 group-hover:bg-cyan transition-colors">
               <span className="text-2xl">B</span>
             </div>
-            <h3 className="font-display font-bold text-slate-900 dark:text-slate-100 mb-2">I'm a Brand</h3>
+            <h3 className="font-display font-bold text-slate-900 dark:text-slate-100 mb-2">I&apos;m a Brand</h3>
             <p className="text-sm text-slate-600 dark:text-slate-400 mb-4">Manage campaigns, view assignments, track payouts</p>
             <span className="text-xs font-medium text-sapphire-600 dark:text-sapphire-400 uppercase tracking-wider">→ Enter Brand Portal</span>
           </Link>
@@ -72,7 +72,7 @@ export default function DashboardPage() {
             <div className="w-12 h-12 bg-cyan-500 rounded-xl flex items-center justify-center text-white mb-4 group-hover:bg-cyan/80 transition-colors">
               <span className="text-2xl">C</span>
             </div>
-            <h3 className="font-display font-bold text-slate-900 dark:text-slate-100 mb-2">I'm a Creator</h3>
+            <h3 className="font-display font-bold text-slate-900 dark:text-slate-100 mb-2">I&apos;m a Creator</h3>
             <p className="text-sm text-slate-600 dark:text-slate-400 mb-4">Browse campaigns, apply, view active assignments</p>
             <span className="text-xs font-medium text-cyan-500 dark:text-cyan-400 uppercase tracking-wider">→ Enter Creator Portal</span>
           </Link>
@@ -84,7 +84,7 @@ export default function DashboardPage() {
             <div className="w-12 h-12 bg-amber-500 rounded-xl flex items-center justify-center text-white mb-4 group-hover:bg-amber-400 transition-colors">
               <span className="text-2xl">E</span>
             </div>
-            <h3 className="font-display font-bold text-slate-900 dark:text-slate-100 mb-2">I'm an Editor</h3>
+            <h3 className="font-display font-bold text-slate-900 dark:text-slate-100 mb-2">I&apos;m an Editor</h3>
             <p className="text-sm text-slate-600 dark:text-slate-400 mb-4">View editing jobs, manage assignments</p>
             <span className="text-xs font-medium text-amber-500 dark:text-amber-400 uppercase tracking-wider">→ Enter Editor Portal</span>
           </Link>

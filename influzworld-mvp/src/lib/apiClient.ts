@@ -5,7 +5,7 @@
  * This client throws ApiError on the error envelope so services/hooks stay synchronous in shape.
  */
 
-import type { ApiErrorBody, OkEnvelope } from "./schemas";
+import type { ApiErrorBody, ApiResponse, OkEnvelope } from "./schemas";
 
 export class ApiError extends Error {
   readonly ok = false;

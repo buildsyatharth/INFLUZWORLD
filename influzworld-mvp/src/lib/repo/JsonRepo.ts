@@ -17,7 +17,9 @@ export class JsonRepo<T extends { id: string }> implements Repo<T> {
 
   async list({ page, limit, filter = {} }: Parameters<Repo<T>["list"]>[0]) {
     const f = Object.entries(filter).filter(([, v]) => v !== undefined);
-    const all = this.rows.filter((r) => f.every(([k, v]) => String((r as any)[k]) === v));
+    const all = this.rows.filter((r) =>
+      f.every(([k, v]) => String((r as Record<string, unknown>)[k]) === v),
+    );
     return { items: all.slice((page - 1) * limit, page * limit), total: all.length };
   }
 

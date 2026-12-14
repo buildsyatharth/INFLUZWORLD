@@ -4,12 +4,21 @@ import Link from "next/link";
 import { useState, useEffect } from "react";
 import { api } from "@/services/apiClient";
 
+type CreatorRow = {
+  id: string;
+  handle: string;
+  niche?: string | null;
+  bio?: string | null;
+  ratingAvg?: number | null;
+  ratingCount?: number | null;
+};
+
 export default function CreatorsPage() {
-  const [creators, setCreators] = useState<any[]>([]);
+  const [creators, setCreators] = useState<CreatorRow[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    api<any[]>("/creators?limit=20")
+    api<CreatorRow[]>("/creators?limit=20")
       .then(({ data }) => {
         setCreators(data);
         setLoading(false);
@@ -49,7 +58,7 @@ export default function CreatorsPage() {
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {creators.map((creator: any) => (
+            {creators.map((creator) => (
               <div key={creator.id} className="rounded-2xl border border-slate-200 dark:border-[#242832] bg-white dark:bg-[#11131A] p-6 hover:border-sapphire/50 transition-colors">
                 <Link href={`/creators/${creator.id}`} className="block">
                   <div className="flex items-center gap-4 mb-4">

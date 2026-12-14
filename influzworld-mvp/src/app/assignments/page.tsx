@@ -4,12 +4,19 @@ import Link from "next/link";
 import { useState, useEffect } from "react";
 import { api } from "@/services/apiClient";
 
+type AssignmentRow = {
+  id: string;
+  status: string;
+  creatorId?: string | null;
+  budgetInr?: number | null;
+};
+
 export default function AssignmentsPage() {
-  const [assignments, setAssignments] = useState<any[]>([]);
+  const [assignments, setAssignments] = useState<AssignmentRow[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    api<any[]>("/assignments?limit=20")
+    api<AssignmentRow[]>("/assignments?limit=20")
       .then(({ data }) => {
         setAssignments(data);
         setLoading(false);
@@ -49,7 +56,7 @@ export default function AssignmentsPage() {
           </div>
         ) : (
           <div className="space-y-4">
-            {assignments.map((assignment: any) => (
+            {assignments.map((assignment) => (
               <div key={assignment.id} className="rounded-2xl border border-slate-200 dark:border-[#242832] bg-white dark:bg-[#11131A] p-6">
                 <div className="flex justify-between items-start mb-2">
                   <h3 className="font-semibold text-slate-900 dark:text-slate-100">Assignment #{assignment.id.slice(-4)}</h3>
@@ -59,7 +66,9 @@ export default function AssignmentsPage() {
                 </div>
                 <div className="flex items-center justify-between text-sm">
                   <span className="text-slate-600 dark:text-slate-400">{assignment.creatorId ?? "Creator"}</span>
-                  <span className="font-mono text-slate-400">₹{(assignment as any).budgetInr?.toLocaleString("en-IN") ?? "—"}</span>
+                  <span className="font-mono text-slate-400">
+                    ₹{assignment.budgetInr?.toLocaleString("en-IN") ?? "—"}
+                  </span>
                 </div>
               </div>
             ))}

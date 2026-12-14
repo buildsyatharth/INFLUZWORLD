@@ -16,8 +16,17 @@ export const GET = handle(async (req) => {
 export const POST = handle(async (req) => {
   const user = await requireRole(req, ["brand", "admin"]);
   const body = CampaignCreateSchema.parse(await req.json());
+  const { brief, ...rest } = body;
   const created = await repos.campaigns.create({
-    ...body, status: "draft", brandId: user.brandId ?? body.brandId,
-  } as any);
+    ...rest,
+    status: "draft",
+    brandId: user.brandId ?? body.brandId,
+    applicantsCount: 0,
+    createdAt: new Date().toISOString(),
+    followerRange: body.followerRange ?? { min: 5000, max: 500000 },
+    brief: brief
+      ? { ...brief, tone: brief.tone ?? "desi, Hinglish, energetic" }
+      : { objective: "", deliverables: [], hooks: [], tone: "desi, Hinglish, energetic" },
+  });
   return ok(created, undefined, 201);
 });

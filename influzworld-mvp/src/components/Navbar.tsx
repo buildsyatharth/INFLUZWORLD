@@ -11,7 +11,8 @@ export function Navbar() {
   const [user, setUser] = useState<UserProfile | null>(null);
 
   useEffect(() => {
-    setUser(getActiveUser());
+    const timer = setTimeout(() => setUser(getActiveUser()), 0);
+    return () => clearTimeout(timer);
   }, [pathname]);
 
   const handleLogout = () => {

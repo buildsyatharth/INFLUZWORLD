@@ -1,0 +1,90 @@
+[
+  {
+    "id": "rv_001",
+    "author": "NeemTree Personal Care",
+    "role": "Brand",
+    "comment": "Great work on the fashion shoot!",
+    "rating": 5,
+    "timestamp": "2026-04-05T10:00:00Z"
+  },
+  {
+    "id": "rv_002",
+    "author": "Zoya Khan",
+    "role": "Creator",
+    "comment": "Quick turnaround and professional.",
+    "rating": 4,
+    "timestamp": "2026-04-05T11:30:00Z"
+  },
+  {
+    "id": "rv_003",
+    "author": "Sneha Iyer",
+    "role": "Editor",
+    "comment": "Exceeded expectations.",
+    "rating": 5,
+    "timestamp": "2026-04-06T09:00:00Z"
+  },
+  {
+    "id": "rv_004",
+    "author": "Saffron Skincare",
+    "role": "Brand",
+    "comment": "Solid delivery on time.",
+    "rating": 4,
+    "timestamp": "2026-03-05T10:00:00Z"
+  },
+  {
+    "id": "rv_005",
+    "author": "Kabir Das",
+    "role": "Creator",
+    "comment": "Happy with the results.",
+    "rating": 5,
+    "timestamp": "2026-03-05T11:00:00Z"
+  },
+  {
+    "id": "rv_006",
+    "author": "Ira Desai",
+    "role": "Editor",
+    "comment": "Great creative direction.",
+    "rating": 4,
+    "timestamp": "2026-02-05T10:00:00Z"
+  },
+  {
+    "id": "rv_007",
+    "author": "Darjeeling Dreams",
+    "role": "Brand",
+    "comment": "Professional and timely.",
+    "rating": 5,
+    "timestamp": "2026-02-05T11:00:00Z"
+  },
+  {
+    "id": "rv_008",
+    "author": "Ananya Reddy",
+    "role": "Creator",
+    "comment": "Excellent work.",
+    "rating": 5,
+    "timestamp": "2026-05-10T10:00:00Z"
+  },
+  {
+    "id": "rv_009",
+    "author": "Aarav Patel",
+    "role": "Editor",
+    "comment": "Would work again.",
+    "rating": 4,
+    "timestamp": "2026-05-11T10:00:00Z"
+  },
+  {
+    "id": "rv_010",
+    "author": "Chai Tapri Co.",
+    "role": "Brand",
+    "comment": "Good communication.",
+    "rating": 4,
+    "timestamp": "2026-06-05T10:00:00Z"
+  },
+  {
+    "id": "rv_011",
+    "author": "Sneha Iyer",
+    "role": "Creator",
+    "comment": "Delivered on brief.",
+    "rating": 5,
+    "timestamp": "2026-02-07T10:00:00Z"
+  }
+]

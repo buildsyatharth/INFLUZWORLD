@@ -1,0 +1,197 @@
+[
+  {
+    "id": "brd_00000003",
+    "userId": "usr_00000003",
+    "companyName": "DesiWeave Threads",
+    "industry": "ethnic-wear",
+    "city": "Jaipur",
+    "companySize": "201-500",
+    "monthlyBudgetBandInr": {
+      "min": 400000,
+      "max": 900000
+    },
+    "website": "https://www.desiweave_threads.example.com",
+    "verified": true,
+    "description": "Handcrafted sarees and festive ethnic wear"
+  },
+  {
+    "id": "brd_00000100",
+    "userId": "usr_00000200",
+    "companyName": "NeemTree Personal Care",
+    "industry": "personal-care",
+    "city": "Ahmedabad",
+    "companySize": "201-500",
+    "monthlyBudgetBandInr": {
+      "min": 450000,
+      "max": 1000000
+    },
+    "website": "https://www.neemtree_personal_care.example.com",
+    "verified": false,
+    "description": "Neem-based soaps, shampoos and lotions"
+  },
+  {
+    "id": "brd_00000101",
+    "userId": "usr_00000201",
+    "companyName": "Darjeeling Dreams",
+    "industry": "beverage",
+    "city": "Darjeeling",
+    "companySize": "201-500",
+    "monthlyBudgetBandInr": {
+      "min": 300000,
+      "max": 700000
+    },
+    "website": "https://www.darjeeling_dreams.example.com",
+    "verified": false,
+    "description": "Darjeeling tea and hill station products"
+  },
+  {
+    "id": "brd_00000102",
+    "userId": "usr_00000202",
+    "companyName": "Kashi Crafts",
+    "industry": "art-craft",
+    "city": "Varanasi",
+    "companySize": "11-50",
+    "monthlyBudgetBandInr": {
+      "min": 150000,
+      "max": 400000
+    },
+    "website": "https://www.kashi_crafts.example.com",
+    "verified": false,
+    "description": "Brassware and wooden handicrafts"
+  },
+  {
+    "id": "brd_00000103",
+    "userId": "usr_00000203",
+    "companyName": "Monsoon Threads",
+    "industry": "fashion",
+    "city": "Goa",
+    "companySize": "1-10",
+    "monthlyBudgetBandInr": {
+      "min": 300000,
+      "max": 700000
+    },
+    "website": "https://www.monsoon_threads.example.com",
+    "verified": false,
+    "description": "Sustainable cotton and linen apparel"
+  },
+  {
+    "id": "brd_00000104",
+    "userId": "usr_00000204",
+    "companyName": "SpiceTrail Foods",
+    "industry": "food",
+    "city": "Kochi",
+    "companySize": "201-500",
+    "monthlyBudgetBandInr": {
+      "min": 400000,
+      "max": 900000
+    },
+    "website": "https://www.spicetrail_foods.example.com",
+    "verified": false,
+    "description": "Kerala spices and ready-to-cook masalas"
+  },
+  {
+    "id": "brd_00000105",
+    "userId": "usr_00000205",
+    "companyName": "Saffron Skincare",
+    "industry": "beauty",
+    "city": "Srinagar",
+    "companySize": "51-200",
+    "monthlyBudgetBandInr": {
+      "min": 400000,
+      "max": 900000
+    },
+    "website": "https://www.saffron_skincare.example.com",
+    "verified": false,
+    "description": "Kashmiri saffron skincare products"
+  },
+  {
+    "id": "brd_00000106",
+    "userId": "usr_00000206",
+    "companyName": "Vividh Cosmetics",
+    "industry": "beauty",
+    "city": "Bengaluru",
+    "companySize": "51-200",
+    "monthlyBudgetBandInr": {
+      "min": 500000,
+      "max": 1100000
+    },
+    "website": "https://www.vividh_cosmetics.example.com",
+    "verified": false,
+    "description": "Indian skin-tone cosmetics and skincare"
+  },
+  {
+    "id": "brd_00000107",
+    "userId": "usr_00000207",
+    "companyName": "RupeeWise Fintech",
+    "industry": "fintech",
+    "city": "Mumbai",
+    "companySize": "11-50",
+    "monthlyBudgetBandInr": {
+      "min": 1000000,
+      "max": 2500000
+    },
+    "website": "https://www.rupeewise_fintech.example.com",
+    "verified": true,
+    "description": "Personal finance and investment app"
+  },
+  {
+    "id": "brd_00000108",
+    "userId": "usr_00000208",
+    "companyName": "Chai Tapri Co.",
+    "industry": "beverage",
+    "city": "Mumbai",
+    "companySize": "1-10",
+    "monthlyBudgetBandInr": {
+      "min": 300000,
+      "max": 800000
+    },
+    "website": "https://www.chai_tapri_co.example.com",
+    "verified": false,
+    "description": "Bottled masala chai and regional tea blends"
+  },
+  {
+    "id": "brd_00000109",
+    "userId": "usr_00000209",
+    "companyName": "RupeeWise Fintech",
+    "industry": "fintech",
+    "city": "Mumbai",
+    "companySize": "201-500",
+    "monthlyBudgetBandInr": {
+      "min": 1000000,
+      "max": 2500000
+    },
+    "website": "https://www.rupeewise_fintech.example.com",
+    "verified": true,
+    "description": "Personal finance and investment app"
+  },
+  {
+    "id": "brd_00000110",
+    "userId": "usr_00000210",
+    "companyName": "AssamLeaf Teas",
+    "industry": "beverage",
+    "city": "Guwahati",
+    "companySize": "201-500",
+    "monthlyBudgetBandInr": {
+      "min": 300000,
+      "max": 700000
+    },
+    "website": "https://www.assamleaf_teas.example.com",
+    "verified": false,
+    "description": "Assam tea and specialty blends"
+  },
+  {
+    "id": "brd_00000111",
+    "userId": "usr_00000211",
+    "companyName": "NorthEast Weaves",
+    "industry": "ethnic-wear",
+    "city": "Shillong",
+    "companySize": "11-50",
+    "monthlyBudgetBandInr": {
+      "min": 250000,
+      "max": 600000
+    },
+    "website": "https://www.northeast_weaves.example.com",
+    "verified": false,
+    "description": "Traditional Northeast tribal textiles"
+  }
+]

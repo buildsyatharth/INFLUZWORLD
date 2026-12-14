@@ -5,12 +5,19 @@ import { useAuth } from "@/context/AuthContext";
 import { useState, useEffect } from "react";
 import { api } from "@/services/apiClient";
 
+type CampaignRow = {
+  id: string;
+  title: string;
+  status: string;
+  objective: string;
+};
+
 export default function BrandDashboard() {
   const { user } = useAuth();
-  const [campaigns, setCampaigns] = useState<any[]>([]);
+  const [campaigns, setCampaigns] = useState<CampaignRow[]>([]);
 
   useEffect(() => {
-    api<any[]>("/campaigns?status=open").then(({ data }) => setCampaigns(data)).catch(() => {});
+    api<CampaignRow[]>("/campaigns?status=open").then(({ data }) => setCampaigns(data)).catch(() => {});
   }, []);
 
   return (
@@ -59,7 +66,7 @@ export default function BrandDashboard() {
               Campaigns
             </h2>
             <div className="space-y-3">
-              {campaigns.map((campaign: any) => (
+              {campaigns.map((campaign) => (
                 <div key={campaign.id} className="p-3 rounded-xl border border-slate-200/50 dark:border-[#242832]/50 hover:border-sapphire/50 transition-colors">
                   <Link href={`/campaigns/${campaign.id}`} className="block">
                     <div className="flex justify-between items-start mb-2">

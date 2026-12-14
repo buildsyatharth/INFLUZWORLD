@@ -17,6 +17,6 @@ export const GET = handle(async (req) => {
 export const POST = handle(async (req) => {
   const user = await requireRole(req, ["brand", "admin"]);
   const body = await req.json();
-  const created = await repos.assignments.create({ ...body, brandId: user.brandId } as any);
+  const created = await repos.assignments.create({ ...body, brandId: user.brandId });
   return ok(created, undefined, 201);
 });

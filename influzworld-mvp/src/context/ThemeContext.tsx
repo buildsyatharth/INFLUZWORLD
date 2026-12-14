@@ -13,8 +13,11 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const stored = localStorage.getItem("iw-theme") as Theme | null;
-    if (stored) setTheme(stored);
+    const timer = stored ? setTimeout(() => setTheme(stored), 0) : null;
     document.documentElement.classList.toggle("dark", theme === "dark");
+    return () => {
+      if (timer) clearTimeout(timer);
+    };
   }, [theme]);
 
   const toggleTheme = useCallback(() => {

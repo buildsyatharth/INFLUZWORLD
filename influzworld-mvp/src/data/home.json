@@ -1,0 +1,260 @@
+{
+  "hero": {
+    "eyebrow": "WHERE CREATORS MEET CRAFT",
+    "headlineLine1": "MEET",
+    "accentPhrases": [
+      "Speed",
+      "Craft",
+      "Clarity",
+      "Trust"
+    ],
+    "subtext": "India's marketplace connecting creators, vetted editors and brands — 48-hour managed edits, escrow-backed payouts and GST/TDS-compliant invoicing at every step.",
+    "cta": {
+      "label": "Discover briefs",
+      "to": "/campaigns"
+    },
+    "poster": "/home/hero-poster.webp"
+  },
+  "nav": [
+    {
+      "label": "Creators",
+      "to": "/creators"
+    },
+    {
+      "label": "Editors",
+      "to": "#editors"
+    },
+    {
+      "label": "Brands",
+      "to": "#brands"
+    },
+    {
+      "label": "How it works",
+      "to": "#how-it-works"
+    },
+    {
+      "label": "About",
+      "to": "#about"
+    }
+  ],
+  "menu": [
+    {
+      "label": "Creators",
+      "to": "/creators"
+    },
+    {
+      "label": "Editors",
+      "to": "#editors"
+    },
+    {
+      "label": "Brands",
+      "to": "#brands"
+    },
+    {
+      "label": "How it works",
+      "to": "#how-it-works"
+    },
+    {
+      "label": "About",
+      "to": "#about"
+    }
+  ],
+  "valueProps": [
+    {
+      "title": "48-hour managed edit",
+      "description": "Raw footage to final cut in 48 hours, with timestamped review loops and vetted editors."
+    },
+    {
+      "title": "Escrow-backed payouts",
+      "description": "Brand funds are held in escrow and released only when the final cut is approved."
+    },
+    {
+      "title": "GST/TDS-compliant invoicing",
+      "description": "Every payout comes with GST/TDS-compliant invoices for Indian brands and creators."
+    }
+  ],
+  "howItWorks": {
+    "steps": [
+      {
+        "num": "01",
+        "title": "Upload",
+        "text": "Raw footage and briefs land in your secure cloud vault."
+      },
+      {
+        "num": "02",
+        "title": "Edit",
+        "text": "Vetted editors cut within 48 hours with timestamped review loops."
+      },
+      {
+        "num": "03",
+        "title": "Approve",
+        "text": "Frame-accurate notes, then final delivery."
+      }
+    ],
+    "trust": [
+      "48-HOUR TURNAROUND",
+      "VETTED EDITORS",
+      "TIMESTAMPED REVIEWS",
+      "SECURE VAULT"
+    ]
+  },
+  "audiencePanels": [
+    {
+      "title": "For creators",
+      "body": "Briefs that fit your voice, not an algorithm. Micro-creators with 10K to 100K followers are welcome here.",
+      "cta": {
+        "label": "Start creating",
+        "to": "/creators"
+      }
+    },
+    {
+      "title": "For editors",
+      "body": "48-hour managed edit slots, escrow-backed payouts and GST/TDS-compliant invoicing.",
+      "cta": {
+        "label": "Join the bench",
+        "to": "#editors"
+      }
+    },
+    {
+      "title": "For brands",
+      "body": "Campaigns with vetted editors, timestamped review loops and ₹-transparent budgets.",
+      "cta": {
+        "label": "Post a brief",
+        "to": "/campaigns"
+      }
+    },
+    {
+      "title": "For agencies",
+      "body": "White-label production pipelines for multi-city creator campaigns.",
+      "cta": {
+        "label": "Talk to us",
+        "to": "#about"
+      }
+    }
+  ],
+  "statsBand": [
+    {
+      "label": "Creators",
+      "value": "27"
+    },
+    {
+      "label": "Editors",
+      "value": "8"
+    },
+    {
+      "label": "Brands",
+      "value": "13"
+    },
+    {
+      "label": "Open campaigns",
+      "value": "5"
+    }
+  ],
+  "closingCta": {
+    "title": "Begin your story.",
+    "accent": "— Join creators, editors and brands on Influzworld.",
+    "button": {
+      "label": "Join Influzworld",
+      "to": "/signup"
+    },
+    "bg": "/home/design-workspace.webp"
+  },
+  "newsletter": {
+    "headline": "New briefs every week.",
+    "body": "Subscribe for editorial notes, open commissions and platform updates.",
+    "button": {
+      "label": "Subscribe",
+      "to": "#newsletter"
+    }
+  },
+  "footer": {
+    "tagline": "New briefs every week. Subscribe for editorial notes.",
+    "copyright": "© 2026 Influzworld. All rights reserved.",
+    "columns": [
+      {
+        "heading": "Platform",
+        "links": [
+          {
+            "label": "Browse",
+            "to": "/"
+          },
+          {
+            "label": "Create",
+            "to": "/signup"
+          },
+          {
+            "label": "Briefs",
+            "to": "/campaigns"
+          },
+          {
+            "label": "Talents",
+            "to": "/campaigns"
+          }
+        ]
+      },
+      {
+        "heading": "Company",
+        "links": [
+          {
+            "label": "About",
+            "to": "/"
+          },
+          {
+            "label": "Journal",
+            "to": "#journal"
+          },
+          {
+            "label": "Careers",
+            "to": "/"
+          },
+          {
+            "label": "Press",
+            "to": "/"
+          }
+        ]
+      },
+      {
+        "heading": "Support",
+        "links": [
+          {
+            "label": "Help center",
+            "to": "/"
+          },
+          {
+            "label": "Contact us",
+            "to": "/"
+          },
+          {
+            "label": "Terms of service",
+            "to": "/"
+          },
+          {
+            "label": "Privacy policy",
+            "to": "/"
+          }
+        ]
+      },
+      {
+        "heading": "Legal",
+        "links": [
+          {
+            "label": "Copyright",
+            "to": "/"
+          },
+          {
+            "label": "Licensing",
+            "to": "/"
+          },
+          {
+            "label": "Community guidelines",
+            "to": "/"
+          },
+          {
+            "label": "Status",
+            "to": "/"
+          }
+        ]
+      }
+    ]
+  }
+}

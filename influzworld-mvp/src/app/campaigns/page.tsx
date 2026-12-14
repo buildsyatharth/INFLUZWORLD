@@ -1,21 +1,9 @@
-'use client';
-
 import Link from "next/link";
-import { useState, useEffect } from "react";
-import { api } from "@/services/apiClient";
+import { getCampaigns } from "@/lib/data";
+import type { Campaign } from "@/types/campaigns";
 
 export default function CampaignsPage() {
-  const [campaigns, setCampaigns] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    api<any[]>("/campaigns?status=open")
-      .then(({ data }) => {
-        setCampaigns(data);
-        setLoading(false);
-      })
-      .catch(() => setLoading(false));
-  }, []);
+  const campaigns = getCampaigns().filter((campaign) => campaign.status === "open");
 
   return (
     <div className="min-h-screen bg-white dark:bg-[#0A0B0F] text-slate-900 dark:text-slate-100 transition-colors duration-300 flex flex-col">
@@ -43,38 +31,32 @@ export default function CampaignsPage() {
           </p>
         </div>
 
-        {loading ? (
-          <div className="text-center py-20">
-            <div className="w-10 h-10 rounded-full bg-sapphire-600 flex items-center justify-center text-[10px] font-bold text-white animate-spin mx-auto">IW</div>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {campaigns.map((campaign: any) => (
-              <div key={campaign.id} className="rounded-2xl border border-slate-200 dark:border-[#242832] bg-white dark:bg-[#11131A] p-6 hover:border-sapphire/50 transition-colors">
-                <Link href={`/campaigns/${campaign.id}`} className="block">
-                  <div className="flex justify-between items-start mb-2">
-                    <h3 className="font-semibold text-slate-900 dark:text-slate-100 group-hover:text-sapphire-600 dark:group-hover:text-sapphire-400 transition-colors">
-                      {campaign.title}
-                    </h3>
-                    <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-sapphire/10 text-sapphire-600">
-                      {campaign.status}
-                    </span>
-                  </div>
-                  <p className="text-sm text-slate-600 dark:text-slate-400 mb-3 line-clamp-2">{campaign.objective}</p>
-                  <div className="flex items-center justify-between text-xs text-slate-400">
-                    <span>₹{(campaign as any).budgetInr?.toLocaleString("en-IN") ?? "—"}</span>
-                    <span>{campaign.niche}</span>
-                  </div>
-                </Link>
-              </div>
-            ))}
-            {campaigns.length === 0 && (
-              <div className="col-span-3 py-20 text-center text-slate-400">
-                No campaigns available.
-              </div>
-            )}
-          </div>
-        )}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {campaigns.map((campaign: Campaign) => (
+            <div key={campaign.id} className="rounded-2xl border border-slate-200 dark:border-[#242832] bg-white dark:bg-[#11131A] p-6 hover:border-sapphire/50 transition-colors">
+              <Link href={`/campaigns/${campaign.id}`} className="block">
+                <div className="flex justify-between items-start mb-2">
+                  <h3 className="font-semibold text-slate-900 dark:text-slate-100 group-hover:text-sapphire-600 dark:group-hover:text-sapphire-400 transition-colors">
+                    {campaign.title}
+                  </h3>
+                  <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-sapphire/10 text-sapphire-600">
+                    {campaign.status}
+                  </span>
+                </div>
+                <p className="text-sm text-slate-600 dark:text-slate-400 mb-3 line-clamp-2">{campaign.objective}</p>
+                <div className="flex items-center justify-between text-xs text-slate-400">
+                  <span>₹{campaign.budgetInr.toLocaleString("en-IN")}</span>
+                  <span>{campaign.niche}</span>
+                </div>
+              </Link>
+            </div>
+          ))}
+          {campaigns.length === 0 && (
+            <div className="col-span-3 py-20 text-center text-slate-400">
+              No campaigns available.
+            </div>
+          )}
+        </div>
       </main>
     </div>
   );

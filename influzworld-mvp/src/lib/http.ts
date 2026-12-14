@@ -25,14 +25,19 @@ export class HttpError extends Error {
   }
 }
 
-type Handler = (req: Request, ctx: any) => Promise<Response>;
+type Handler = (req: Request, ctx: unknown) => Promise<Response>;
 export const handle = (fn: Handler): Handler => async (req, ctx) => {
   try {
     return await fn(req, ctx);
   } catch (e) {
     if (e instanceof ZodError)
-      return fail(400, "VALIDATION", "Invalid request", e.flatten().fieldErrors as any);
-    if (e instanceof HttpError) return fail(e.status, e.code as string, e.message);
+      return fail(
+        400,
+        "VALIDATION",
+        "Invalid request",
+        e.flatten().fieldErrors as Record<string, string[]>,
+      );
+    if (e instanceof HttpError) return fail(e.status, e.code as unknown as string, e.message);
     console.error(e);
     return fail(500, "INTERNAL", "Something went wrong");
   }

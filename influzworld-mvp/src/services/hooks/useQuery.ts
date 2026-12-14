@@ -9,7 +9,10 @@ export function useQuery<T>(fn: () => Promise<{ data: T; meta?: Meta }>, deps: u
     set((s) => ({ ...s, loading: true, error: undefined }));
     fn().then((r) => set({ data: r.data, meta: r.meta, loading: false }))
         .catch((error) => set({ error, loading: false }));
-  }, deps);
-  useEffect(run, [run]);
+  }, [deps]);
+  useEffect(() => {
+    const timer = setTimeout(run, 0);
+    return () => clearTimeout(timer);
+  }, [run]);
   return { ...state, refetch: run };
 }

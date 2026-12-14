@@ -183,6 +183,15 @@ export const PageQuery = z.object({
 });
 export type PageQueryInput = z.infer<typeof PageQuery>;
 
+export const CreatorListQuery = PageQuery.extend({
+  category: z.string().optional(),
+  availableOnly: z.boolean().optional(),
+});
+export type CreatorListQuery = z.infer<typeof CreatorListQuery>;
+
+export const BrandProfileCreateSchema = BrandProfileSchema.omit({ id: true });
+export type BrandProfileCreateInput = z.infer<typeof BrandProfileCreateSchema>;
+
 export const ApiMetaSchema = z.object({
   page: z.number().int().positive(),
   pageSize: z.number().int().positive(),
