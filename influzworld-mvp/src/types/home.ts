@@ -54,6 +54,19 @@ export const NewsletterSchema = z.object({
 });
 export type Newsletter = z.infer<typeof NewsletterSchema>;
 
+export const TalentTabSchema = z.object({
+  label: z.string().min(1),
+  value: z.enum(["creators", "editors"]),
+});
+export type TalentTab = z.infer<typeof TalentTabSchema>;
+
+export const CreatorsSectionSchema = z.object({
+  title: z.string().min(1),
+  subline: z.string().min(1),
+  tabs: z.array(TalentTabSchema).min(1),
+});
+export type CreatorsSection = z.infer<typeof CreatorsSectionSchema>;
+
 export const FooterColumnSchema = z.object({
   heading: z.string().min(1),
   links: z.array(LinkSchema).min(1),
@@ -87,6 +100,7 @@ export const HomeDataSchema = z.object({
   statsBand: z.array(StatBandItemSchema).min(1),
   closingCta: ClosingCtaSchema,
   newsletter: NewsletterSchema,
+  creators: CreatorsSectionSchema,
   footer: FooterSchema,
 });
 export type HomeData = z.infer<typeof HomeDataSchema>;

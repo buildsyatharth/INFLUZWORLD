@@ -122,58 +122,6 @@ const homeContent = {
     line: 'Great work starts with a clear brief.',
   },
 
-  talent: {
-    title: 'Craft by discipline.',
-    accent: '— Portraits from cities we work in.',
-    items: [
-      {
-        id: 't1',
-        name: 'Aarav Desai',
-        city: 'Ahmedabad',
-        specialty: '2D character animation for regional brands',
-        category: 'Animators',
-        image: '/home/talent-1.webp',
-        to: '/signup',
-      },
-      {
-        id: 't2',
-        name: 'Ishaan Rao',
-        city: 'Bengaluru',
-        specialty: 'Brand identity & packaging for FMCG',
-        category: 'Graphic Designers',
-        image: '/home/talent-2.webp',
-        to: '/signup',
-      },
-      {
-        id: 't3',
-        name: 'Zoya Khan',
-        city: 'Mumbai',
-        specialty: 'Mobile-first fintech interfaces',
-        category: 'UI/UX Designers',
-        image: '/home/talent-3.webp',
-        to: '/signup',
-      },
-      {
-        id: 't4',
-        name: 'Kabir Singh',
-        city: 'Delhi',
-        specialty: 'Short-form editorial & reel storytelling',
-        category: 'Video Editors',
-        image: '/home/talent-4.webp',
-        to: '/signup',
-      },
-      {
-        id: 't5',
-        name: 'Meera Nair',
-        city: 'Kochi',
-        specialty: 'Travel & food storytelling in Malayalam',
-        category: 'Creators',
-        image: '/home/talent-5.webp',
-        to: '/signup',
-      },
-    ],
-  },
-
   journal: {
     title: 'From the journal.',
     accent: '— Editorial notes, in no particular order.',

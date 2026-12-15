@@ -2,6 +2,15 @@
 // Derived from src/data/demo/creators.json, joined with src/data/demo/users.json for names.
 import { z } from "zod";
 
+export const TalentRoleSchema = z.enum([
+  "Content Creator",
+  "Video Editor",
+  "Graphic Designer",
+  "UI/UX Designer",
+  "Animator",
+]);
+export type TalentRole = z.infer<typeof TalentRoleSchema>;
+
 export const CreatorPriceBandSchema = z
   .object({
     min: z.number().int().nonnegative(),
@@ -24,6 +33,9 @@ export const CreatorSchema = z.object({
   priceBandInr: CreatorPriceBandSchema,
   availability: z.enum(["available", "busy"]),
   verified: z.boolean(),
+  role: TalentRoleSchema,
+  languages: z.array(z.string().min(1)).min(1),
+  skills: z.array(z.string().min(1)).min(1),
   bio: z.string().max(500).optional().nullable(),
   joinedAt: z.string().datetime(),
   avatarUrl: z.string().optional().nullable(),

@@ -78,9 +78,52 @@ function writeJson(name, value) {
 }
 
 // ---------------------------------------------------------------------------
+// Derived talent fields (kept deterministic so slug, photo, role and city stay
+// consistent across builds).
+// ---------------------------------------------------------------------------
+const TALENT_ROLES = [
+  "Content Creator",
+  "Video Editor",
+  "Graphic Designer",
+  "UI/UX Designer",
+  "Animator",
+];
+
+function deriveRole(c, index) {
+  const text = ((c.niches || []).concat(c.skills || []).join(" ")).toLowerCase();
+  if (/motion|animat/.test(text)) return "Animator";
+  if (/video|reel|film|edit/.test(text)) return "Video Editor";
+  if (/graphic|design|ui[\s-]?ux|identity|packaging/.test(text)) {
+    return /graphic|identity|packaging|fashion|styling/.test(text)
+      ? "Graphic Designer"
+      : "UI/UX Designer";
+  }
+  return TALENT_ROLES[index % TALENT_ROLES.length];
+}
+
+// Languages by city (Hindi + English baseline, regional language where the city
+// implies it). Mirrors the bilingual Hindi/English labels the UI already uses.
+const CITY_LANGUAGES = {
+  Mumbai: ["Hindi", "English", "Marathi"],
+  Delhi: ["Hindi", "English"],
+  Bengaluru: ["English", "Hindi", "Kannada"],
+  Hyderabad: ["Hindi", "English", "Telugu"],
+  Chennai: ["Tamil", "English", "Hindi"],
+  Kolkata: ["Hindi", "English", "Bengali"],
+  Pune: ["Hindi", "English", "Marathi"],
+  Ahmedabad: ["Hindi", "English", "Gujarati"],
+  Chandigarh: ["Punjabi", "Hindi", "English"],
+  Kochi: ["Malayalam", "English", "Hindi"],
+  "Thiruvananthapuram": ["Malayalam", "English", "Hindi"],
+};
+function languagesFor(city) {
+  return CITY_LANGUAGES[city] || ["Hindi", "English"];
+}
+
+// ---------------------------------------------------------------------------
 // creators.json — reuse all 24 existing creator records, joined with users.json
 // ---------------------------------------------------------------------------
-const creators = creatorsRaw.map((c) => {
+const creators = creatorsRaw.map((c, index) => {
   const user = userById.get(c.userId);
   const followers = c.platforms.reduce((sum, p) => sum + Number(p.followers || 0), 0);
   return {
@@ -96,6 +139,9 @@ const creators = creatorsRaw.map((c) => {
     availability: c.availability,
     verified: c.verified,
     bio: c.bio || null,
+    role: deriveRole(c, index), // stable across rebuilds
+    languages: c.languages ?? languagesFor(c.city),
+    skills: c.skills ?? [],
     joinedAt: c.joinedAt,
     avatarUrl: null,
   };
@@ -117,6 +163,9 @@ const editors = editorsRaw.map((e, i) => {
     turnaroundHours: e.turnaroundHours,
     ratingAvg: e.rating,
     verified: true,
+    role: "Video Editor",
+    languages: languagesFor(EDITOR_CITIES[idx]),
+    skills: e.software,
     bio: `${EDITOR_NAMES[idx]} | ${EDITOR_CITIES[idx]} editor | vetted on Influzworld`,
   };
 });
@@ -351,6 +400,14 @@ const home = {
     headline: "New briefs every week.",
     body: "Subscribe for editorial notes, open commissions and platform updates.",
     button: { label: "Subscribe", to: "#newsletter" },
+  },
+  creators: {
+    title: "Creators & editors",
+    subline: "Micro-creators with 10K to 100K followers and vetted editors across Indian cities.",
+    tabs: [
+      { label: "Creators", value: "creators" },
+      { label: "Editors", value: "editors" },
+    ],
   },
   footer: {
     tagline: "New briefs every week. Subscribe for editorial notes.",

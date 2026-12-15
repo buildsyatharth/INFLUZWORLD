@@ -167,6 +167,20 @@
       "to": "#newsletter"
     }
   },
+  "creators": {
+    "title": "Creators & editors",
+    "subline": "Micro-creators with 10K to 100K followers and vetted editors across Indian cities.",
+    "tabs": [
+      {
+        "label": "Creators",
+        "value": "creators"
+      },
+      {
+        "label": "Editors",
+        "value": "editors"
+      }
+    ]
+  },
   "footer": {
     "tagline": "New briefs every week. Subscribe for editorial notes.",
     "copyright": "© 2026 Influzworld. All rights reserved.",

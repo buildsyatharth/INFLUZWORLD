@@ -17,6 +17,17 @@
     "availability": "available",
     "verified": true,
     "bio": "Hinglish content creator | Indore | street food and regional cuisine",
+    "role": "Video Editor",
+    "languages": [
+      "Hindi",
+      "English"
+    ],
+    "skills": [
+      "food styling",
+      "regional language narration",
+      "recipe development",
+      "street videography"
+    ],
     "joinedAt": "2026-11-06T13:00:08.400Z",
     "avatarUrl": null
   },
@@ -38,6 +49,16 @@
     "availability": "available",
     "verified": false,
     "bio": "Bhopal editor | indie music videos & reels",
+    "role": "Video Editor",
+    "languages": [
+      "Hindi",
+      "English"
+    ],
+    "skills": [
+      "tax saving",
+      "Hinglish finance content",
+      "mutual fund explanation"
+    ],
     "joinedAt": "2026-10-27T13:00:08.401Z",
     "avatarUrl": null
   },
@@ -59,6 +80,17 @@
     "availability": "available",
     "verified": false,
     "bio": "Hinglish content creator | Ujjain | startup and career",
+    "role": "Graphic Designer",
+    "languages": [
+      "Hindi",
+      "English"
+    ],
+    "skills": [
+      "career advice",
+      "startup story",
+      "interview prep",
+      "resume building"
+    ],
     "joinedAt": "2026-09-30T13:00:08.401Z",
     "avatarUrl": null
   },
@@ -80,6 +112,16 @@
     "availability": "busy",
     "verified": false,
     "bio": "Delhi creator | regional reels & brand ads",
+    "role": "UI/UX Designer",
+    "languages": [
+      "Hindi",
+      "English"
+    ],
+    "skills": [
+      "bridal makeup",
+      "ethnic wear styling",
+      "wedding fashion"
+    ],
     "joinedAt": "2026-09-05T13:00:08.401Z",
     "avatarUrl": null
   },
@@ -101,6 +143,16 @@
     "availability": "available",
     "verified": false,
     "bio": "tech reviews content from the streets of Pune",
+    "role": "Animator",
+    "languages": [
+      "Marathi",
+      "Hindi",
+      "English"
+    ],
+    "skills": [
+      "gadget unboxing",
+      "smartphone review"
+    ],
     "joinedAt": "2026-08-10T13:00:08.401Z",
     "avatarUrl": null
   },
@@ -122,6 +174,16 @@
     "availability": "busy",
     "verified": true,
     "bio": "Desi content creator from Kochi | cricket and IPL enthusiast",
+    "role": "Video Editor",
+    "languages": [
+      "Malayalam",
+      "English"
+    ],
+    "skills": [
+      "live reaction",
+      "sports editing",
+      "match analysis"
+    ],
     "joinedAt": "2026-11-22T13:00:08.401Z",
     "avatarUrl": null
   },
@@ -143,6 +205,15 @@
     "availability": "available",
     "verified": false,
     "bio": "Ranchi videographer | South Indian brand campaigns",
+    "role": "Video Editor",
+    "languages": [
+      "Hindi",
+      "English"
+    ],
+    "skills": [
+      "street videography",
+      "recipe development"
+    ],
     "joinedAt": "2026-11-11T13:00:08.402Z",
     "avatarUrl": null
   },
@@ -164,6 +235,17 @@
     "availability": "busy",
     "verified": false,
     "bio": "Pune creator | Gujarati cultural content",
+    "role": "Video Editor",
+    "languages": [
+      "Marathi",
+      "Hindi",
+      "English"
+    ],
+    "skills": [
+      "street videography",
+      "food styling",
+      "recipe development"
+    ],
     "joinedAt": "2026-08-16T13:00:08.402Z",
     "avatarUrl": null
   },
@@ -185,6 +267,17 @@
     "availability": "busy",
     "verified": true,
     "bio": "Making travel (Himachal, Rajasthan, Goa) reels in Ahmedabad since 2023",
+    "role": "UI/UX Designer",
+    "languages": [
+      "Gujarati",
+      "Hindi",
+      "English"
+    ],
+    "skills": [
+      "travel guide",
+      "hidden gems",
+      "road trip vlog"
+    ],
     "joinedAt": "2026-11-30T13:00:08.402Z",
     "avatarUrl": null
   },
@@ -206,6 +299,16 @@
     "availability": "busy",
     "verified": false,
     "bio": "Desi content creator from Indore | UPSC/JEE/NEET education enthusiast",
+    "role": "Animator",
+    "languages": [
+      "Hindi",
+      "English"
+    ],
+    "skills": [
+      "subject explanation",
+      "exam prep",
+      "study routine"
+    ],
     "joinedAt": "2026-11-17T13:00:08.402Z",
     "avatarUrl": null
   },
@@ -227,6 +330,16 @@
     "availability": "available",
     "verified": false,
     "bio": "Hinglish content creator | Vadodara | bollywood and OTT commentary",
+    "role": "Content Creator",
+    "languages": [
+      "Gujarati",
+      "Hindi",
+      "English"
+    ],
+    "skills": [
+      "trailer reaction",
+      "Bollywood gossip"
+    ],
     "joinedAt": "2026-12-01T13:00:08.402Z",
     "avatarUrl": null
   },
@@ -248,6 +361,15 @@
     "availability": "busy",
     "verified": false,
     "bio": "Ranchi creator | Malayalam short-form content",
+    "role": "Video Editor",
+    "languages": [
+      "Hindi",
+      "English"
+    ],
+    "skills": [
+      "food styling",
+      "recipe development"
+    ],
     "joinedAt": "2026-10-03T13:00:08.402Z",
     "avatarUrl": null
   },
@@ -269,6 +391,17 @@
     "availability": "available",
     "verified": false,
     "bio": "Chennai photographer | street & event coverage",
+    "role": "Graphic Designer",
+    "languages": [
+      "Tamil",
+      "English"
+    ],
+    "skills": [
+      "acne care",
+      "product review",
+      "makeup tutorial",
+      "skincare routine"
+    ],
     "joinedAt": "2026-08-28T13:00:08.402Z",
     "avatarUrl": null
   },
@@ -290,6 +423,18 @@
     "availability": "available",
     "verified": true,
     "bio": "Ahmedabad creator | Gujarati cultural content",
+    "role": "UI/UX Designer",
+    "languages": [
+      "Gujarati",
+      "Hindi",
+      "English"
+    ],
+    "skills": [
+      "livestreaming",
+      "mobile gaming",
+      "BGMI gameplay",
+      "Free Fire gameplay"
+    ],
     "joinedAt": "2026-08-20T13:00:08.402Z",
     "avatarUrl": null
   },
@@ -311,6 +456,16 @@
     "availability": "busy",
     "verified": true,
     "bio": "Chandigarh creator | Malayalam short-form content",
+    "role": "Video Editor",
+    "languages": [
+      "Punjabi",
+      "Hindi",
+      "English"
+    ],
+    "skills": [
+      "smartphone review",
+      "comparison video"
+    ],
     "joinedAt": "2026-11-30T13:00:08.402Z",
     "avatarUrl": null
   },
@@ -332,6 +487,15 @@
     "availability": "available",
     "verified": false,
     "bio": "Bhopal creator | Malayalam short-form content",
+    "role": "Content Creator",
+    "languages": [
+      "Hindi",
+      "English"
+    ],
+    "skills": [
+      "livestreaming",
+      "Free Fire gameplay"
+    ],
     "joinedAt": "2026-10-03T13:00:08.402Z",
     "avatarUrl": null
   },
@@ -353,6 +517,17 @@
     "availability": "busy",
     "verified": false,
     "bio": "Nagpur | ethnic wear and wedding | collab for brand deals",
+    "role": "Video Editor",
+    "languages": [
+      "Marathi",
+      "Hindi",
+      "English"
+    ],
+    "skills": [
+      "saree draping",
+      "wedding fashion",
+      "ethnic wear styling"
+    ],
     "joinedAt": "2026-11-02T13:00:08.403Z",
     "avatarUrl": null
   },
@@ -374,6 +549,16 @@
     "availability": "available",
     "verified": false,
     "bio": "Hinglish content creator | Thiruvananthapuram | ethnic wear and wedding",
+    "role": "Graphic Designer",
+    "languages": [
+      "Malayalam",
+      "English"
+    ],
+    "skills": [
+      "wedding fashion",
+      "bridal makeup",
+      "saree draping"
+    ],
     "joinedAt": "2026-10-01T13:00:08.403Z",
     "avatarUrl": null
   },
@@ -395,6 +580,15 @@
     "availability": "busy",
     "verified": false,
     "bio": "Ujjain editor | Awadhi storytelling & reels",
+    "role": "UI/UX Designer",
+    "languages": [
+      "Hindi",
+      "English"
+    ],
+    "skills": [
+      "smartphone review",
+      "gadget unboxing"
+    ],
     "joinedAt": "2026-08-21T13:00:08.403Z",
     "avatarUrl": null
   },
@@ -416,6 +610,16 @@
     "availability": "busy",
     "verified": false,
     "bio": "Nagpur | street food and regional cuisine | collab for brand deals",
+    "role": "Animator",
+    "languages": [
+      "Marathi",
+      "Hindi",
+      "English"
+    ],
+    "skills": [
+      "food styling",
+      "recipe development"
+    ],
     "joinedAt": "2026-11-28T13:00:08.403Z",
     "avatarUrl": null
   },
@@ -437,6 +641,15 @@
     "availability": "busy",
     "verified": false,
     "bio": "Delhi videographer | South Indian brand campaigns",
+    "role": "Video Editor",
+    "languages": [
+      "Hindi",
+      "English"
+    ],
+    "skills": [
+      "tech explainer",
+      "comparison video"
+    ],
     "joinedAt": "2026-10-27T13:00:08.403Z",
     "avatarUrl": null
   },
@@ -458,6 +671,16 @@
     "availability": "busy",
     "verified": false,
     "bio": "Chandigarh creator | Malayalam short-form content",
+    "role": "Video Editor",
+    "languages": [
+      "Punjabi",
+      "Hindi",
+      "English"
+    ],
+    "skills": [
+      "ethnic wear styling",
+      "wedding fashion"
+    ],
     "joinedAt": "2026-11-27T13:00:08.403Z",
     "avatarUrl": null
   },
@@ -479,6 +702,17 @@
     "availability": "busy",
     "verified": false,
     "bio": "cricket and IPL content from the streets of Nashik",
+    "role": "Video Editor",
+    "languages": [
+      "Marathi",
+      "Hindi",
+      "English"
+    ],
+    "skills": [
+      "cricket commentary",
+      "sports editing",
+      "live reaction"
+    ],
     "joinedAt": "2026-09-17T13:00:08.403Z",
     "avatarUrl": null
   },
@@ -500,6 +734,18 @@
     "availability": "busy",
     "verified": false,
     "bio": "Patna creator | Bollywood-style short-form content",
+    "role": "UI/UX Designer",
+    "languages": [
+      "Hindi",
+      "Bhojpuri",
+      "English"
+    ],
+    "skills": [
+      "acne care",
+      "product review",
+      "makeup tutorial",
+      "skincare routine"
+    ],
     "joinedAt": "2026-11-18T13:00:08.403Z",
     "avatarUrl": null
   },
@@ -521,6 +767,16 @@
     "availability": "busy",
     "verified": false,
     "bio": "Bhopal creator | Malayalam short-form content",
+    "role": "Animator",
+    "languages": [
+      "Hindi",
+      "English"
+    ],
+    "skills": [
+      "previous year questions",
+      "study routine",
+      "subject explanation"
+    ],
     "joinedAt": "2026-08-16T13:00:08.403Z",
     "avatarUrl": null
   },
@@ -542,6 +798,15 @@
     "availability": "busy",
     "verified": false,
     "bio": "Ujjain creator | regional reels & brand ads",
+    "role": "Content Creator",
+    "languages": [
+      "Hindi",
+      "English"
+    ],
+    "skills": [
+      "skincare routine",
+      "makeup tutorial"
+    ],
     "joinedAt": "2026-09-23T13:00:08.403Z",
     "avatarUrl": null
   },
@@ -563,6 +828,18 @@
     "availability": "busy",
     "verified": true,
     "bio": "Udaipur editor | Awadhi storytelling & reels",
+    "role": "Video Editor",
+    "languages": [
+      "Hindi",
+      "Rajasthani",
+      "English"
+    ],
+    "skills": [
+      "resume building",
+      "interview prep",
+      "career advice",
+      "startup story"
+    ],
     "joinedAt": "2026-10-14T13:00:08.403Z",
     "avatarUrl": null
   }
