@@ -1,6 +1,6 @@
 ﻿export const instant = false;
 
-import HomeHeader from "@/components/home/HomeHeader";
+import Header from "@/components/header/Header";
 import HomeHero from "@/components/home/HomeHero";
 import HomeIntro from "@/components/home/HomeIntro";
 import HomeProcess from "@/components/home/HomeProcess";
@@ -15,7 +15,7 @@ import "@/components/home/theme.css";
 export default function LandingPage() {
   return (
     <div className="home-root">
-      <HomeHeader />
+      <Header />
       <HomeHero />
       <HomeIntro />
       <HomeProcess />
