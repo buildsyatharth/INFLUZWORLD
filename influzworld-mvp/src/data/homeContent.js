@@ -30,36 +30,7 @@ const homeContent = {
     title: 'The Creator Vault.',
     accent:
       'Raw footage, briefs and review loops — stored secure, delivered fast.',
-    points: [
-      'Secure cloud vault for raw footage and briefs.',
-      '48-hour edit turnaround on every project.',
-      'Timestamped review loops with frame-accurate notes.',
-    ],
-    cta: { label: 'Discover more', to: '/campaigns' },
-    images: [
-      { src: '/home/creator-on-set.webp', alt: 'Creator on set' },
-      { src: '/home/edit-suite.webp', alt: 'Edit suite close-up' },
-    ],
-    timeline: [
-      {
-        name: 'Delhi Fashion Shoot · दिल्ली फैशन शूट',
-        client: 'FabIndia',
-        time: '14:32',
-        status: 'reviewed',
-      },
-      {
-        name: 'Mumbai Brief · मुंबई ब्रीफ',
-        client: 'Tanishq',
-        time: '09:18',
-        status: 'pending',
-      },
-      {
-        name: 'Jaipur Campaign · जयपुर अभियान',
-        client: 'FabIndia',
-        time: 'Yesterday',
-        status: 'approved',
-      },
-    ],
+    cta: { label: 'Discover more', to: '#how-it-works' },
   },
 
   perspectives: {

@@ -1504,3 +1504,205 @@
   .home-root .home-hero-discover:hover::after,
   .home-root .home-hero-discover:focus-visible::after { transform: scaleX(0) !important; }
 }
+
+/* --- Value-prop rows (vault section): number, serif italic title, body --- */
+.home-root .home-value-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+  border-radius: 6px;
+  border: 1px solid var(--home-border);
+  background: rgba(246, 243, 238, 0.03);
+  transition: border-color 300ms var(--home-ease), background-color 300ms var(--home-ease);
+}
+.home-root .home-value-row:hover {
+  border-color: var(--home-accent);
+  background-color: rgba(176, 137, 104, 0.06);
+}
+.home-root .home-value-row-number {
+  font-family: var(--home-sans);
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  font-weight: 300;
+  color: var(--home-accent);
+  line-height: 1;
+}
+.home-root .home-value-row-title {
+  font-family: var(--home-serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 1.375rem;
+  line-height: 1.35;
+  color: var(--home-text);
+  margin: 0;
+}
+.home-root .home-value-row-body {
+  font-family: var(--home-sans);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: rgba(246, 243, 238, 0.85);
+  margin: 0;
+}
+
+/* --- Campaign card pair: stacked, slightly rotated, hover fan-out --- */
+.home-root .home-campaign-pair {
+  position: relative;
+  width: 100%;
+}
+.home-root .home-campaign-card {
+  position: absolute;
+  width: clamp(260px, 34vw, 370px);
+  border: 1px solid var(--home-border);
+  border-radius: 6px;
+  padding: 20px;
+  background: rgba(246, 243, 238, 0.03);
+  transition: transform 350ms var(--home-ease), border-color 300ms var(--home-ease);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+}
+.home-root .home-campaign-card--one {
+  top: 0;
+  left: 0;
+  z-index: 2;
+  transform: rotate(-2deg);
+}
+.home-root .home-campaign-card--two {
+  top: 34px;
+  left: 34px;
+  z-index: 1;
+  transform: rotate(2deg);
+}
+.home-root .home-campaign-pair:hover .home-campaign-card--one {
+  transform: rotate(-7deg) translate(-14px, -14px);
+  border-color: var(--home-accent);
+}
+.home-root .home-campaign-pair:hover .home-campaign-card--two {
+  transform: rotate(7deg) translate(14px, 14px);
+  border-color: var(--home-accent);
+}
+.home-root .home-campaign-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  height: 100%;
+}
+.home-root .home-campaign-brand {
+  font-family: var(--home-serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 1.25rem;
+  line-height: 1.35;
+  color: var(--home-text);
+  margin: 0;
+}
+.home-root .home-campaign-niche {
+  font-family: var(--home-sans);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--home-accent);
+  margin: 0;
+}
+.home-root .home-campaign-meta {
+  font-family: var(--home-sans);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: rgba(246, 243, 238, 0.85);
+  margin: 0;
+}
+
+/* --- Review timeline card controls --- */
+.home-root .home-review-button {
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  color: var(--home-text);
+  font-family: inherit;
+}
+.home-root .home-review-button:focus-visible {
+  outline: 2px solid var(--home-accent);
+  outline-offset: 2px;
+}
+.home-root .home-review-play svg {
+  display: block;
+}
+.home-root .home-review-scrubber {
+  accent-color: var(--home-accent);
+  cursor: pointer;
+}
+.home-root .home-review-scrubber:focus-visible {
+  outline: 2px solid var(--home-accent);
+  outline-offset: 2px;
+}
+.home-root .home-review-time,
+.home-root .home-review-duration {
+  font-variant-numeric: tabular-nums;
+}
+.home-root .home-review-item {
+  display: flex;
+  gap: 3px;
+  position: relative;
+  transition: background-color 200ms var(--home-ease), border-color 200ms var(--home-ease);
+  text-align: left;
+}
+.home-root .home-review-item:hover {
+  background: rgba(246, 243, 238, 0.03);
+  border-color: rgba(246, 243, 238, 0.2);
+}
+.home-root .home-review-item[aria-current="true"] {
+  background: rgba(176, 137, 104, 0.08);
+  border-color: var(--home-accent);
+}
+.home-root .home-review-item:focus-visible {
+  outline: 2px solid var(--home-accent);
+  outline-offset: 2px;
+  z-index: 2;
+}
+.home-root .home-review-chip {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 1px 6px;
+  border-radius: 2px;
+  border-style: solid;
+  border-width: 1px;
+}
+.home-root .home-review-selected {
+  font-family: var(--home-serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: rgba(246, 243, 238, 0.9);
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 6px;
+  background: rgba(176, 137, 104, 0.05);
+  border: 1px solid rgba(176, 137, 104, 0.2);
+}
+.home-root .home-review-label {
+  color: var(--home-accent);
+}
+
+/* --- prefers-reduced-motion: freeze new motion --- */
+@media (prefers-reduced-motion: reduce) {
+  .home-root .home-value-row {
+    transition: none !important;
+  }
+  .home-root .home-value-row:hover {
+    transform: none !important;
+  }
+  .home-root .home-campaign-card {
+    transition: none !important;
+  }
+  .home-root .home-campaign-pair:hover .home-campaign-card {
+    transform: none !important;
+  }
+  .home-root .home-review-item {
+    transition: none !important;
+  }
+}
