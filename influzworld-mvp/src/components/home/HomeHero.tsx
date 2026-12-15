@@ -199,33 +199,35 @@ export default function HomeHero() {
 
         <p className="home-body">{hero.subtext}</p>
 
-        <Link
-          href={joinButton.to}
-          className="home-hero-join"
-          aria-label={joinButton.label}
-        >
-          {joinButton.label}
-          <svg
-            aria-hidden="true"
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-            strokeLinejoin="round"
+        <div className="home-hero-actions">
+          <Link
+            href={joinButton.to}
+            className="home-hero-join"
+            aria-label={joinButton.label}
           >
-            <path d="M13 7l5 5m0 0l-5 5m5-5H6" />
-          </svg>
-        </Link>
+            {joinButton.label}
+            <svg
+              aria-hidden="true"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </Link>
 
-        <a
-          href={discover.to}
-          className="home-hero-discover"
-        >
-          {discover.label}
-        </a>
+          <a
+            href={discover.to}
+            className="home-hero-discover"
+          >
+            {discover.label}
+          </a>
+        </div>
       </div>
 
       <button

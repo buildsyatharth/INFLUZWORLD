@@ -12,7 +12,7 @@ export default function HomeDivider() {
         loading="lazy"
         decoding="async"
         width={1600}
-        height={500}
+        height={400}
         className="home-divider-img"
         onError={(e) => {
           e.target.onError = null;

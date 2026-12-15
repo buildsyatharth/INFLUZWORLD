@@ -48,6 +48,7 @@ export default function HomeTalent() {
     if (typeof window === 'undefined') return false;
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   });
+  const [visible, setVisible] = useState(false);
   const [page, setPage] = useState(0);
   const [stride, setStride] = useState(0);
   const [dragging, setDragging] = useState(false);
@@ -66,6 +67,47 @@ export default function HomeTalent() {
     mq.addEventListener('change', onChange);
     return () => mq.removeEventListener('change', onChange);
   }, []);
+
+  // Scroll-reveal: never leave content invisible.
+  //   - IntersectionObserver with generous rootMargin (-10% bottom) so the
+  //     section reveals before it fully enters the viewport.
+  //   - Reveal immediately if already above the viewport on mount.
+  //   - 1.5s no-JS fallback forces visibility so content is never stuck hidden.
+  useEffect(() => {
+    const el = document.getElementById(view);
+    if (!el) return;
+
+    const safetyTimer = setTimeout(() => setVisible(true), 1500);
+
+    const rect = el.getBoundingClientRect();
+    const alreadyVisible =
+      rect.top < window.innerHeight &&
+      rect.bottom > 0 &&
+      rect.left < window.innerWidth &&
+      rect.right > 0;
+
+    if (reducedMotion || alreadyVisible) {
+      // Defer to next tick to avoid setState-in-effect-body cascade.
+      setTimeout(() => setVisible(true), 0);
+      return () => clearTimeout(safetyTimer);
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.unobserve(el);
+        }
+      },
+      { threshold: 0.01, rootMargin: '0px 0px -10% 0px' }
+    );
+    observer.observe(el);
+
+    return () => {
+      clearTimeout(safetyTimer);
+      observer.disconnect();
+    };
+  }, [view, reducedMotion]);
 
   const [perView, setPerView] = useState(perViewFromWindow);
   useEffect(() => {
@@ -211,7 +253,7 @@ export default function HomeTalent() {
   return (
     <section
       id={view}
-      className="home-section home-fade-section relative"
+      className={`home-section home-fade-section relative ${visible ? 'visible' : ''}`}
       aria-label={section.title}
     >
       <div className="max-w-7xl mx-auto px-6 md:px-12">

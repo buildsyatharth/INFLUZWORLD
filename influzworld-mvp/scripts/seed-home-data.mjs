@@ -286,9 +286,13 @@ const PERSON_AUTHORS = [
   "Ananya Reddy",
 ];
 
+// Distribute review timestamps across a 30-second video so each item has a
+// distinct video timestamp (e.g. 00:12, 01:05) rather than a calendar date.
+const VIDEO_DURATION_SECONDS = 30;
 const reviews = reviewsRaw.map((r, i) => {
   const role = REVIEW_ROLES[i % REVIEW_ROLES.length];
   const pool = role === "Brand" ? BRAND_AUTHORS : PERSON_AUTHORS;
+  const timestampSeconds = Math.floor((i / Math.max(reviewsRaw.length - 1, 1)) * VIDEO_DURATION_SECONDS);
   return {
     id: r.id,
     author: pool[i % pool.length],
@@ -296,6 +300,7 @@ const reviews = reviewsRaw.map((r, i) => {
     comment: r.comment,
     rating: r.rating,
     timestamp: r.timestamp,
+    timestampSeconds,
   };
 });
 requireMin(reviews, "reviews", 6);

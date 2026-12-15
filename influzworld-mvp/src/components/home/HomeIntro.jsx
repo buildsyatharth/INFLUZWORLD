@@ -47,7 +47,7 @@ export default function HomeIntro() {
   const brandsById = new Map(getBrands().map((brand) => [brand.id, brand]));
   const featured = getCampaigns()
     .filter((campaign) => campaign.status === 'open')
-    .slice(0, 2);
+    .slice(0, 3);
 
   return (
     <section
@@ -104,18 +104,16 @@ export default function HomeIntro() {
             </Link>
 
             {/* Campaign cards derived from getCampaigns() + brands (brand, niche, city, ₹ budget) */}
-            <div className="home-campaign-pair" style={{ minHeight: '220px' }}>
+            <div className="home-campaign-fan" style={{ minHeight: '260px' }}>
               {featured.map((campaign, i) => {
                 const brand = brandsById.get(campaign.brandId);
                 return (
                   <article
                     key={campaign.id}
-                    className={`home-campaign-card ${i === 0 ? 'home-campaign-card--one' : 'home-campaign-card--two'}`}
+                    className="home-campaign-card"
                     style={{
-                      top: i === 0 ? 0 : '34px',
-                      left: i === 0 ? 0 : '34px',
-                      transform: i === 0 ? 'rotate(-2deg)' : 'rotate(2deg)',
-                      zIndex: i === 0 ? 2 : 1,
+                      transform: i === 0 ? 'rotate(-1deg)' : i === 1 ? 'rotate(0deg)' : 'rotate(1deg)',
+                      zIndex: 3 - i,
                     }}
                   >
                     <Link
@@ -125,9 +123,8 @@ export default function HomeIntro() {
                     >
                       <h3 className="home-campaign-brand">{brand?.companyName}</h3>
                       <p className="home-campaign-niche">{campaign.niche}</p>
-                      <p className="home-campaign-meta">
-                        {brand?.city} · {formatINRCompact(campaign.budgetInr)}
-                      </p>
+                      <p className="home-campaign-city">{brand?.city}</p>
+                      <p className="home-campaign-budget">{formatINRCompact(campaign.budgetInr)}</p>
                     </Link>
                   </article>
                 );
