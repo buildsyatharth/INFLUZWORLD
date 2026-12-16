@@ -12,7 +12,8 @@
     "seed:validate": "tsx scripts/validate-demo-data.ts",
     "seed:home": "node scripts/seed-home-data.mjs",
     "seed:smoke": "tsx scripts/smoke-test.ts",
-    "db:reset": "curl -X POST http://localhost:3000/api/dev/reset"
+    "db:reset": "curl -X POST http://localhost:3000/api/dev/reset",
+    "check:nohindi": "node scripts/no-hindi.mjs"
   },
   "dependencies": {
     "next": "16.5.1",

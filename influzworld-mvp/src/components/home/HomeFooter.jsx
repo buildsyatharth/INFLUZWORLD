@@ -4,8 +4,29 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 
 import homeContent from '@/data/homeContent';
+import { ComingSoonLink } from '@/components/shared/ComingSoon';
+import NewsletterForm from './NewsletterForm';
+import { SOCIAL_ICONS } from '@/components/shared/social-icons';
 
-const { footer } = homeContent;
+const { footer, newsletter } = homeContent;
+
+// Routes and anchors that exist on the site. Anything else renders the shared
+// "Coming soon" toast instead of navigating to a missing page (and 404ing).
+const RESOLVABLE_ROUTES = new Set([
+  '/',
+  '/campaigns',
+  '/creators',
+  '/signup',
+  '/login',
+  '/profile',
+  '/dashboard',
+  '/assignments',
+]);
+
+function isResolvable(to) {
+  if (to.startsWith('#')) return true; // on-page anchor (e.g. #journal)
+  return RESOLVABLE_ROUTES.has(to);
+}
 
 export default function HomeFooter() {
   const containerRef = useRef(null);
@@ -22,8 +43,6 @@ export default function HomeFooter() {
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
-  // Scroll-reveal with a 1.5s safety net so the section is never left stuck
-  // at opacity 0 when the observer never fires before the user scrolls.
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
@@ -59,44 +78,97 @@ export default function HomeFooter() {
     };
   }, [reducedMotion]);
 
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
     <footer
       id="footer"
-      className={`home-section home-footer home-fade-section ${visible ? 'visible' : ''}`}
+      className={`home-section home-footer home-fade-section relative ${visible || reducedMotion ? 'visible' : ''}`}
       ref={containerRef}
       style={{
-        borderTop: '1px solid var(--home-accent)',
+        borderTop: '1px solid var(--home-border)',
         paddingTop: 'var(--home-space-6)',
-        paddingBottom: '32px',
+        paddingBottom: '40px',
       }}
     >
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <span className="home-footer-wordmark block text-center mb-3" aria-label="Influzworld wordmark">
+      <div className="max-w-[1100px] mx-auto px-6 md:px-12">
+        {/* Centred brand wordmark, 64px+ above the column grid. */}
+        <span
+          className="home-footer-wordmark block text-center mb-8"
+          aria-label="Influzworld wordmark"
+        >
           Influzworld
         </span>
-        <p className="home-footer-newsletter text-center mb-10 home-small">
-          {footer.tagline}
-        </p>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-8">
+
+        {/* Newsletter block: centred above the link columns. */}
+        <NewsletterForm
+          headline={newsletter.headline}
+          body={newsletter.body}
+          buttonLabel={newsletter.button.label}
+        />
+
+        {/* Four link columns (two on mobile), centred on the same centre line. */}
+        <div
+          className={`home-footer-columns grid grid-cols-2 md:grid-cols-4 gap-8 mb-12 text-center`}
+        >
           {footer.columns.map((col) => (
-            <div key={col.heading}>
+            <div key={col.heading} className="home-footer-column">
               <h3 className="home-footer-heading">{col.heading}</h3>
-              {col.links.map((link) => (
-                <Link
-                  key={link.label}
-                  href={link.to}
-                  className="home-footer-link"
-                  aria-label={link.label}
-                >
-                  {link.label}
-                </Link>
-              ))}
+              {col.links.map((link) => {
+                const resolvable = isResolvable(link.to);
+                return resolvable ? (
+                  <Link
+                    key={link.label}
+                    href={link.to}
+                    className="home-footer-link"
+                    aria-label={link.label}
+                  >
+                    {link.label}
+                  </Link>
+                ) : (
+                  <ComingSoonLink
+                    key={link.label}
+                    className="home-footer-link"
+                    message={`Coming soon: ${link.label}`}
+                  >
+                    {link.label}
+                  </ComingSoonLink>
+                );
+              })}
             </div>
           ))}
         </div>
-        <p className="home-footer-copy text-center">
-          {footer.copyright}
-        </p>
+      </div>
+
+      {/* Bottom bar: divider, then copyright / back-to-top / made-in-India + icons. */}
+      <div className="home-footer-bottom">
+        <hr className="home-footer-divider" aria-hidden="true" />
+        <div className="mx-auto max-w-[1100px] px-6 md:px-12 home-footer-bottom-content">
+          <p className="home-footer-copyright">{footer.copyright}</p>
+          <button
+            type="button"
+            className="home-footer-back-to-top"
+            onClick={scrollToTop}
+            aria-label="Back to top"
+          >
+            Back to top
+          </button>
+          <div className="home-footer-made flex items-center gap-3">
+            <span className="home-footer-made-text">Made in India</span>
+            {SOCIAL_ICONS.map((icon) => (
+              <button
+                key={icon.name}
+                type="button"
+                className="home-footer-social"
+                aria-label={icon.ariaLabel}
+              >
+                {icon.svg}
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
     </footer>
   );

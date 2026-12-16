@@ -1,9 +1,11 @@
 'use client';
 
+import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
-import { JoinButton } from '@/components/shared/JoinButton';
+import Link from 'next/link';
 
 import homeContent from '@/data/homeContent';
+import { JoinButton } from '@/components/shared/JoinButton';
 
 const { cta } = homeContent;
 
@@ -14,6 +16,7 @@ export default function HomeCTA() {
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   });
   const [visible, setVisible] = useState(false);
+  const [posterFailed, setPosterFailed] = useState(false);
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -62,41 +65,50 @@ export default function HomeCTA() {
   return (
     <section
       id="join"
-      className={`home-section home-cta-full home-fade-section relative ${visible || isReducedMotion ? 'visible' : ''}`}
+      className={`home-section home-cta-full home-fade-section relative min-h-[70svh] ${visible || isReducedMotion ? 'visible' : ''}`}
       ref={containerRef}
-      style={{ minHeight: '70vh', padding: 0 }}
+      style={{ padding: 0 }}
     >
-      <div className="absolute inset-0 w-full h-full">
-        <img
-          src={cta.bg}
-          alt=""
-          loading="lazy"
-          decoding="async"
-          width="1600"
-          height="900"
-          className="w-full h-full object-cover -z-10"
+      <div className="absolute inset-0 w-full h-full -z-10">
+        {!posterFailed ? (
+          <Image
+            src={cta.bg}
+            alt=""
+            fill
+            sizes="100vw"
+            loading="lazy"
+            className="object-cover"
+            aria-hidden="true"
+            onError={() => setPosterFailed(true)}
+          />
+        ) : (
+          <div className="absolute inset-0 bg-[#0B0B0C]" aria-hidden="true" />
+        )}
+        <div
+          className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/55 to-black/70"
           aria-hidden="true"
-          onError={(e) => {
-            e.target.onError = null;
-            e.target.src = '/home/placeholder.webp';
-          }}
         />
-        <div className="absolute inset-0 bg-[#0B0B0C]/55 -z-10" />
       </div>
-      <div className="relative z-10 flex flex-col items-center justify-center h-full px-6 md:px-12 text-center">
-        <p className="home-cta-copy relative z-10">
-          {cta.title}
-        </p>
-        <p className="home-body text-center mx-auto relative z-10 mt-4" style={{ maxWidth: '55ch' }}>
+      <div className="relative z-10 flex flex-col items-center justify-center h-full w-full px-6 md:px-12 text-center">
+        <p className="home-cta-eyebrow relative z-10 mb-2">{cta.eyebrow}</p>
+        <h2 className="home-cta-headline relative z-10 mb-4">{cta.title}</h2>
+        <p className="home-cta-support relative z-10 mb-8" style={{ maxWidth: '55ch' }}>
           {cta.accent}
         </p>
         <JoinButton
           label={cta.button.label}
           to={cta.button.to}
           textIndent="0.2em"
-          className="home-cta-button relative z-10 mt-10"
-          aria-label={`Begin your story — join Influzworld`}
+          variant="filled"
+          className="home-cta-button min-h-[52px] mb-6"
+          aria-label="Begin your story — join Influzworld"
         />
+        <Link
+          href="/campaigns"
+          className="home-cta-browse relative z-10"
+        >
+          Browse campaigns
+        </Link>
       </div>
     </section>
   );

@@ -90,7 +90,7 @@ const homeContent = {
     items: [
       {
         id: 'c1',
-        title: 'Delhi Fashion Shoot · दिल्ली फैशन शूट',
+        title: 'Delhi Fashion Shoot',
         category: 'Editorial portrait',
         budget: '₹45,000 – ₹60,000',
         due: 'Due in 14 days',
@@ -99,7 +99,7 @@ const homeContent = {
       },
       {
         id: 'c2',
-        title: 'Mumbai Brand Film · मुंबई ब्रांड फिल्म',
+        title: 'Mumbai Brand Film',
         category: 'Brand campaign film',
         budget: '₹1,20,000 – ₹1,80,000',
         due: 'Due in 21 days',
@@ -108,7 +108,7 @@ const homeContent = {
       },
       {
         id: 'c3',
-        title: 'Bengaluru Identity Suite · बेंगलुरु पहचान',
+        title: 'Bengaluru Identity Suite',
         category: 'Brand identity & packaging',
         budget: '₹60,000 – ₹90,000',
         due: 'Due in 10 days',
@@ -165,14 +165,21 @@ const homeContent = {
   ],
 
   cta: {
+    eyebrow: 'JOIN INFLUZWORLD',
     title: 'Begin your story.',
     accent: '— Join creators, editors and brands on Influzworld.',
     button: { label: 'Join Influzworld', to: '/signup' },
     bg: '/home/design-workspace.webp',
   },
 
+  newsletter: {
+    headline: 'New briefs every week.',
+    body: 'Subscribe for editorial notes, open commissions and platform updates.',
+    button: { label: 'Subscribe', to: '#newsletter' },
+  },
+
   footer: {
-    tagline: 'New briefs every week. Subscribe for editorial notes.',
+    tagline: 'New briefs every week.',
     copyright: '© 2026 Influzworld. All rights reserved.',
     columns: [
       {
@@ -181,7 +188,7 @@ const homeContent = {
           { label: 'Browse', to: '/' },
           { label: 'Create', to: '/signup' },
           { label: 'Briefs', to: '/campaigns' },
-          { label: 'Talents', to: '/campaigns' },
+          { label: 'Talents', to: '/creators' },
         ],
       },
       {
@@ -189,26 +196,26 @@ const homeContent = {
         links: [
           { label: 'About', to: '/' },
           { label: 'Journal', to: '#journal' },
-          { label: 'Careers', to: '/' },
-          { label: 'Press', to: '/' },
+          { label: 'Careers', to: '/careers' },
+          { label: 'Press', to: '/press' },
         ],
       },
       {
         heading: 'Support',
         links: [
-          { label: 'Help center', to: '/' },
-          { label: 'Contact us', to: '/' },
-          { label: 'Terms of service', to: '/' },
-          { label: 'Privacy policy', to: '/' },
+          { label: 'Help center', to: '/help' },
+          { label: 'Contact us', to: '/contact' },
+          { label: 'Terms of service', to: '/terms' },
+          { label: 'Privacy policy', to: '/privacy' },
         ],
       },
       {
         heading: 'Legal',
         links: [
-          { label: 'Copyright', to: '/' },
-          { label: 'Licensing', to: '/' },
-          { label: 'Community guidelines', to: '/' },
-          { label: 'Status', to: '/' },
+          { label: 'Copyright', to: '/copyright' },
+          { label: 'Licensing', to: '/licensing' },
+          { label: 'Community guidelines', to: '/community' },
+          { label: 'Status', to: '/status' },
         ],
       },
     ],

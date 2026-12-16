@@ -15,28 +15,32 @@ interface JoinButtonProps {
   className?: string;
   /** Inline styles (highest specificity; use for per-instance overrides) */
   style?: React.CSSProperties;
+  /** Button variant: 'outline' (transparent fill) or 'filled' (cream fill, dark text). */
+  variant?: "outline" | "filled";
 }
 
 const JOIN_BUTTON_BASE =
   'inline-flex items-center justify-center gap-2 min-h-[48px] rounded-2xl border border-current transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2';
 
-const JOIN_BUTTON_VARIANT_OUTLINE =
-  'bg-transparent text-current';
+const JOIN_BUTTON_VARIANT_OUTLINE = "bg-transparent text-current";
+
+const JOIN_BUTTON_VARIANT_FILLED = "bg-[#F6F3EE] text-[#0B0B0C]";
 
 export function JoinButton({
   label,
   to,
-  textIndent = '0.22em',
+  textIndent = "0.22em",
   className,
   style,
+  variant = "outline",
 }: JoinButtonProps) {
   const router = useRouter();
 
   const navigate = (href: string) => {
-    if (href.startsWith('#')) {
+    if (href.startsWith("#")) {
       void document.getElementById(href.slice(1))?.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start',
+        behavior: "smooth",
+        block: "start",
       });
     } else {
       router.push(href);
@@ -48,6 +52,9 @@ export function JoinButton({
     navigate(to);
   };
 
+  const variantClass =
+    variant === "filled" ? JOIN_BUTTON_VARIANT_FILLED : JOIN_BUTTON_VARIANT_OUTLINE;
+
   return (
     <Link
       href={to}
@@ -55,9 +62,9 @@ export function JoinButton({
       aria-label={label}
       className={[
         JOIN_BUTTON_BASE,
-        JOIN_BUTTON_VARIANT_OUTLINE,
+        variantClass,
         className,
-      ].filter(Boolean).join(' ')}
+      ].filter(Boolean).join(" ")}
       style={style}
     >
       {/* text-indent compensates for wide letter-spacing so the visible
