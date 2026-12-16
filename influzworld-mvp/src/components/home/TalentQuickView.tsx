@@ -22,6 +22,16 @@ function slugify(name: string): string {
   return name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 }
 
+function initials(name: string): string {
+  const parts = name.trim().split(/\s+/);
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+}
+
+function portraitUrl(name: string) {
+  return `/media/talent/${slugify(name)}.svg`;
+}
+
 function stableIndex(id: string, count: number): number {
   let hash = 0;
   for (let i = 0; i < id.length; i++) {
@@ -36,7 +46,7 @@ export function TalentQuickView({ open, person, onClose }: TalentQuickViewProps)
     if (typeof window === 'undefined') return false;
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   });
-  const [svgFallback, setSvgFallback] = useState<Set<string>>(new Set());
+  const [brokenPortraits, setBrokenPortraits] = useState<Set<string>>(new Set());
 
   // Focus trap: Tab cycles inside the modal, ESC closes it, focus returns to
   // the card that triggered it when it closes.
@@ -65,14 +75,8 @@ export function TalentQuickView({ open, person, onClose }: TalentQuickViewProps)
       : null;
   const brand = campaign ? brands.get(campaign.brandId) : undefined;
 
-  const { photo, svg } = (() => {
-    const slug = slugify(person.name);
-    return {
-      photo: `/media/talent/${slug}.webp`,
-      svg: `/media/talent/${slug}.svg`,
-    };
-  })();
-  const useSvg = svgFallback.has(person.id);
+  const svg = portraitUrl(person.name);
+  const portraitFailed = brokenPortraits.has(person.id);
 
   const turnaround = isEditor
     ? `${person.turnaroundHours}-hour managed edit`
@@ -116,20 +120,31 @@ export function TalentQuickView({ open, person, onClose }: TalentQuickViewProps)
         </button>
 
         <div className="home-talent-grid">
-          <Image
-            src={useSvg ? svg : photo}
-            alt={`${person.name}, ${person.role}`}
-            width={800}
-            height={800}
-            sizes="(max-width: 768px) 320px, 360px"
-            className="home-talent-modal-image"
-            loading="eager"
-            decoding="async"
-            onError={(e) => {
-              (e.target as HTMLImageElement).onerror = null;
-              setSvgFallback((prev) => new Set(prev).add(person.id));
-            }}
-          />
+          {portraitFailed ? (
+            <div
+              className="home-talent-image-fallback"
+              aria-hidden="true"
+              style={{ aspectRatio: 1 }}
+            >
+              {initials(person.name)}
+            </div>
+          ) : (
+            <Image
+              src={svg}
+              alt={`${person.name}, ${person.role}`}
+              width={800}
+              height={800}
+              sizes="(max-width: 768px) 320px, 360px"
+              className="home-talent-modal-image"
+              loading="eager"
+              decoding="async"
+              unoptimized
+              onError={(e) => {
+                (e.target as HTMLImageElement).onerror = null;
+                setBrokenPortraits((prev) => new Set(prev).add(person.id));
+              }}
+            />
+          )}
           <div className="home-talent-content">
             <h2 id="home-talent-modal-title" className="home-talent-modal-name">
               {person.name}

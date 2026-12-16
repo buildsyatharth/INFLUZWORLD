@@ -22,18 +22,42 @@ export default function HomeCTA() {
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
+  // Scroll-reveal with a 1.5s safety net so the section is never left stuck
+  // at opacity 0 when the observer never fires before the user scrolls.
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
+
+    const safetyTimer = setTimeout(() => setVisible(true), 1500);
+
+    const rect = el.getBoundingClientRect();
+    const alreadyVisible =
+      rect.top < window.innerHeight &&
+      rect.bottom > 0 &&
+      rect.left < window.innerWidth &&
+      rect.right > 0;
+
+    if (isReducedMotion || alreadyVisible) {
+      setTimeout(() => setVisible(true), 0);
+      return () => clearTimeout(safetyTimer);
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) setVisible(true);
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.unobserve(el);
+        }
       },
-      { threshold: 0.15 }
+      { threshold: 0.15, rootMargin: '0px 0px -10% 0px' }
     );
     observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
+
+    return () => {
+      clearTimeout(safetyTimer);
+      observer.disconnect();
+    };
+  }, [isReducedMotion]);
 
   return (
     <section

@@ -2,10 +2,11 @@
 
 import Link from 'next/link';
 
+import { getJournal } from '@/lib/data';
 import homeContent from '@/data/homeContent';
 import TextReveal from './TextReveal';
 
-const { journal } = homeContent;
+const journalItems = getJournal();
 
 export default function HomeJournal() {
   return (
@@ -17,18 +18,18 @@ export default function HomeJournal() {
           </TextReveal>
           <h2 className="home-section-headline mb-3">
             <TextReveal tag="span" animation={homeContent.animation}>
-              {journal.title}
+              {homeContent.journal.title}
             </TextReveal>
           </h2>
           <span className="home-accent-line block">
             <TextReveal tag="span" animation={homeContent.animation}>
-              {journal.accent}
+              {homeContent.journal.accent}
             </TextReveal>
           </span>
         </div>
 
         <div className="home-journal-grid">
-          {journal.items.map((item) => (
+          {journalItems.map((item) => (
             <article key={item.id} className="home-journal-card">
               <div className="home-journal-img">
                 <img

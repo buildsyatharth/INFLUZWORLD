@@ -19,13 +19,14 @@ function slugify(name: string): string {
   return name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 }
 
-function portraitUrls(name: string) {
-  const slug = slugify(name);
-  return {
-    slug,
-    photo: `/media/talent/${slug}.webp`,
-    svg: `/media/talent/${slug}.svg`,
-  };
+function initials(name: string): string {
+  const parts = name.trim().split(/\s+/);
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+}
+
+function portraitUrl(name: string) {
+  return `/media/talent/${slugify(name)}.svg`;
 }
 
 function perViewFromWindow(): number {
@@ -52,7 +53,7 @@ export default function HomeTalent() {
   const [page, setPage] = useState(0);
   const [stride, setStride] = useState(0);
   const [dragging, setDragging] = useState(false);
-  const [svgFallback, setSvgFallback] = useState<Set<string>>(new Set());
+  const [brokenPortraits, setBrokenPortraits] = useState<Set<string>>(new Set());
 
   const containerRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLElement | null>(null);
@@ -322,10 +323,10 @@ export default function HomeTalent() {
             }}
           >
             {people.map((person) => {
-              const { photo, svg } = portraitUrls(person.name);
-              const useSvg = svgFallback.has(person.id);
+              const svg = portraitUrl(person.name);
               const isCreator = 'followers' in person;
               const tags = isCreator ? person.niche : [person.specialty];
+              const portraitFailed = brokenPortraits.has(person.id);
 
               return (
                 <button
@@ -338,20 +339,30 @@ export default function HomeTalent() {
                     width: stride > 0 ? `${stride / perView}px` : undefined,
                   }}
                 >
-                  <Image
-                    src={useSvg ? svg : photo}
-                    alt={`${person.name}, ${person.role} from ${person.city}`}
-                    width={800}
-                    height={800}
-                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 44vw, 28vw"
-                    loading="lazy"
-                    decoding="async"
-                    className="home-talent-image"
-                    onError={(e) => {
-                      (e.target as HTMLImageElement).onerror = null;
-                      setSvgFallback((prev) => new Set(prev).add(person.id));
-                    }}
-                  />
+                  {portraitFailed ? (
+                    <div
+                      className="home-talent-image-fallback"
+                      aria-hidden="true"
+                    >
+                      {initials(person.name)}
+                    </div>
+                  ) : (
+                    <Image
+                      src={svg}
+                      alt={`${person.name}, ${person.role} from ${person.city}`}
+                      width={800}
+                      height={800}
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 44vw, 28vw"
+                      loading="lazy"
+                      decoding="async"
+                      className="home-talent-image"
+                      unoptimized
+                      onError={(e) => {
+                        (e.target as HTMLImageElement).onerror = null;
+                        setBrokenPortraits((prev) => new Set(prev).add(person.id));
+                      }}
+                    />
+                  )}
                   <div className="home-talent-gradient" />
                   <div className="home-talent-overlay">
                     <span className="home-talent-role">{person.role}</span>

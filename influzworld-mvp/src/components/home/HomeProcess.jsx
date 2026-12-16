@@ -60,22 +60,48 @@ export default function HomeProcess() {
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
+  // Scroll-reveal with a 1.5s safety net so the section is never left stuck
+  // at opacity 0 (which previously left a blank black band above the talent
+  // section when the observer never fired before the user scrolled).
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
+
+    const safetyTimer = setTimeout(() => setVisible(true), 1500);
+
+    const rect = el.getBoundingClientRect();
+    const alreadyVisible =
+      rect.top < window.innerHeight &&
+      rect.bottom > 0 &&
+      rect.left < window.innerWidth &&
+      rect.right > 0;
+
+    if (reducedMotion || alreadyVisible) {
+      setTimeout(() => setVisible(true), 0);
+      return () => clearTimeout(safetyTimer);
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) setVisible(true);
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.unobserve(el);
+        }
       },
-      { threshold: 0.15 }
+      { threshold: 0.15, rootMargin: '0px 0px -10% 0px' }
     );
     observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
+
+    return () => {
+      clearTimeout(safetyTimer);
+      observer.disconnect();
+    };
+  }, [reducedMotion]);
 
   return (
     <section
       id="how-it-works"
+      ref={containerRef}
       className={`home-section home-fade-section relative ${visible || reducedMotion ? 'visible' : ''}`}
       style={{
         backgroundColor: '#0B0B0C',

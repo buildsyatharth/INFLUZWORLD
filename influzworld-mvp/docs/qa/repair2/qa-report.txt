@@ -1,0 +1,46 @@
+# REPAIR 2 QA results
+
+## 1920x1020 (1920x…)
+- scrollWidth=1920 innerWidth=1920 overflow=false body-overflow-x=visible root-overflow-x=visible
+- images=35 broken=0
+- review timeline: {"x":1034,"y":1375,"w":478,"h":830,"innerW":1920}
+- hero scroll chip centerOffset=0 x=912
+- reveals: vault:opacity=1, how-it-works:opacity=1, creators:opacity=1, journal:opacity=1, join:opacity=1, footer:opacity=1
+- section gaps (px): [{"from":"vault","to":"how-it-works","gap":0},{"from":"how-it-works","to":"creators","gap":0},{"from":"creators","to":"journal","gap":0},{"from":"journal","to":"join","gap":0},{"from":"join","to":"footer","gap":0}]
+- failed requests: ["http://localhost:3000/media/review/review-placeholder.mp4"]
+
+## 1440x1020 (1440x…)
+- scrollWidth=1440 innerWidth=1440 overflow=false body-overflow-x=visible root-overflow-x=visible
+- images=35 broken=0
+- review timeline: {"x":794,"y":1375,"w":478,"h":825,"innerW":1440}
+- hero scroll chip centerOffset=0 x=673
+- reveals: vault:opacity=1, how-it-works:opacity=1, creators:opacity=1, journal:opacity=1, join:opacity=1, footer:opacity=1
+- section gaps (px): [{"from":"vault","to":"how-it-works","gap":0},{"from":"how-it-works","to":"creators","gap":0},{"from":"creators","to":"journal","gap":0},{"from":"journal","to":"join","gap":0},{"from":"join","to":"footer","gap":0}]
+- failed requests: ["http://localhost:3000/media/review/review-placeholder.mp4"]
+
+## 1024x1020 (1024x…)
+- scrollWidth=1024 innerWidth=1024 overflow=false body-overflow-x=visible root-overflow-x=visible
+- images=35 broken=0
+- review timeline: {"x":590,"y":1404,"w":386,"h":764,"innerW":1024}
+- hero scroll chip centerOffset=0 x=467
+- reveals: vault:opacity=1, how-it-works:opacity=1, creators:opacity=1, journal:opacity=1, join:opacity=1, footer:opacity=1
+- section gaps (px): [{"from":"vault","to":"how-it-works","gap":0},{"from":"how-it-works","to":"creators","gap":0},{"from":"creators","to":"journal","gap":-1},{"from":"journal","to":"join","gap":0},{"from":"join","to":"footer","gap":0}]
+- failed requests: ["http://localhost:3000/media/review/review-placeholder.mp4"]
+
+## 768x1020 (768x…)
+- scrollWidth=768 innerWidth=768 overflow=false body-overflow-x=visible root-overflow-x=visible
+- images=35 broken=0
+- review timeline: {"x":124,"y":2231,"w":520,"h":819,"innerW":768}
+- hero scroll chip centerOffset=0 x=339
+- reveals: vault:opacity=1, how-it-works:opacity=1, creators:opacity=1, journal:opacity=1, join:opacity=1, footer:opacity=1
+- section gaps (px): [{"from":"vault","to":"how-it-works","gap":0},{"from":"how-it-works","to":"creators","gap":0},{"from":"creators","to":"journal","gap":-1},{"from":"journal","to":"join","gap":0},{"from":"join","to":"footer","gap":0}]
+- failed requests: ["http://localhost:3000/media/review/review-placeholder.mp4"]
+
+## 360x1020 (360x…)
+- scrollWidth=360 innerWidth=360 overflow=false body-overflow-x=visible root-overflow-x=visible
+- images=35 broken=0
+- review timeline: {"x":24,"y":2406,"w":312,"h":753,"innerW":360}
+- hero scroll chip centerOffset=0 x=135
+- reveals: vault:opacity=1, how-it-works:opacity=1, creators:opacity=1, journal:opacity=1, join:opacity=1, footer:opacity=1
+- section gaps (px): [{"from":"vault","to":"how-it-works","gap":0},{"from":"how-it-works","to":"creators","gap":0},{"from":"creators","to":"journal","gap":0},{"from":"journal","to":"join","gap":0},{"from":"join","to":"footer","gap":0}]
+- failed requests: ["http://localhost:3000/media/review/review-placeholder.mp4"]

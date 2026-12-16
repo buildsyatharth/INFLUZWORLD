@@ -60,14 +60,13 @@ export default function HomeIntro() {
         minHeight: 'auto',
       }}
     >
-      <div className="max-w-6xl mx-auto px-6 md:px-12" style={{ maxWidth: '1280px' }}>
-        {/* Two-column grid: 1.1fr content / 0.9fr review timeline, vertically centered, gap 64px */}
-        <div
-          className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] items-center gap-16 lg:gap-64"
-          style={{ maxWidth: '1280px', margin: '0 auto' }}
-        >
-          {/* Left column (1.1fr): copy + value-prop rows + campaign cards */}
-          <div className="flex flex-col gap-8">
+      <div className="max-w-[1200px] mx-auto px-6 md:px-12" style={{ maxWidth: '1200px' }}>
+        {/* Two-column grid: content (1fr) | review timeline (1.1fr), vertically centered, gap 48px.
+             min-width: 0 on both columns keeps content from blowing out the grid and pushing
+             the timeline card off the viewport. Stacks to one column below 1024px. */}
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,_1fr)_minmax(0,_1.1fr)] lg:gap-48 items-center">
+          {/* Left column (1fr): copy + value-prop rows + campaign cards */}
+          <div className="min-w-0 flex flex-col gap-8">
             <div>
               <TextReveal tag="span" animation={homeContent.animation}>
                 {intro.eyebrow}
@@ -86,8 +85,9 @@ export default function HomeIntro() {
               </span>
             </div>
 
-            {/* Value-prop rows derived from home.json via getHome() */}
-            <ul className="space-y-5" role="list">
+            {/* Value-prop rows derived from home.json via getHome().
+                 Capped at ~520px so the rows never stretch to fill their column. */}
+            <ul className="space-y-5" role="list" style={{ maxWidth: '520px' }}>
               {valueProps.map((prop, index) => (
                 <li key={prop.title} className="home-value-row">
                   <span className="home-value-row-number">
@@ -132,8 +132,8 @@ export default function HomeIntro() {
             </div>
           </div>
 
-          {/* Right column (0.9fr): review timeline card */}
-          <div className="flex flex-col items-center gap-4 w-full max-w-[520px] mx-auto">
+          {/* Right column (1.1fr): review timeline card */}
+          <div className="min-w-0 flex flex-col items-center gap-4 w-full max-w-[520px] mx-auto">
             <HomeReviewTimeline />
           </div>
         </div>

@@ -1896,6 +1896,26 @@
   transform: scale(1.05);
 }
 
+/* Fallback avatar when a portrait cannot load: gradient circle + initials.
+   Guarantees a card never shows alt text or a broken-image icon. */
+.home-root .home-talent-image-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(176, 137, 104, 0.45), transparent 40%),
+    linear-gradient(135deg, #5C4634 0%, #0B0B0C 100%);
+  color: #F6F3EE;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: bold;
+  font-size: clamp(1.75rem, 6vw, 2.75rem);
+  line-height: 1;
+  letter-spacing: 2px;
+  user-select: none;
+}
+
 .home-root .home-talent-gradient {
   position: absolute;
   inset: 0;
