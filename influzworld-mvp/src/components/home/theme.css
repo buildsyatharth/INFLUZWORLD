@@ -1234,6 +1234,7 @@
   width: 100%;
   overflow: hidden;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   padding: 0 var(--home-space-6);
@@ -1293,20 +1294,15 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   text-align: center;
   gap: var(--home-space-5);
-  padding: var(--home-space-4);
-  padding-bottom: var(--home-space-8); /* clearance for the scroll cue */
+  width: 100%;
+  margin: 0 auto;
+  padding: var(--home-space-4) var(--home-space-6);
+  padding-bottom: var(--home-space-8);
 }
 
-/* --- Hero actions: Join + Discover on separate rows, 24px+ spacing --- */
-.home-root .home-hero-actions {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--home-space-3); /* 24px */
-}
+/* --- Hero actions wrapper removed — Join + Discover are direct children of .home-hero-content --- */
 
 /* --- Headline: MEET + rotating accent word (fixed height, no shift) --- */
 .home-root .home-hero-headline {
@@ -1413,6 +1409,13 @@
   stroke-linejoin: round;
 }
 
+/* text-indent on the label span compensates for letter-spacing's trailing gap
+   so the visible label (not the trailing letter-spacing) sits at the button's
+   visual centre. Matches the inline text-indent set by JoinButton. */
+.home-root .home-hero-join > span {
+  text-indent: 0.22em;
+}
+
 /* --- Discover briefs: smaller bronze text link under the Join button --- */
 .home-root .home-hero-discover {
   display: inline-flex;
@@ -1449,13 +1452,9 @@
   border-radius: 2px;
 }
 
-/* --- Scroll cue: bottom centre, scrolls to the next section --- */
+/* --- Scroll cue: in the centred column (same center line as headline/Join) --- */
 .home-root .home-hero-scroll {
-  position: absolute;
-  bottom: 30px;
-  left: 50%;
-  z-index: 10;
-  transform: translateX(-50%);
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 8px;

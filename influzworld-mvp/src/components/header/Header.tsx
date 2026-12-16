@@ -116,7 +116,7 @@ export default function Header() {
         } ${scrolled ? 'border-b border-[#B08968]/30' : ''}`}
         style={headerStyle}
       >
-        <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-4 w-full px-6 md:px-8">
+        <div className="relative w-full px-6 md:px-8">
           {/* Zone 1: menu button */}
           <button
             ref={menuTriggerRef}
@@ -138,7 +138,7 @@ export default function Header() {
               e.preventDefault();
               navigate('/');
             }}
-            className="flex flex-col items-center justify-self-center min-w-0"
+            className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center min-w-0"
             style={{ textDecoration: 'none' }}
           >
             <span
@@ -162,7 +162,7 @@ export default function Header() {
           </Link>
 
           {/* Zone 3: icons (search, account, plus) */}
-          <div className="flex items-center gap-2 justify-self-end">
+          <div className="flex items-center gap-2 ml-auto">
             <button
               type="button"
               onClick={openSearch}

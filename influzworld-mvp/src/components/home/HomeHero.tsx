@@ -1,11 +1,11 @@
 'use client';
 
-import Link from 'next/link';
 import Image from 'next/image';
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 
 import { getHome } from '@/lib/data';
 import type { Hero } from '@/types/home';
+import { JoinButton } from '@/components/shared/JoinButton';
 
 const ROTATE_INTERVAL_MS = 3200;
 const PAUSE_STORAGE_KEY = 'influzworld:hero-paused';
@@ -147,10 +147,6 @@ export default function HomeHero() {
 
   return (
     <section ref={heroRef} className="home-hero" aria-label="Hero">
-      <span id="hero-eyebrow" className="home-eyebrow" style={{ color: 'var(--home-text)' }}>
-        {hero.eyebrow}
-      </span>
-
       <div className={`home-hero-bg${effectivePaused ? ' home-hero--paused' : ''}`}>
         <div className="home-hero-ken">
           {poster ? (
@@ -182,6 +178,9 @@ export default function HomeHero() {
         className="home-hero-content"
         style={{ opacity: revealed ? 1 : 0, transition: 'opacity 700ms ease' }}
       >
+        <span id="hero-eyebrow" className="home-eyebrow" style={{ color: 'var(--home-text)' }}>
+          {hero.eyebrow}
+        </span>
         <h1 id="hero-heading" className="home-hero-headline" aria-labelledby="hero-eyebrow">
           {hero.headlineLine1}{' '}
           <span className="home-hero-accent-wrap" aria-live="polite">
@@ -199,35 +198,41 @@ export default function HomeHero() {
 
         <p className="home-body">{hero.subtext}</p>
 
-        <div className="home-hero-actions">
-          <Link
-            href={joinButton.to}
-            className="home-hero-join"
-            aria-label={joinButton.label}
-          >
-            {joinButton.label}
-            <svg
-              aria-hidden="true"
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M13 7l5 5m0 0l-5 5m5-5H6" />
-            </svg>
-          </Link>
+        <JoinButton
+          label={joinButton.label}
+          to={joinButton.to}
+          textIndent="0.22em"
+          className="home-hero-join"
+        />
 
-          <a
-            href={discover.to}
-            className="home-hero-discover"
+        <a
+          href={discover.to}
+          className="home-hero-discover"
+        >
+          {discover.label}
+        </a>
+
+        <button
+          type="button"
+          className="home-hero-scroll"
+          onClick={scrollToNext}
+          aria-label="Scroll to next section"
+        >
+          Scroll
+          <svg
+            aria-hidden="true"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
           >
-            {discover.label}
-          </a>
-        </div>
+            <path d="M12 19V5M5 12l7 7 7-7" />
+          </svg>
+        </button>
       </div>
 
       <button
@@ -238,28 +243,6 @@ export default function HomeHero() {
         aria-label={manualPaused ? 'Resume word rotation' : 'Pause word rotation'}
       >
         {manualPaused ? 'Play' : 'Pause'}
-      </button>
-
-      <button
-        type="button"
-        className="home-hero-scroll"
-        onClick={scrollToNext}
-        aria-label="Scroll to next section"
-      >
-        Scroll
-        <svg
-          aria-hidden="true"
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d="M12 19V5M5 12l7 7 7-7" />
-        </svg>
       </button>
     </section>
   );

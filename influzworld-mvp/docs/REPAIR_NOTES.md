@@ -1,5 +1,22 @@
 # REPAIR_NOTES — Repair Pass 2
 
+## Repair 1: Hero centering (headline/subcopy/Join button shifted ~9% right)
+
+### Root cause
+`.home-hero` is `display: flex` (row) with `justify-content: center; align-items: center`, and its static children form ONE centered line: `[eyebrow][content stack][pause button]`. The eyebrow ("WHERE CREATORS MEET CRAFT", ~300–400px wide) precedes the content stack in that centered line, so the entire stack rides right of viewport center by roughly `(eyebrow_width − pause_width) / 2`. Measured center offsets at 1920×1020: headline/subcopy/Join/Discover = **+142.5px** (target cx = 960, actual cx ≈ 1102.5). The wordmark (header grid, self-centered) and Scroll chip (`left: 50%` + `translateX(-50%)`) are independently centered at offset 0 — matching the symptom exactly. At 360 wide the header wordmark is also −52px off because `grid-cols-[1fr_auto_1fr]` collapses: the auto track sizes to the gap rather than the link width when the 1fr tracks squeeze the padding box.
+
+### Fix
+- Restructured `.home-hero` to `flex-direction: column` so the eyebrow, content stack, and pause button no longer share one horizontal centering line.
+- `.home-hero-content` rebuilt as one centered column: `flex flex-col items-center text-center`, `mx-auto`, `width: 100%`, symmetric horizontal padding (`px-6 md:px-8` equivalent via `padding: var(--home-space-4) var(--home-space-6)`), containing in order: eyebrow, headline, subcopy (max-width ~620px, centered), JOIN INFLUZWORLD button, "Discover briefs", Scroll chip — all sharing the same center line.
+- Scroll chip moved out of `position: absolute` into the centered column flow (same center line).
+- Join button: `inline-flex items-center justify-center gap-2` with `text-indent: 0.22em` (equal to `letter-spacing`) so the visible label (not the trailing letter-spacing gap) is visually centered.
+- New shared `JoinButton` component applied to hero, menu overlay, and closing CTA (HomeCTA).
+- Header wordmark changed from `grid-cols-[1fr_auto_1fr]` to a flex layout with the wordmark absolutely centered (`left: 50%; transform: translateX(-50%)`), matching the scroll chip pattern — centered at all widths including 360.
+
+### Verification
+Playwright diagnostic (scripts/diagnose-hero-centering.mjs) logged at 1920/1440/1024/768/360: viewport width, scrollWidth, bounding-box center X of wordmark/headline/subcopy/Join/Scroll, plus every element with `getBoundingClientRect().right > window.innerWidth`. Before fix: scrollWidth == innerWidth everywhere (no overflow), but content-stack center offset was +142.5px at 1920 and wordmark −52px at 360. After fix: all center offsets within ±2px, scrollWidth == innerWidth, no horizontal scrollbar. Screenshots in docs/qa/repair1/.
+
+
 Front page: `src/app/page.tsx` (Hero → Intro → Process → Talent → Journal → CTA → Footer).
 Verified with `npm run build && npm run start` + Playwright at 1920x1020, 1440, 1024, 768 and 360 wide;
 full-page screenshots in `docs/qa/repair2/`.

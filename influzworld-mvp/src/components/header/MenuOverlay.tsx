@@ -14,6 +14,7 @@ import { anchorForLabel, scrollToAnchor } from '@/lib/anchors';
 import { type Link as HomeLink } from '@/types/home';
 import { ICON_CLOSE } from './icons';
 import { useFocusTrap } from './useFocusTrap';
+import { JoinButton } from '@/components/shared/JoinButton';
 
 interface MenuOverlayProps {
   open: boolean;
@@ -37,7 +38,6 @@ export default function MenuOverlay({
 }: MenuOverlayProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
-  const joinRef = useRef<HTMLAnchorElement>(null);
   const router = useRouter();
 
   useFocusTrap(containerRef, open, onClose);
@@ -149,28 +149,26 @@ export default function MenuOverlay({
         </nav>
 
         <div className="mt-auto pt-12">
-          <Link
-            ref={joinRef}
-            href={joinHref}
-            onClick={(e) => {
-              e.preventDefault();
-              navigate(joinHref);
-            }}
-            className="block mx-auto text-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B08968]"
+          <JoinButton
+            label={joinLabel}
+            to={joinHref}
+            textIndent="0.02em"
+            className="mx-auto"
             style={{
-              ...itemStyle,
-              fontSize: 'clamp(1.125rem, 3vw, 1.5rem)',
               border: `1px solid ${mute}`,
               padding: '10px 18px',
               borderRadius: 4,
-              textDecoration: 'none',
+              fontSize: 'clamp(1.125rem, 3vw, 1.5rem)',
+              fontFamily: 'var(--home-serif)',
+              fontStyle: 'italic',
+              fontWeight: '300',
+              color: text,
               width: 'fit-content',
               marginLeft: 'auto',
               marginRight: 'auto',
+              display: 'inline-flex',
             }}
-          >
-            {joinLabel}
-          </Link>
+          />
         </div>
       </div>
     </div>

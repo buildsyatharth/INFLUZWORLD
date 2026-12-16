@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
+import { JoinButton } from '@/components/shared/JoinButton';
 
 import homeContent from '@/data/homeContent';
 
@@ -90,13 +90,13 @@ export default function HomeCTA() {
         <p className="home-body text-center mx-auto relative z-10 mt-4" style={{ maxWidth: '55ch' }}>
           {cta.accent}
         </p>
-        <Link
-          href={cta.button.to}
-          className="home-cta-button relative z-10 mt-10 inline-block"
+        <JoinButton
+          label={cta.button.label}
+          to={cta.button.to}
+          textIndent="0.2em"
+          className="home-cta-button relative z-10 mt-10"
           aria-label={`Begin your story — join Influzworld`}
-        >
-          {cta.button.label}
-        </Link>
+        />
       </div>
     </section>
   );
