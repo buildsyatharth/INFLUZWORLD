@@ -5,7 +5,7 @@
 // derived, validated data files into src/data/ consumed by src/lib/data.ts:
 //
 //   home.json, creators.json, editors.json, brands.json, campaigns.json,
-//   journal.json, reviews.json
+//   journal.json
 //
 // Run:  node scripts/seed-home-data.mjs   (npm run seed:home)
 
@@ -22,14 +22,11 @@ const demoUsers = await import(DEMO("users.json"), { with: { type: "json" } });
 const demoEditors = await import(DEMO("editors.json"), { with: { type: "json" } });
 const demoBrands = await import(DEMO("brands.json"), { with: { type: "json" } });
 const demoCampaigns = await import(DEMO("campaigns.json"), { with: { type: "json" } });
-const demoReviews = await import(DEMO("reviews.json"), { with: { type: "json" } });
-
 const creatorsRaw = demoCreators.default;
 const usersRaw = demoUsers.default;
 const editorsRaw = demoEditors.default;
 const brandsRaw = demoBrands.default;
 const campaignsRaw = demoCampaigns.default;
-const reviewsRaw = demoReviews.default;
 
 const userById = new Map(usersRaw.map((u) => [u.id, u]));
 
@@ -265,47 +262,6 @@ const journal = [
 requireMin(journal, "journal", 6);
 
 // ---------------------------------------------------------------------------
-// reviews.json — reuse the 11 existing reviews with Indian-sounding authors.
-// ---------------------------------------------------------------------------
-const REVIEW_ROLES = ["Brand", "Creator", "Editor"];
-const BRAND_AUTHORS = [
-  "NeemTree Personal Care",
-  "Darjeeling Dreams",
-  "Monsoon Threads",
-  "Saffron Skincare",
-  "Chai Tapri Co.",
-];
-const PERSON_AUTHORS = [
-  "Aarav Patel",
-  "Zoya Khan",
-  "Sneha Iyer",
-  "Arjun Mehta",
-  "Kabir Das",
-  "Ira Desai",
-  "Veer Singh",
-  "Ananya Reddy",
-];
-
-// Distribute review timestamps across a 30-second video so each item has a
-// distinct video timestamp (e.g. 00:12, 01:05) rather than a calendar date.
-const VIDEO_DURATION_SECONDS = 30;
-const reviews = reviewsRaw.map((r, i) => {
-  const role = REVIEW_ROLES[i % REVIEW_ROLES.length];
-  const pool = role === "Brand" ? BRAND_AUTHORS : PERSON_AUTHORS;
-  const timestampSeconds = Math.floor((i / Math.max(reviewsRaw.length - 1, 1)) * VIDEO_DURATION_SECONDS);
-  return {
-    id: r.id,
-    author: pool[i % pool.length],
-    role,
-    comment: r.comment,
-    rating: r.rating,
-    timestamp: r.timestamp,
-    timestampSeconds,
-  };
-});
-requireMin(reviews, "reviews", 6);
-
-// ---------------------------------------------------------------------------
 // home.json — front page copy. Facts: 48-hour managed edit, escrow-backed
 // payouts, GST/TDS-compliant invoicing, vetted editors, micro-creators
 // with 10K to 100K followers.
@@ -465,7 +421,6 @@ await writeJson("editors.json", editors);
 await writeJson("brands.json", brands);
 await writeJson("campaigns.json", campaigns);
 await writeJson("journal.json", journal);
-await writeJson("reviews.json", reviews);
 
 console.log("seed-home-data: wrote derived files into src/data/");
 console.log("  home.json          (copy object)");
@@ -474,6 +429,5 @@ console.log(`  editors.json       ${editors.length} records`);
 console.log(`  brands.json        ${brands.length} records`);
 console.log(`  campaigns.json     ${campaigns.length} records (${openCampaigns.length} open)`);
 console.log(`  journal.json       ${journal.length} records`);
-console.log(`  reviews.json       ${reviews.length} records`);
 console.log("seed-home-data: done (idempotent)");
 

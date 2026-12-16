@@ -5,5 +5,4 @@ export * from "./editors";
 export * from "./brands";
 export * from "./campaigns";
 export * from "./journal";
-export * from "./reviews";
 export * from "./stats";

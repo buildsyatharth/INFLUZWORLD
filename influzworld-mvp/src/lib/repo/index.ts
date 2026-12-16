@@ -18,7 +18,6 @@ import creators from "@/data/demo/creators.json";
 import editors from "@/data/demo/editors.json";
 import brands from "@/data/demo/brands.json";
 import assignments from "@/data/demo/assignments.json";
-import reviews from "@/data/demo/reviews.json";
 import payouts from "@/data/demo/payouts.json";
 import mediaAssets from "@/data/demo/media_assets.json";
 import loginEvents from "@/data/demo/login_events.json";
@@ -30,7 +29,6 @@ export const repos = {
   editors: new JsonRepo<typeof editors[number]>(editors, "edt_"),
   brands: new JsonRepo<typeof brands[number]>(brands, "brd_"),
   assignments: new JsonRepo<typeof assignments[number]>(assignments, "asg_"),
-  reviews: new JsonRepo<typeof reviews[number]>(reviews, "rv_"),
   payouts: new JsonRepo<typeof payouts[number]>(payouts, "pay_"),
   mediaAssets: new JsonRepo<typeof mediaAssets[number]>(mediaAssets, "ma_"),
   loginEvents: new JsonRepo<typeof loginEvents[number]>(loginEvents, "le_"),
