@@ -60,11 +60,11 @@ export default function HomeIntro() {
         minHeight: 'auto',
       }}
     >
-      <div className="max-w-[1200px] mx-auto px-6 md:px-12" style={{ maxWidth: '1200px' }}>
-        {/* Two-column grid: content (1fr) | review timeline (1.1fr), vertically centered, gap 48px.
+      <div className="max-w-[1200px] mx-auto px-6">
+        {/* Two-column grid: content (1fr) | review timeline (1.1fr), top-aligned, gap 12px.
              min-width: 0 on both columns keeps content from blowing out the grid and pushing
              the timeline card off the viewport. Stacks to one column below 1024px. */}
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,_1fr)_minmax(0,_1.1fr)] lg:gap-48 items-center">
+        <div className="grid grid-cols-1 gap-6 items-start lg:grid-cols-[minmax(0,_1fr)_minmax(0,_1.1fr)] lg:gap-12">
           {/* Left column (1fr): copy + value-prop rows + campaign cards */}
           <div className="min-w-0 flex flex-col gap-8">
             <div>
@@ -132,8 +132,8 @@ export default function HomeIntro() {
             </div>
           </div>
 
-          {/* Right column (1.1fr): review timeline card */}
-          <div className="min-w-0 flex flex-col items-center gap-4 w-full max-w-[520px] mx-auto">
+          {/* Right column (1.1fr): review timeline card — fills the column. */}
+          <div className="min-w-0 w-full flex flex-col gap-4">
             <HomeReviewTimeline />
           </div>
         </div>
