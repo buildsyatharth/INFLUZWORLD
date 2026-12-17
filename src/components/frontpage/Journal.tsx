@@ -24,6 +24,84 @@ const CATEGORY_IMAGES: Record<string, string> = {
 
 const CATEGORIES = ["All", "Brands", "Creators", "Editors", "Compliance"] as const;
 
+interface JournalCardProps {
+  note: any;
+  catColor: string;
+  imageSrc: string;
+  openNote: (note: any) => void;
+}
+
+function JournalCard({ note, catColor, imageSrc, openNote }: JournalCardProps) {
+  const [coverFailed, setCoverFailed] = useState(false);
+
+  return (
+    <article
+      key={note.id}
+      className="fw-journal-card"
+      onClick={() => openNote(note)}
+      onKeyDown={(e) => { if (e.key === "Enter") openNote(note); }}
+      role="button"
+      tabIndex={0}
+      aria-label={`Read note: ${note.title}`}
+    >
+      <div className="fw-journal-cover-wrapper">
+        <Image
+          src={imageSrc}
+          alt={`Cover image for ${note.title}`}
+          fill
+          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          loading="lazy"
+          className="fw-journal-cover-img"
+          onError={() => setCoverFailed(true)}
+          style={{ objectFit: "cover" }}
+        />
+        {coverFailed && (
+          <div
+            className="fw-journal-cover-fallback"
+            style={{
+              background: `linear-gradient(135deg, ${catColor}, rgba(14, 18, 48, 0.6))`,
+            }}
+          >
+            {note.title.slice(0, 2).toUpperCase()}
+          </div>
+        )}
+        <div
+          className="fw-journal-cover-tint"
+          style={{ backgroundColor: `${catColor}` }}
+          aria-hidden="true"
+        />
+      </div>
+      <div className="fw-journal-body">
+        <div className="fw-journal-meta">
+          <p
+            className="fw-journal-category"
+            style={{
+              color: catColor,
+              borderColor: `rgba(247, 243, 236, 0.35)`,
+              backgroundColor: "rgba(247, 243, 236, 0.08)",
+            }}
+          >
+            {note.category}
+          </p>
+          <p className="fw-journal-date">{note.date}</p>
+          <p className="fw-journal-reading">{note.readingTime}</p>
+        </div>
+        <h3 className="fw-journal-title">{note.title}</h3>
+        <p className="fw-journal-excerpt">{note.excerpt}</p>
+        <button
+          className="fw-journal-read-btn"
+          onClick={(e) => { e.stopPropagation(); openNote(note); }}
+        >
+          Read note
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M5 12h14" /><path d="M12 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </article>
+  );
+}
+
 export default function Journal() {
   const router = useRouter();
   const pathname = usePathname();
@@ -124,73 +202,14 @@ export default function Journal() {
         {filteredNotes.map((note) => {
           const catColor = CATEGORY_COLORS[note.category] || "var(--saffron)";
           const imageSrc = CATEGORY_IMAGES[note.category];
-          const [coverFailed, setCoverFailed] = useState(false);
-
           return (
-            <article
+            <JournalCard
               key={note.id}
-              className="fw-journal-card"
-              onClick={() => openNote(note)}
-              onKeyDown={(e) => { if (e.key === "Enter") openNote(note); }}
-              role="button"
-              tabIndex={0}
-              aria-label={`Read note: ${note.title}`}
-            >
-              <div className="fw-journal-cover-wrapper">
-                <Image
-                  src={imageSrc}
-                  alt={`Cover image for ${note.title}`}
-                  fill
-                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  loading="lazy"
-                  className="fw-journal-cover-img"
-                  onError={() => setCoverFailed(true)}
-                  style={{ objectFit: "cover" }}
-                />
-                {coverFailed && (
-                  <div
-                    className="fw-journal-cover-fallback"
-                    style={{
-                      background: `linear-gradient(135deg, ${catColor}, rgba(14, 18, 48, 0.6))`,
-                    }}
-                  >
-                    {note.title.slice(0, 2).toUpperCase()}
-                  </div>
-                )}
-                <div
-                  className="fw-journal-cover-tint"
-                  style={{ backgroundColor: `${catColor}` }}
-                  aria-hidden="true"
-                />
-              </div>
-              <div className="fw-journal-body">
-                <div className="fw-journal-meta">
-                  <p
-                    className="fw-journal-category"
-                    style={{
-                      color: catColor,
-                      borderColor: `rgba(247, 243, 236, 0.35)`,
-                      backgroundColor: "rgba(247, 243, 236, 0.08)",
-                    }}
-                  >
-                    {note.category}
-                  </p>
-                  <p className="fw-journal-date">{note.date}</p>
-                  <p className="fw-journal-reading">{note.readingTime}</p>
-                </div>
-                <h3 className="fw-journal-title">{note.title}</h3>
-                <p className="fw-journal-excerpt">{note.excerpt}</p>
-                <button
-                  className="fw-journal-read-btn"
-                  onClick={(e) => { e.stopPropagation(); openNote(note); }}
-                >
-                  Read note
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M5 12h14" /><path d="M12 5l7 7-7 7" />
-                  </svg>
-                </button>
-              </div>
-            </article>
+              note={note}
+              catColor={catColor}
+              imageSrc={imageSrc}
+              openNote={openNote}
+            />
           );
         })}
       </div>
