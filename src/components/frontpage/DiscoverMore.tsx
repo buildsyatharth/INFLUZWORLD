@@ -3,6 +3,21 @@ import Link from "next/link";
 import { formatINRCompact } from "@/lib/format";
 import { getFrontpageCampaigns } from "@/lib/data";
 
+const NICHE_COLORS: Record<string, string> = {
+  Textiles: "var(--saffron)",
+  Fintech: "var(--teal)",
+  Beverages: "var(--terracotta)",
+  Beauty: "var(--rose)",
+  "Personal Care": "var(--emerald)",
+  Tea: "var(--indigo)",
+};
+
+const NUMBER_COLORS: Record<string, string> = {
+  "01": "var(--saffron)",
+  "02": "var(--teal)",
+  "03": "var(--rose)",
+};
+
 const VALUE_CARDS = [
   {
     number: "01",
@@ -34,7 +49,12 @@ export default function DiscoverMore() {
       <div className="fw-value-grid">
         {VALUE_CARDS.map((card, i) => (
           <article key={card.number} className="fw-value-card">
-            <span className="fw-value-number">{card.number}</span>
+            <span
+              className="fw-value-number"
+              style={{ color: NUMBER_COLORS[card.number] }}
+            >
+              {card.number}
+            </span>
             <h3 className="fw-value-title">{card.title}</h3>
             <p className="fw-value-body">{card.body}</p>
           </article>
@@ -42,16 +62,32 @@ export default function DiscoverMore() {
       </div>
 
       <div className="fw-campaign-grid">
-        {campaigns.map((campaign) => (
-          <article key={campaign.id} className="fw-campaign-card">
-            <Link href="/campaigns" className="fw-campaign-link" aria-label={`View the ${campaign.brand} campaign`}>
-              <h3 className="fw-campaign-brand">{campaign.brand}</h3>
-              <p className="fw-campaign-niche">{campaign.niche}</p>
-              <p className="fw-campaign-city">{campaign.city}</p>
-              <p className="fw-campaign-budget">{formatINRCompact(campaign.budgetInr)}</p>
-            </Link>
-          </article>
-        ))}
+        {campaigns.map((campaign) => {
+          const nicheColor = NICHE_COLORS[campaign.niche] || "var(--bronze)";
+          return (
+            <article
+              key={campaign.id}
+              className="fw-campaign-card"
+              style={{
+                borderTop: `3px solid ${nicheColor}`,
+                backgroundColor: "rgba(247, 243, 236, 0.06)",
+              }}
+            >
+              <Link
+                href="/campaigns"
+                className="fw-campaign-link"
+                aria-label={`View the ${campaign.brand} campaign`}
+              >
+                <h3 className="fw-campaign-brand">{campaign.brand}</h3>
+                <p className="fw-campaign-niche">{campaign.niche}</p>
+                <p className="fw-campaign-city">{campaign.city}</p>
+                <p className="fw-campaign-budget">
+                  {formatINRCompact(campaign.budgetInr)}
+                </p>
+              </Link>
+            </article>
+          );
+        })}
       </div>
     </section>
   );

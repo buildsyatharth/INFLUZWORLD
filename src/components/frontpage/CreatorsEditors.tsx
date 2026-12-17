@@ -4,6 +4,14 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import { getFrontpageCreators, getFrontpageEditors } from "@/lib/data";
 
+const ROLE_COLORS: Record<string, string> = {
+  "Video Editor": "var(--teal)",
+  Animator: "var(--rose)",
+  "Graphic Designer": "var(--saffron)",
+  "UI/UX Designer": "var(--indigo)",
+  "Content Creator": "var(--emerald)",
+};
+
 const CARD_COUNTS = { mobile: 1, tablet: 2, desktop: 3 };
 
 export default function CreatorsEditors() {
@@ -81,37 +89,50 @@ export default function CreatorsEditors() {
     setDialogOpen(true);
   };
 
-  const cardItems = items.map((item, i) => (
-    <article
-      key={item.id}
-      role="button"
-      tabIndex={0}
-      onClick={() => openDialog(item)}
-      onKeyDown={(e) => { if (e.key === "Enter") openDialog(item); }}
-      className="fw-talent-card"
-      aria-label={`View profile of ${item.name}`}
-    >
-      <div className="fw-talent-portrait" aria-hidden="true">
-        {item.initials}
-      </div>
-      <span className="fw-talent-role">{item.role}</span>
-      <h3 className="fw-talent-name">{item.name}</h3>
-      <p className="fw-talent-city">{item.city}</p>
-      <ul className="fw-talent-tags">
-        {item.skills.slice(0, 3).map((skill: string) => (
-          <li key={skill} className="fw-talent-tag">{skill}</li>
-        ))}
-      </ul>
-      {"followers" in item && (
-        <>
-          <p className="fw-talent-followers">{item.followers.toLocaleString("en-IN")} followers</p>
-          <div className="fw-talent-languages">
-            <span className="fw-talent-chip">{item.language}</span>
-          </div>
-        </>
-      )}
-    </article>
-  ));
+  const cardItems = items.map((item, i) => {
+    const roleColor = ROLE_COLORS[item.role] || "var(--saffron)";
+    const avatarGradient = item.avatarGradient || "var(--saffron)";
+    return (
+      <article
+        key={item.id}
+        role="button"
+        tabIndex={0}
+        onClick={() => openDialog(item)}
+        onKeyDown={(e) => { if (e.key === "Enter") openDialog(item); }}
+        className="fw-talent-card"
+        aria-label={`View profile of ${item.name}`}
+      >
+        <div
+          className="fw-talent-portrait"
+          aria-hidden="true"
+          style={{ background: avatarGradient }}
+        >
+          {item.initials}
+        </div>
+        <span
+          className="fw-talent-role"
+          style={{ backgroundColor: roleColor }}
+        >
+          {item.role}
+        </span>
+        <h3 className="fw-talent-name">{item.name}</h3>
+        <p className="fw-talent-city">{item.city}</p>
+        <ul className="fw-talent-tags">
+          {item.skills.slice(0, 3).map((skill: string) => (
+            <li key={skill} className="fw-talent-tag">{skill}</li>
+          ))}
+        </ul>
+        {"followers" in item && (
+          <>
+            <p className="fw-talent-followers">{item.followers.toLocaleString("en-IN")} followers</p>
+            <div className="fw-talent-languages">
+              <span className="fw-talent-chip">{item.language}</span>
+            </div>
+          </>
+        )}
+      </article>
+    );
+  });
 
   return (
     <section id={tab === "creators" ? "creators" : "editors"} className="fw-creators-editors">
@@ -201,8 +222,12 @@ export default function CreatorsEditors() {
           </button>
           {selectedPerson && (
             <div className="fw-talent-grid">
-              <div className="fw-talent-image-fallback" aria-hidden="true">
-                              {selectedPerson.initials}
+              <div
+                className="fw-talent-image-fallback"
+                aria-hidden="true"
+                style={{ background: selectedPerson.avatarGradient || "var(--saffron)" }}
+              >
+                            {selectedPerson.initials}
               </div>
               <div className="fw-talent-dialog-content">
                 <h2 className="fw-talent-dialog-name">{selectedPerson.name}</h2>

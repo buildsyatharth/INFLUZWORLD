@@ -11,7 +11,7 @@
     "recentCampaign": "NorthEast Weaves – Diwali Reel Series",
     "turnaround": "48 hours",
     "initials": "RS",
-    "avatarGradient": "from-amber-900/40 to-orange-900/20"
+    "avatarGradient": "linear-gradient(135deg, var(--teal), rgba(14,18,48,0.6))"
   },
   {
     "id": "cr_002",
@@ -25,7 +25,7 @@
     "recentCampaign": "Chai Tapri Co. – Monsoon Stories",
     "turnaround": "48 hours",
     "initials": "SM",
-    "avatarGradient": "from-rose-900/40 to-pink-900/20"
+    "avatarGradient": "linear-gradient(135deg, var(--emerald), rgba(14,18,48,0.6))"
   },
   {
     "id": "cr_003",
@@ -39,7 +39,7 @@
     "recentCampaign": "RupeeWise Fintech – Explainer Series",
     "turnaround": "48 hours",
     "initials": "SD",
-    "avatarGradient": "from-indigo-900/40 to-violet-900/20"
+    "avatarGradient": "linear-gradient(135deg, var(--rose), rgba(14,18,48,0.6))"
   },
   {
     "id": "cr_004",
@@ -53,7 +53,7 @@
     "recentCampaign": "Saffron Skincare – Festive Packaging",
     "turnaround": "48 hours",
     "initials": "RJ",
-    "avatarGradient": "from-emerald-900/40 to-teal-900/20"
+    "avatarGradient": "linear-gradient(135deg, var(--saffron), rgba(14,18,48,0.6))"
   },
   {
     "id": "cr_005",
@@ -67,7 +67,7 @@
     "recentCampaign": "Darjeeling Dreams – Tea Harvest Film",
     "turnaround": "48 hours",
     "initials": "KT",
-    "avatarGradient": "from-amber-800/40 to-orange-800/20"
+    "avatarGradient": "linear-gradient(135deg, var(--teal), rgba(14,18,48,0.6))"
   },
   {
     "id": "cr_006",
@@ -81,7 +81,7 @@
     "recentCampaign": "NeemTree Personal Care – Winter Range",
     "turnaround": "48 hours",
     "initials": "RR",
-    "avatarGradient": "from-rose-800/40 to-pink-800/20"
+    "avatarGradient": "linear-gradient(135deg, var(--emerald), rgba(14,18,48,0.6))"
   },
   {
     "id": "cr_007",
@@ -95,7 +95,7 @@
     "recentCampaign": "RupeeWise Fintech – App Redesign",
     "turnaround": "48 hours",
     "initials": "NK",
-    "avatarGradient": "from-indigo-800/40 to-violet-800/20"
+    "avatarGradient": "linear-gradient(135deg, var(--indigo), rgba(14,18,48,0.6))"
   },
   {
     "id": "cr_008",
@@ -109,7 +109,7 @@
     "recentCampaign": "NorthEast Weaves – Artisan Stories",
     "turnaround": "48 hours",
     "initials": "KD",
-    "avatarGradient": "from-emerald-800/40 to-teal-800/20"
+    "avatarGradient": "linear-gradient(135deg, var(--teal), rgba(14,18,48,0.6))"
   },
   {
     "id": "cr_009",
@@ -123,7 +123,7 @@
     "recentCampaign": "Saffron Skincare – Summer Campaign",
     "turnaround": "48 hours",
     "initials": "ID",
-    "avatarGradient": "from-pink-900/40 to-rose-900/20"
+    "avatarGradient": "linear-gradient(135deg, var(--emerald), rgba(14,18,48,0.6))"
   },
   {
     "id": "cr_010",
@@ -137,7 +137,7 @@
     "recentCampaign": "Chai Tapri Co. – Animated Spot",
     "turnaround": "48 hours",
     "initials": "SI",
-    "avatarGradient": "from-indigo-700/40 to-violet-700/20"
+    "avatarGradient": "linear-gradient(135deg, var(--rose), rgba(14,18,48,0.6))"
   },
   {
     "id": "cr_011",
@@ -151,7 +151,7 @@
     "recentCampaign": "Darjeeling Dreams – Brand Refresh",
     "turnaround": "48 hours",
     "initials": "AR",
-    "avatarGradient": "from-rose-700/40 to-pink-700/20"
+    "avatarGradient": "linear-gradient(135deg, var(--saffron), rgba(14,18,48,0.6))"
   },
   {
     "id": "cr_012",
@@ -165,7 +165,7 @@
     "recentCampaign": "NeemTree Personal Care – Launch Film",
     "turnaround": "48 hours",
     "initials": "AP",
-    "avatarGradient": "from-amber-700/40 to-orange-700/20"
+    "avatarGradient": "linear-gradient(135deg, var(--emerald), rgba(14,18,48,0.6))"
   },
   {
     "id": "cr_013",
@@ -179,6 +179,6 @@
     "recentCampaign": "NorthEast Weaves – Weave Stories",
     "turnaround": "48 hours",
     "initials": "ZK",
-    "avatarGradient": "from-pink-800/40 to-rose-800/20"
+    "avatarGradient": "linear-gradient(135deg, var(--teal), rgba(14,18,48,0.6))"
   }
 ]

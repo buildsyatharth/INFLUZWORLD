@@ -5,7 +5,7 @@
     "role": "CEO",
     "initials": "YD",
     "bio": "Formerly at a creator economy unicorn, building the infrastructure for India's micro-creator middle class.",
-    "avatarGradient": "from-indigo-900/40 to-violet-900/20"
+    "avatarGradient": "linear-gradient(135deg, var(--indigo), rgba(14,18,48,0.6))"
   },
   {
     "id": "fd_002",
@@ -13,7 +13,7 @@
     "role": "CTO",
     "initials": "AS",
     "bio": "Systems engineer who built escrow and payout rails at scale for Indian marketplaces.",
-    "avatarGradient": "from-emerald-900/40 to-teal-900/20"
+    "avatarGradient": "linear-gradient(135deg, var(--emerald), rgba(14,18,48,0.6))"
   },
   {
     "id": "fd_003",
@@ -21,6 +21,6 @@
     "role": "COO",
     "initials": "VS",
     "bio": "Operations lead with experience scaling D2C brands and creator networks across Tier-2 India.",
-    "avatarGradient": "from-amber-900/40 to-orange-900/20"
+    "avatarGradient": "linear-gradient(135deg, var(--saffron), rgba(14,18,48,0.6))"
   }
 ]

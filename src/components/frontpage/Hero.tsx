@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 
+import { IMAGES } from "@/lib/images";
+
 const ROTATE_INTERVAL_MS = 3200;
 const PAUSE_STORAGE_KEY = "influzworld:hero-paused";
 const ACCENT_WORDS = ["Speed", "Craft", "Clarity", "Trust"];
@@ -129,19 +131,26 @@ export default function FrontpageHero() {
       <div className="fw-hero-bg">
         <div className="fw-hero-poster-container">
           <Image
-            ref={posterRef}
-            src="/placeholder-mountain.jpg"
-            alt=""
-            fill
-            sizes="100vw"
-            priority
-            aria-hidden="true"
-            className="fw-hero-poster"
-            onError={() => setPosterFailed(true)}
-          />
-          {posterFailed && (
-            <div className="fw-hero-poster--fallback" aria-hidden="true" />
-          )}
+                      ref={posterRef}
+                      src={IMAGES.heroMountains}
+                      alt="Mountain landscape hero background"
+                      fill
+                      sizes="100vw"
+                      priority
+                      aria-hidden="true"
+                      className="fw-hero-poster"
+                      onError={() => setPosterFailed(true)}
+                    />
+                    {posterFailed && (
+                      <div
+                        className="fw-hero-poster--fallback"
+                        aria-hidden="true"
+                        style={{
+                          background:
+                            "linear-gradient(to bottom, var(--indigo), var(--rose), var(--saffron))",
+                        }}
+                      />
+                    )}
         </div>
         <div className="fw-hero-overlay" aria-hidden="true" />
         <div
@@ -161,10 +170,10 @@ export default function FrontpageHero() {
           <span className="fw-hero-accent-wrap" aria-live="polite">
             {ACCENT_WORDS.map((word, i) => (
               <span
-                key={word}
-                className={`fw-hero-accent${i === accentIndex ? " fw-hero-accent--show" : " fw-hero-accent--hide"}`}
-                aria-hidden={i !== accentIndex}
-              >
+                              key={word}
+                              className={`fw-hero-accent fw-hero-accent-gradient${i === accentIndex ? " fw-hero-accent--show" : " fw-hero-accent--hide"}`}
+                              aria-hidden={i !== accentIndex}
+                            >
                 {word}
               </span>
             ))}

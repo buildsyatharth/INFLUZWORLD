@@ -1,5 +1,14 @@
 import { getFrontpageBrands, getFrontpageCreators } from "@/lib/data";
 
+const BRAND_COLORS: Record<string, string> = {
+  "NorthEast Weaves": "var(--saffron)",
+  "RupeeWise Fintech": "var(--teal)",
+  "Chai Tapri Co.": "var(--terracotta)",
+  "Saffron Skincare": "var(--rose)",
+  "NeemTree Personal Care": "var(--emerald)",
+  "Darjeeling Dreams": "var(--indigo)",
+};
+
 const AUDIENCE_CARDS = [
   {
     title: "Creators",
@@ -25,7 +34,7 @@ export default function Brands() {
   const marqueeItems = [...brands, ...brands];
 
   return (
-    <section id="brands" className="fw-brands">
+    <section id="brands" className="fw-brands fw-brands-cream">
       <div className="fw-section-head">
         <span className="fw-eyebrow">Trusted by Indian brands</span>
         <h2 className="fw-section-title">Brands that grow with us</h2>
@@ -33,11 +42,19 @@ export default function Brands() {
 
       <div className="fw-marquee" aria-label="Brand wordmarks">
         <div className="fw-marquee-track">
-          {marqueeItems.map((brand) => (
-            <span key={brand.id} className="fw-marquee-brand" aria-hidden="true">
-              {brand.name}
-            </span>
-          ))}
+          {marqueeItems.map((brand) => {
+            const brandColor = BRAND_COLORS[brand.name] || "var(--bronze)";
+            return (
+              <span
+                key={brand.id}
+                className="fw-marquee-brand"
+                aria-hidden="true"
+                style={{ color: brandColor }}
+              >
+                {brand.name}
+              </span>
+            );
+          })}
         </div>
       </div>
 

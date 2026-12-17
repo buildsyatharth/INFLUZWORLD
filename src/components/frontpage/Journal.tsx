@@ -3,8 +3,24 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { usePathname } from "next/navigation";
+import Image from "next/image";
 
+import { IMAGES } from "@/lib/images";
 import { getFrontpageJournal } from "@/lib/data";
+
+const CATEGORY_COLORS: Record<string, string> = {
+  Brands: "var(--saffron)",
+  Creators: "var(--rose)",
+  Editors: "var(--teal)",
+  Compliance: "var(--indigo)",
+};
+
+const CATEGORY_IMAGES: Record<string, string> = {
+  Brands: IMAGES.journalBrands,
+  Creators: IMAGES.journalCreators,
+  Editors: IMAGES.journalEditors,
+  Compliance: IMAGES.journalCompliance,
+};
 
 const CATEGORIES = ["All", "Brands", "Creators", "Editors", "Compliance"] as const;
 
@@ -81,7 +97,7 @@ export default function Journal() {
   const nextNote = currentIndex < allNotes.length - 1 ? allNotes[currentIndex + 1] : null;
 
   return (
-    <section id="journal" className="fw-journal">
+    <section id="journal" className="fw-journal fw-journal-cream">
       <div className="fw-journal-section-head">
         <span className="fw-eyebrow">From the journal</span>
         <h2 className="fw-section-title">Notes for Indian creators &amp; brands</h2>
@@ -94,6 +110,10 @@ export default function Journal() {
             className="fw-journal-filter-btn"
             aria-selected={filter === cat}
             onClick={() => setFilter(cat)}
+            style={{
+              color: CATEGORY_COLORS[cat] || "var(--bronze)",
+              borderColor: `rgba(247, 243, 236, 0.35)`,
+            }}
           >
             {cat}
           </button>
@@ -101,46 +121,78 @@ export default function Journal() {
       </div>
 
       <div className="fw-journal-grid">
-        {filteredNotes.map((note) => (
-          <article
-            key={note.id}
-            className="fw-journal-card"
-            onClick={() => openNote(note)}
-            onKeyDown={(e) => { if (e.key === "Enter") openNote(note); }}
-            role="button"
-            tabIndex={0}
-            aria-label={`Read note: ${note.title}`}
-          >
-            <div
-              className="fw-journal-cover"
-              style={{
-                background:
-                  "linear-gradient(135deg, rgba(176, 137, 104, 0.45), rgba(11, 11, 12, 0.6))",
-              }}
-              aria-hidden="true"
+        {filteredNotes.map((note) => {
+          const catColor = CATEGORY_COLORS[note.category] || "var(--saffron)";
+          const imageSrc = CATEGORY_IMAGES[note.category];
+          const [coverFailed, setCoverFailed] = useState(false);
+
+          return (
+            <article
+              key={note.id}
+              className="fw-journal-card"
+              onClick={() => openNote(note)}
+              onKeyDown={(e) => { if (e.key === "Enter") openNote(note); }}
+              role="button"
+              tabIndex={0}
+              aria-label={`Read note: ${note.title}`}
             >
-              {note.title.slice(0, 2).toUpperCase()}
-            </div>
-            <div className="fw-journal-body">
-              <div className="fw-journal-meta">
-                <p className="fw-journal-category">{note.category}</p>
-                <p className="fw-journal-date">{note.date}</p>
-                <p className="fw-journal-reading">{note.readingTime}</p>
+              <div className="fw-journal-cover-wrapper">
+                <Image
+                  src={imageSrc}
+                  alt={`Cover image for ${note.title}`}
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  loading="lazy"
+                  className="fw-journal-cover-img"
+                  onError={() => setCoverFailed(true)}
+                  style={{ objectFit: "cover" }}
+                />
+                {coverFailed && (
+                  <div
+                    className="fw-journal-cover-fallback"
+                    style={{
+                      background: `linear-gradient(135deg, ${catColor}, rgba(14, 18, 48, 0.6))`,
+                    }}
+                  >
+                    {note.title.slice(0, 2).toUpperCase()}
+                  </div>
+                )}
+                <div
+                  className="fw-journal-cover-tint"
+                  style={{ backgroundColor: `${catColor}` }}
+                  aria-hidden="true"
+                />
               </div>
-              <h3 className="fw-journal-title">{note.title}</h3>
-              <p className="fw-journal-excerpt">{note.excerpt}</p>
-              <button
-                className="fw-journal-read-btn"
-                onClick={(e) => { e.stopPropagation(); openNote(note); }}
-              >
-                Read note
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M5 12h14" /><path d="M12 5l7 7-7 7" />
-                </svg>
-              </button>
-            </div>
-          </article>
-        ))}
+              <div className="fw-journal-body">
+                <div className="fw-journal-meta">
+                  <p
+                    className="fw-journal-category"
+                    style={{
+                      color: catColor,
+                      borderColor: `rgba(247, 243, 236, 0.35)`,
+                      backgroundColor: "rgba(247, 243, 236, 0.08)",
+                    }}
+                  >
+                    {note.category}
+                  </p>
+                  <p className="fw-journal-date">{note.date}</p>
+                  <p className="fw-journal-reading">{note.readingTime}</p>
+                </div>
+                <h3 className="fw-journal-title">{note.title}</h3>
+                <p className="fw-journal-excerpt">{note.excerpt}</p>
+                <button
+                  className="fw-journal-read-btn"
+                  onClick={(e) => { e.stopPropagation(); openNote(note); }}
+                >
+                  Read note
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M5 12h14" /><path d="M12 5l7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+            </article>
+          );
+        })}
       </div>
 
       {/* Reading progress bar */}
@@ -175,7 +227,14 @@ export default function Journal() {
           {currentNote && (
             <>
               <div className="fw-sheet-header">
-                <p className="fw-sheet-category">{currentNote.category}</p>
+                <p
+                  className="fw-sheet-category"
+                  style={{
+                    color: CATEGORY_COLORS[currentNote.category] || "var(--saffron)",
+                  }}
+                >
+                  {currentNote.category}
+                </p>
               </div>
               <h1 className="fw-sheet-title">{currentNote.title}</h1>
               <div className="fw-sheet-meta">

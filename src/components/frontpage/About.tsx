@@ -13,7 +13,11 @@ export default function About() {
       <div className="fw-founders-grid">
         {founders.map((founder) => (
           <article key={founder.id} className="fw-founder-card">
-            <div className="fw-founder-avatar" aria-hidden="true">
+            <div
+              className="fw-founder-avatar"
+              aria-hidden="true"
+              style={{ background: founder.avatarGradient || "var(--saffron)" }}
+            >
               {founder.initials}
             </div>
             <h3 className="fw-founder-name">{founder.name}</h3>

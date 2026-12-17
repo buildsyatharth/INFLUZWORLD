@@ -1,5 +1,12 @@
 "use client";
 
+const STEP_COLORS: Record<string, string> = {
+  "1": "var(--saffron)",
+  "2": "var(--teal)",
+  "3": "var(--rose)",
+  "4": "var(--emerald)",
+};
+
 const STEPS = [
   {
     number: "1",
@@ -57,18 +64,34 @@ export default function HowItWorks() {
 
       <div className="fw-how-steps">
         <ol className="fw-how-step-list">
-          {STEPS.map((step, i) => (
-            <li key={step.number} className="fw-how-step">
-              <span className="fw-how-number">{step.number}</span>
-              <div className="fw-how-content">
-                <h3 className="fw-how-step-title">{step.title}</h3>
-                <p className="fw-how-step-body">{step.body}</p>
-              </div>
-              <div className="fw-how-illustration" aria-hidden="true">
-                {step.illustration}
-              </div>
-            </li>
-          ))}
+          {STEPS.map((step, i) => {
+            const color = STEP_COLORS[step.number];
+            return (
+              <li key={step.number} className="fw-how-step">
+                <span
+                  className="fw-how-number"
+                  style={{
+                    borderColor: color,
+                    color: color,
+                    boxShadow: `0 0 20px ${color}`,
+                  }}
+                >
+                  {step.number}
+                </span>
+                <div className="fw-how-content">
+                  <h3 className="fw-how-step-title">{step.title}</h3>
+                  <p className="fw-how-step-body">{step.body}</p>
+                </div>
+                <div
+                  className="fw-how-illustration"
+                  aria-hidden="true"
+                  style={{ borderColor: color }}
+                >
+                  {step.illustration}
+                </div>
+              </li>
+            );
+          })}
         </ol>
       </div>
     </section>

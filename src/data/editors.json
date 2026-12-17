@@ -9,7 +9,7 @@
     "recentCampaign": "RupeeWise Fintech – Explainer Series",
     "turnaround": "48 hours",
     "initials": "SD",
-    "avatarGradient": "from-indigo-900/40 to-violet-900/20",
+    "avatarGradient": "linear-gradient(135deg, var(--teal), rgba(14,18,48,0.6))",
     "speciality": "Managed 48-hour edits"
   },
   {
@@ -22,7 +22,7 @@
     "recentCampaign": "NorthEast Weaves – Artisan Stories",
     "turnaround": "48 hours",
     "initials": "KD",
-    "avatarGradient": "from-emerald-900/40 to-teal-900/20",
+    "avatarGradient": "linear-gradient(135deg, var(--emerald), rgba(14,18,48,0.6))",
     "speciality": "Colour & finish"
   },
   {
@@ -35,7 +35,7 @@
     "recentCampaign": "NorthEast Weaves – Diwali Reel Series",
     "turnaround": "48 hours",
     "initials": "RS",
-    "avatarGradient": "from-amber-900/40 to-orange-900/20",
+    "avatarGradient": "linear-gradient(135deg, var(--teal), rgba(14,18,48,0.6))",
     "speciality": "Short-form reels"
   },
   {
@@ -48,7 +48,7 @@
     "recentCampaign": "Darjeeling Dreams – Tea Harvest Film",
     "turnaround": "48 hours",
     "initials": "KT",
-    "avatarGradient": "from-amber-800/40 to-orange-800/20",
+    "avatarGradient": "linear-gradient(135deg, var(--teal), rgba(14,18,48,0.6))",
     "speciality": "Brand films"
   },
   {
@@ -61,7 +61,7 @@
     "recentCampaign": "Chai Tapri Co. – Animated Spot",
     "turnaround": "48 hours",
     "initials": "ID",
-    "avatarGradient": "from-indigo-700/40 to-violet-700/20",
+    "avatarGradient": "linear-gradient(135deg, var(--rose), rgba(14,18,48,0.6))",
     "speciality": "Animation & motion"
   },
   {
@@ -74,7 +74,7 @@
     "recentCampaign": "Chai Tapri Co. – Animated Spot",
     "turnaround": "48 hours",
     "initials": "SI",
-    "avatarGradient": "from-indigo-800/40 to-violet-800/20",
+    "avatarGradient": "linear-gradient(135deg, var(--rose), rgba(14,18,48,0.6))",
     "speciality": "Explainer videos"
   },
   {
@@ -87,7 +87,7 @@
     "recentCampaign": "NeemTree Personal Care – Winter Range",
     "turnaround": "48 hours",
     "initials": "RR",
-    "avatarGradient": "from-rose-800/40 to-pink-800/20",
+    "avatarGradient": "linear-gradient(135deg, var(--emerald), rgba(14,18,48,0.6))",
     "speciality": "Urban content"
   },
   {
@@ -100,7 +100,7 @@
     "recentCampaign": "RupeeWise Fintech – App Redesign",
     "turnaround": "48 hours",
     "initials": "NK",
-    "avatarGradient": "from-indigo-900/40 to-violet-900/20",
+    "avatarGradient": "linear-gradient(135deg, var(--indigo), rgba(14,18,48,0.6))",
     "speciality": "Product design"
   }
 ]

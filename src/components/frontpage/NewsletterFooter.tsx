@@ -99,28 +99,28 @@ export default function NewsletterFooter() {
 
         <div className="fw-footer-grid">
           <div className="fw-footer-col">
-            <p className="fw-footer-col-heading">Platform</p>
+            <p className="fw-footer-col-heading" style={{ color: "var(--saffron)" }}>Platform</p>
             <a href="/" className="fw-footer-link">Browse</a>
             <a href="#creators" className="fw-footer-link">Create</a>
             <a href="/campaigns" className="fw-footer-link">Briefs</a>
             <a href="#creators" className="fw-footer-link">Talents</a>
           </div>
           <div className="fw-footer-col">
-            <p className="fw-footer-col-heading">Company</p>
+            <p className="fw-footer-col-heading" style={{ color: "var(--saffron)" }}>Company</p>
             <a href="#about" className="fw-footer-link">About</a>
             <a href="#journal" className="fw-footer-link">Journal</a>
             <a href="#" className="fw-footer-link" onClick={(e) => { e.preventDefault(); alert("Coming soon"); }}>Careers</a>
             <a href="#" className="fw-footer-link" onClick={(e) => { e.preventDefault(); alert("Coming soon"); }}>Press</a>
           </div>
           <div className="fw-footer-col">
-            <p className="fw-footer-col-heading">Support</p>
+            <p className="fw-footer-col-heading" style={{ color: "var(--saffron)" }}>Support</p>
             <a href="#" className="fw-footer-link" onClick={(e) => { e.preventDefault(); alert("Coming soon"); }}>Help center</a>
             <a href="#" className="fw-footer-link" onClick={(e) => { e.preventDefault(); alert("Coming soon"); }}>Contact us</a>
             <a href="#/terms" className="fw-footer-link">Terms of service</a>
             <a href="#/privacy" className="fw-footer-link">Privacy policy</a>
           </div>
           <div className="fw-footer-col">
-            <p className="fw-footer-col-heading">Legal</p>
+            <p className="fw-footer-col-heading" style={{ color: "var(--saffron)" }}>Legal</p>
             <a href="#" className="fw-footer-link" onClick={(e) => { e.preventDefault(); alert("Coming soon"); }}>Copyright</a>
             <a href="#" className="fw-footer-link" onClick={(e) => { e.preventDefault(); alert("Coming soon"); }}>Licensing</a>
             <a href="#" className="fw-footer-link" onClick={(e) => { e.preventDefault(); alert("Coming soon"); }}>Community guidelines</a>
