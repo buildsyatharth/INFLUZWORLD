@@ -1,0 +1,27 @@
+# Hero centering diagnosis (before fix)
+
+## 1920x1020
+- innerWidth=1920 scrollWidth=1920 bodyClientWidth=1920
+- centerOffset px (cx - innerWidth/2): wordmark=0, headline=0, subcopy=0, join=0, discover=0, scroll=0
+- overflowing elements: 0
+
+## 1440x1020
+- innerWidth=1440 scrollWidth=1440 bodyClientWidth=1440
+- centerOffset px (cx - innerWidth/2): wordmark=0, headline=0, subcopy=-0.01, join=0, discover=0, scroll=-0.01
+- overflowing elements: 0
+
+## 1024x1020
+- innerWidth=1024 scrollWidth=1024 bodyClientWidth=1024
+- centerOffset px (cx - innerWidth/2): wordmark=0, headline=0, subcopy=-0.01, join=0, discover=-0.01, scroll=-0.01
+- overflowing elements: 0
+
+## 768x1020
+- innerWidth=768 scrollWidth=768 bodyClientWidth=768
+- centerOffset px (cx - innerWidth/2): wordmark=0, headline=0, subcopy=-0.01, join=0, discover=-0.01, scroll=-0.01
+- overflowing elements: 0
+
+## 360x1020
+- innerWidth=360 scrollWidth=360 bodyClientWidth=360
+- centerOffset px (cx - innerWidth/2): wordmark=0, headline=0.01, subcopy=0, join=0.01, discover=-0.01, scroll=-0.01
+- overflowing elements: 0
+

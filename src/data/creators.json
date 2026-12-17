@@ -1,0 +1,846 @@
+[
+  {
+    "id": "crt_00000001",
+    "name": "Aarav Patel",
+    "handle": "aarav_dilli",
+    "city": "Indore",
+    "state": "Madhya Pradesh",
+    "niche": [
+      "street food and regional cuisine"
+    ],
+    "followers": 10196,
+    "ratingAvg": 4.6,
+    "priceBandInr": {
+      "min": 4667,
+      "max": 7001
+    },
+    "availability": "available",
+    "verified": true,
+    "bio": "Hinglish content creator | Indore | street food and regional cuisine",
+    "role": "Video Editor",
+    "languages": [
+      "Hindi",
+      "English"
+    ],
+    "skills": [
+      "food styling",
+      "regional language narration",
+      "recipe development",
+      "street videography"
+    ],
+    "joinedAt": "2026-11-06T13:00:08.400Z",
+    "avatarUrl": null
+  },
+  {
+    "id": "crt_00000002",
+    "name": "Zoya Khan",
+    "handle": "the_dilli_guy",
+    "city": "Bhopal",
+    "state": "Madhya Pradesh",
+    "niche": [
+      "personal finance and stock market (Hinglish)"
+    ],
+    "followers": 5668,
+    "ratingAvg": 4.8,
+    "priceBandInr": {
+      "min": 8337,
+      "max": 12505
+    },
+    "availability": "available",
+    "verified": false,
+    "bio": "Bhopal editor | indie music videos & reels",
+    "role": "Video Editor",
+    "languages": [
+      "Hindi",
+      "English"
+    ],
+    "skills": [
+      "tax saving",
+      "Hinglish finance content",
+      "mutual fund explanation"
+    ],
+    "joinedAt": "2026-10-27T13:00:08.401Z",
+    "avatarUrl": null
+  },
+  {
+    "id": "crt_00000100",
+    "name": "Sonal Shastri",
+    "handle": "the_banarasi_guy",
+    "city": "Ujjain",
+    "state": "Madhya Pradesh",
+    "niche": [
+      "startup and career"
+    ],
+    "followers": 113701,
+    "ratingAvg": 4.5,
+    "priceBandInr": {
+      "min": 42556,
+      "max": 63834
+    },
+    "availability": "available",
+    "verified": false,
+    "bio": "Hinglish content creator | Ujjain | startup and career",
+    "role": "Graphic Designer",
+    "languages": [
+      "Hindi",
+      "English"
+    ],
+    "skills": [
+      "career advice",
+      "startup story",
+      "interview prep",
+      "resume building"
+    ],
+    "joinedAt": "2026-09-30T13:00:08.401Z",
+    "avatarUrl": null
+  },
+  {
+    "id": "crt_00000101",
+    "name": "Manav Agarwal",
+    "handle": "manavethnicwearandwedding",
+    "city": "Delhi",
+    "state": "Delhi",
+    "niche": [
+      "ethnic wear and wedding"
+    ],
+    "followers": 7806,
+    "ratingAvg": 4.6,
+    "priceBandInr": {
+      "min": 2171,
+      "max": 3257
+    },
+    "availability": "busy",
+    "verified": false,
+    "bio": "Delhi creator | regional reels & brand ads",
+    "role": "UI/UX Designer",
+    "languages": [
+      "Hindi",
+      "English"
+    ],
+    "skills": [
+      "bridal makeup",
+      "ethnic wear styling",
+      "wedding fashion"
+    ],
+    "joinedAt": "2026-09-05T13:00:08.401Z",
+    "avatarUrl": null
+  },
+  {
+    "id": "crt_00000102",
+    "name": "Amit Deshmukh",
+    "handle": "frames.amit",
+    "city": "Pune",
+    "state": "Maharashtra",
+    "niche": [
+      "tech reviews"
+    ],
+    "followers": 69434,
+    "ratingAvg": 4,
+    "priceBandInr": {
+      "min": 15497,
+      "max": 23245
+    },
+    "availability": "available",
+    "verified": false,
+    "bio": "tech reviews content from the streets of Pune",
+    "role": "Animator",
+    "languages": [
+      "Marathi",
+      "Hindi",
+      "English"
+    ],
+    "skills": [
+      "gadget unboxing",
+      "smartphone review"
+    ],
+    "joinedAt": "2026-08-10T13:00:08.401Z",
+    "avatarUrl": null
+  },
+  {
+    "id": "crt_00000103",
+    "name": "Raju Saji",
+    "handle": "raju_cricketand",
+    "city": "Kochi",
+    "state": "Kerala",
+    "niche": [
+      "cricket and IPL"
+    ],
+    "followers": 65780,
+    "ratingAvg": 4.7,
+    "priceBandInr": {
+      "min": 23906,
+      "max": 35860
+    },
+    "availability": "busy",
+    "verified": true,
+    "bio": "Desi content creator from Kochi | cricket and IPL enthusiast",
+    "role": "Video Editor",
+    "languages": [
+      "Malayalam",
+      "English"
+    ],
+    "skills": [
+      "live reaction",
+      "sports editing",
+      "match analysis"
+    ],
+    "joinedAt": "2026-11-22T13:00:08.401Z",
+    "avatarUrl": null
+  },
+  {
+    "id": "crt_00000104",
+    "name": "Shanaya Mandal",
+    "handle": "the.banarasi.guy",
+    "city": "Ranchi",
+    "state": "Jharkhand",
+    "niche": [
+      "street food and regional cuisine"
+    ],
+    "followers": 76510,
+    "ratingAvg": 4.6,
+    "priceBandInr": {
+      "min": 13981,
+      "max": 20971
+    },
+    "availability": "available",
+    "verified": false,
+    "bio": "Ranchi videographer | South Indian brand campaigns",
+    "role": "Video Editor",
+    "languages": [
+      "Hindi",
+      "English"
+    ],
+    "skills": [
+      "street videography",
+      "recipe development"
+    ],
+    "joinedAt": "2026-11-11T13:00:08.402Z",
+    "avatarUrl": null
+  },
+  {
+    "id": "crt_00000105",
+    "name": "Siddhesh Deshpande",
+    "handle": "nashik_siddhesh",
+    "city": "Pune",
+    "state": "Maharashtra",
+    "niche": [
+      "street food and regional cuisine"
+    ],
+    "followers": 37625,
+    "ratingAvg": 4.4,
+    "priceBandInr": {
+      "min": 9595,
+      "max": 14393
+    },
+    "availability": "busy",
+    "verified": false,
+    "bio": "Pune creator | Gujarati cultural content",
+    "role": "Video Editor",
+    "languages": [
+      "Marathi",
+      "Hindi",
+      "English"
+    ],
+    "skills": [
+      "street videography",
+      "food styling",
+      "recipe development"
+    ],
+    "joinedAt": "2026-08-16T13:00:08.402Z",
+    "avatarUrl": null
+  },
+  {
+    "id": "crt_00000106",
+    "name": "Rushabh Jadeja",
+    "handle": "rushabhlens",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "niche": [
+      "travel (Himachal, Rajasthan, Goa)"
+    ],
+    "followers": 8405,
+    "ratingAvg": 4.9,
+    "priceBandInr": {
+      "min": 2262,
+      "max": 3394
+    },
+    "availability": "busy",
+    "verified": true,
+    "bio": "Making travel (Himachal, Rajasthan, Goa) reels in Ahmedabad since 2023",
+    "role": "UI/UX Designer",
+    "languages": [
+      "Gujarati",
+      "Hindi",
+      "English"
+    ],
+    "skills": [
+      "travel guide",
+      "hidden gems",
+      "road trip vlog"
+    ],
+    "joinedAt": "2026-11-30T13:00:08.402Z",
+    "avatarUrl": null
+  },
+  {
+    "id": "crt_00000107",
+    "name": "Rohan Roy",
+    "handle": "desirohaneducation",
+    "city": "Indore",
+    "state": "Madhya Pradesh",
+    "niche": [
+      "UPSC/JEE/NEET education"
+    ],
+    "followers": 128284,
+    "ratingAvg": 4.3,
+    "priceBandInr": {
+      "min": 34697,
+      "max": 52045
+    },
+    "availability": "busy",
+    "verified": false,
+    "bio": "Desi content creator from Indore | UPSC/JEE/NEET education enthusiast",
+    "role": "Animator",
+    "languages": [
+      "Hindi",
+      "English"
+    ],
+    "skills": [
+      "subject explanation",
+      "exam prep",
+      "study routine"
+    ],
+    "joinedAt": "2026-11-17T13:00:08.402Z",
+    "avatarUrl": null
+  },
+  {
+    "id": "crt_00000108",
+    "name": "Darshan Doshi",
+    "handle": "darshancast",
+    "city": "Vadodara",
+    "state": "Gujarat",
+    "niche": [
+      "bollywood and OTT commentary"
+    ],
+    "followers": 54033,
+    "ratingAvg": 4.5,
+    "priceBandInr": {
+      "min": 14691,
+      "max": 22037
+    },
+    "availability": "available",
+    "verified": false,
+    "bio": "Hinglish content creator | Vadodara | bollywood and OTT commentary",
+    "role": "Content Creator",
+    "languages": [
+      "Gujarati",
+      "Hindi",
+      "English"
+    ],
+    "skills": [
+      "trailer reaction",
+      "Bollywood gossip"
+    ],
+    "joinedAt": "2026-12-01T13:00:08.402Z",
+    "avatarUrl": null
+  },
+  {
+    "id": "crt_00000109",
+    "name": "Madhav Kulkarni",
+    "handle": "madhavdilli",
+    "city": "Ranchi",
+    "state": "Jharkhand",
+    "niche": [
+      "street food and regional cuisine"
+    ],
+    "followers": 15032,
+    "ratingAvg": 4.4,
+    "priceBandInr": {
+      "min": 16186,
+      "max": 24280
+    },
+    "availability": "busy",
+    "verified": false,
+    "bio": "Ranchi creator | Malayalam short-form content",
+    "role": "Video Editor",
+    "languages": [
+      "Hindi",
+      "English"
+    ],
+    "skills": [
+      "food styling",
+      "recipe development"
+    ],
+    "joinedAt": "2026-10-03T13:00:08.402Z",
+    "avatarUrl": null
+  },
+  {
+    "id": "crt_00000110",
+    "name": "Madhavan Reddy",
+    "handle": "madhavan_reels",
+    "city": "Chennai",
+    "state": "Tamil Nadu",
+    "niche": [
+      "D2C beauty and skincare"
+    ],
+    "followers": 402434,
+    "ratingAvg": 3.9,
+    "priceBandInr": {
+      "min": 38904,
+      "max": 58356
+    },
+    "availability": "available",
+    "verified": false,
+    "bio": "Chennai photographer | street & event coverage",
+    "role": "Graphic Designer",
+    "languages": [
+      "Tamil",
+      "English"
+    ],
+    "skills": [
+      "acne care",
+      "product review",
+      "makeup tutorial",
+      "skincare routine"
+    ],
+    "joinedAt": "2026-08-28T13:00:08.402Z",
+    "avatarUrl": null
+  },
+  {
+    "id": "crt_00000111",
+    "name": "Bhavna Sisodia",
+    "handle": "the.vadodara.girl",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "niche": [
+      "gaming (BGMI, Free Fire)"
+    ],
+    "followers": 51933,
+    "ratingAvg": 4.8,
+    "priceBandInr": {
+      "min": 7282,
+      "max": 10924
+    },
+    "availability": "available",
+    "verified": true,
+    "bio": "Ahmedabad creator | Gujarati cultural content",
+    "role": "UI/UX Designer",
+    "languages": [
+      "Gujarati",
+      "Hindi",
+      "English"
+    ],
+    "skills": [
+      "livestreaming",
+      "mobile gaming",
+      "BGMI gameplay",
+      "Free Fire gameplay"
+    ],
+    "joinedAt": "2026-08-20T13:00:08.402Z",
+    "avatarUrl": null
+  },
+  {
+    "id": "crt_00000112",
+    "name": "Rajinder Virdi",
+    "handle": "rajinderlens",
+    "city": "Chandigarh",
+    "state": "Chandigarh",
+    "niche": [
+      "tech reviews"
+    ],
+    "followers": 20568,
+    "ratingAvg": 4.8,
+    "priceBandInr": {
+      "min": 14946,
+      "max": 22418
+    },
+    "availability": "busy",
+    "verified": true,
+    "bio": "Chandigarh creator | Malayalam short-form content",
+    "role": "Video Editor",
+    "languages": [
+      "Punjabi",
+      "Hindi",
+      "English"
+    ],
+    "skills": [
+      "smartphone review",
+      "comparison video"
+    ],
+    "joinedAt": "2026-11-30T13:00:08.402Z",
+    "avatarUrl": null
+  },
+  {
+    "id": "crt_00000113",
+    "name": "Aditi Naqvi",
+    "handle": "aditi.diaries",
+    "city": "Bhopal",
+    "state": "Madhya Pradesh",
+    "niche": [
+      "gaming (BGMI, Free Fire)"
+    ],
+    "followers": 40947,
+    "ratingAvg": 4.4,
+    "priceBandInr": {
+      "min": 13000,
+      "max": 19500
+    },
+    "availability": "available",
+    "verified": false,
+    "bio": "Bhopal creator | Malayalam short-form content",
+    "role": "Content Creator",
+    "languages": [
+      "Hindi",
+      "English"
+    ],
+    "skills": [
+      "livestreaming",
+      "Free Fire gameplay"
+    ],
+    "joinedAt": "2026-10-03T13:00:08.402Z",
+    "avatarUrl": null
+  },
+  {
+    "id": "crt_00000114",
+    "name": "Prajakta Salunkhe",
+    "handle": "hubprajakta",
+    "city": "Nagpur",
+    "state": "Maharashtra",
+    "niche": [
+      "ethnic wear and wedding"
+    ],
+    "followers": 270042,
+    "ratingAvg": 4.5,
+    "priceBandInr": {
+      "min": 54982,
+      "max": 82472
+    },
+    "availability": "busy",
+    "verified": false,
+    "bio": "Nagpur | ethnic wear and wedding | collab for brand deals",
+    "role": "Video Editor",
+    "languages": [
+      "Marathi",
+      "Hindi",
+      "English"
+    ],
+    "skills": [
+      "saree draping",
+      "wedding fashion",
+      "ethnic wear styling"
+    ],
+    "joinedAt": "2026-11-02T13:00:08.403Z",
+    "avatarUrl": null
+  },
+  {
+    "id": "crt_00000115",
+    "name": "Amrutha Saji",
+    "handle": "amruthashoots",
+    "city": "Thiruvananthapuram",
+    "state": "Kerala",
+    "niche": [
+      "ethnic wear and wedding"
+    ],
+    "followers": 22016,
+    "ratingAvg": 4.6,
+    "priceBandInr": {
+      "min": 10011,
+      "max": 15017
+    },
+    "availability": "available",
+    "verified": false,
+    "bio": "Hinglish content creator | Thiruvananthapuram | ethnic wear and wedding",
+    "role": "Graphic Designer",
+    "languages": [
+      "Malayalam",
+      "English"
+    ],
+    "skills": [
+      "wedding fashion",
+      "bridal makeup",
+      "saree draping"
+    ],
+    "joinedAt": "2026-10-01T13:00:08.403Z",
+    "avatarUrl": null
+  },
+  {
+    "id": "crt_00000116",
+    "name": "Avni Mandal",
+    "handle": "the_agra_guy",
+    "city": "Ujjain",
+    "state": "Madhya Pradesh",
+    "niche": [
+      "tech reviews"
+    ],
+    "followers": 190890,
+    "ratingAvg": 4.2,
+    "priceBandInr": {
+      "min": 37524,
+      "max": 56286
+    },
+    "availability": "busy",
+    "verified": false,
+    "bio": "Ujjain editor | Awadhi storytelling & reels",
+    "role": "UI/UX Designer",
+    "languages": [
+      "Hindi",
+      "English"
+    ],
+    "skills": [
+      "smartphone review",
+      "gadget unboxing"
+    ],
+    "joinedAt": "2026-08-21T13:00:08.403Z",
+    "avatarUrl": null
+  },
+  {
+    "id": "crt_00000117",
+    "name": "Kunal Tilak",
+    "handle": "desikunal",
+    "city": "Nagpur",
+    "state": "Maharashtra",
+    "niche": [
+      "street food and regional cuisine"
+    ],
+    "followers": 8545,
+    "ratingAvg": 4.6,
+    "priceBandInr": {
+      "min": 4054,
+      "max": 6080
+    },
+    "availability": "busy",
+    "verified": false,
+    "bio": "Nagpur | street food and regional cuisine | collab for brand deals",
+    "role": "Animator",
+    "languages": [
+      "Marathi",
+      "Hindi",
+      "English"
+    ],
+    "skills": [
+      "food styling",
+      "recipe development"
+    ],
+    "joinedAt": "2026-11-28T13:00:08.403Z",
+    "avatarUrl": null
+  },
+  {
+    "id": "crt_00000118",
+    "name": "Rishi Roy",
+    "handle": "desi.rishi.techreviews",
+    "city": "Delhi",
+    "state": "Delhi",
+    "niche": [
+      "tech reviews"
+    ],
+    "followers": 283614,
+    "ratingAvg": 4.3,
+    "priceBandInr": {
+      "min": 61046,
+      "max": 91568
+    },
+    "availability": "busy",
+    "verified": false,
+    "bio": "Delhi videographer | South Indian brand campaigns",
+    "role": "Video Editor",
+    "languages": [
+      "Hindi",
+      "English"
+    ],
+    "skills": [
+      "tech explainer",
+      "comparison video"
+    ],
+    "joinedAt": "2026-10-27T13:00:08.403Z",
+    "avatarUrl": null
+  },
+  {
+    "id": "crt_00000119",
+    "name": "Navjot Khosa",
+    "handle": "desi_navjot_ethnicwearandwedding",
+    "city": "Chandigarh",
+    "state": "Chandigarh",
+    "niche": [
+      "ethnic wear and wedding"
+    ],
+    "followers": 251358,
+    "ratingAvg": 4.5,
+    "priceBandInr": {
+      "min": 38535,
+      "max": 57803
+    },
+    "availability": "busy",
+    "verified": false,
+    "bio": "Chandigarh creator | Malayalam short-form content",
+    "role": "Video Editor",
+    "languages": [
+      "Punjabi",
+      "Hindi",
+      "English"
+    ],
+    "skills": [
+      "ethnic wear styling",
+      "wedding fashion"
+    ],
+    "joinedAt": "2026-11-27T13:00:08.403Z",
+    "avatarUrl": null
+  },
+  {
+    "id": "crt_00000120",
+    "name": "Nisha Shinde",
+    "handle": "desi.nisha.cricketand",
+    "city": "Nashik",
+    "state": "Maharashtra",
+    "niche": [
+      "cricket and IPL"
+    ],
+    "followers": 328212,
+    "ratingAvg": 4.4,
+    "priceBandInr": {
+      "min": 73020,
+      "max": 109530
+    },
+    "availability": "busy",
+    "verified": false,
+    "bio": "cricket and IPL content from the streets of Nashik",
+    "role": "Video Editor",
+    "languages": [
+      "Marathi",
+      "Hindi",
+      "English"
+    ],
+    "skills": [
+      "cricket commentary",
+      "sports editing",
+      "live reaction"
+    ],
+    "joinedAt": "2026-09-17T13:00:08.403Z",
+    "avatarUrl": null
+  },
+  {
+    "id": "crt_00000121",
+    "name": "Gayatri Joshi",
+    "handle": "desigayatri2beautyandskincare",
+    "city": "Patna",
+    "state": "Bihar",
+    "niche": [
+      "D2C beauty and skincare"
+    ],
+    "followers": 32043,
+    "ratingAvg": 4.6,
+    "priceBandInr": {
+      "min": 19358,
+      "max": 29036
+    },
+    "availability": "busy",
+    "verified": false,
+    "bio": "Patna creator | Bollywood-style short-form content",
+    "role": "UI/UX Designer",
+    "languages": [
+      "Hindi",
+      "Bhojpuri",
+      "English"
+    ],
+    "skills": [
+      "acne care",
+      "product review",
+      "makeup tutorial",
+      "skincare routine"
+    ],
+    "joinedAt": "2026-11-18T13:00:08.403Z",
+    "avatarUrl": null
+  },
+  {
+    "id": "crt_00000122",
+    "name": "Kavya Trivedi",
+    "handle": "kavyaeducation",
+    "city": "Bhopal",
+    "state": "Madhya Pradesh",
+    "niche": [
+      "UPSC/JEE/NEET education"
+    ],
+    "followers": 637968,
+    "ratingAvg": 4.4,
+    "priceBandInr": {
+      "min": 50670,
+      "max": 76004
+    },
+    "availability": "busy",
+    "verified": false,
+    "bio": "Bhopal creator | Malayalam short-form content",
+    "role": "Animator",
+    "languages": [
+      "Hindi",
+      "English"
+    ],
+    "skills": [
+      "previous year questions",
+      "study routine",
+      "subject explanation"
+    ],
+    "joinedAt": "2026-08-16T13:00:08.403Z",
+    "avatarUrl": null
+  },
+  {
+    "id": "crt_00000123",
+    "name": "Pranav Sharma",
+    "handle": "frames_pranav",
+    "city": "Ujjain",
+    "state": "Madhya Pradesh",
+    "niche": [
+      "D2C beauty and skincare"
+    ],
+    "followers": 47750,
+    "ratingAvg": 4.4,
+    "priceBandInr": {
+      "min": 16138,
+      "max": 24208
+    },
+    "availability": "busy",
+    "verified": false,
+    "bio": "Ujjain creator | regional reels & brand ads",
+    "role": "Content Creator",
+    "languages": [
+      "Hindi",
+      "English"
+    ],
+    "skills": [
+      "skincare routine",
+      "makeup tutorial"
+    ],
+    "joinedAt": "2026-09-23T13:00:08.403Z",
+    "avatarUrl": null
+  },
+  {
+    "id": "crt_00000124",
+    "name": "Sumer Jadeja",
+    "handle": "cast.sumer",
+    "city": "Udaipur",
+    "state": "Rajasthan",
+    "niche": [
+      "startup and career"
+    ],
+    "followers": 11874,
+    "ratingAvg": 4.9,
+    "priceBandInr": {
+      "min": 22014,
+      "max": 33022
+    },
+    "availability": "busy",
+    "verified": true,
+    "bio": "Udaipur editor | Awadhi storytelling & reels",
+    "role": "Video Editor",
+    "languages": [
+      "Hindi",
+      "Rajasthani",
+      "English"
+    ],
+    "skills": [
+      "resume building",
+      "interview prep",
+      "career advice",
+      "startup story"
+    ],
+    "joinedAt": "2026-10-14T13:00:08.403Z",
+    "avatarUrl": null
+  }
+]

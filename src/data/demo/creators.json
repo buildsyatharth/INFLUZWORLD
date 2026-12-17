@@ -1,0 +1,1278 @@
+[
+  {
+    "id": "crt_00000001",
+    "userId": "usr_00000001",
+    "handle": "aarav_dilli",
+    "niches": [
+      "street food and regional cuisine"
+    ],
+    "skills": [
+      "food styling",
+      "regional language narration",
+      "recipe development",
+      "street videography"
+    ],
+    "city": "Indore",
+    "state": "Madhya Pradesh",
+    "languages": [
+      "Hindi",
+      "English"
+    ],
+    "platforms": [
+      {
+        "platform": "instagram",
+        "handle": "banarasi.aarav",
+        "followers": 5098,
+        "avgViews": 2272,
+        "engagementRate": 0.08589422132025804
+      },
+      {
+        "platform": "x",
+        "handle": "desi_aarav_cast",
+        "followers": 5098,
+        "avgViews": 2272,
+        "engagementRate": 0.08589422132025804
+      }
+    ],
+    "priceBandInr": {
+      "min": 4667,
+      "max": 7001
+    },
+    "ratingAvg": 4.6,
+    "ratingCount": 107,
+    "completedProjects": 47,
+    "availability": "available",
+    "bio": "Hinglish content creator | Indore | street food and regional cuisine",
+    "portfolio": [],
+    "verified": true,
+    "joinedAt": "2026-11-06T13:00:08.400Z"
+  },
+  {
+    "id": "crt_00000002",
+    "userId": "usr_00000002",
+    "handle": "the_dilli_guy",
+    "niches": [
+      "personal finance and stock market (Hinglish)"
+    ],
+    "skills": [
+      "tax saving",
+      "Hinglish finance content",
+      "mutual fund explanation"
+    ],
+    "city": "Bhopal",
+    "state": "Madhya Pradesh",
+    "languages": [
+      "Hindi",
+      "English"
+    ],
+    "platforms": [
+      {
+        "platform": "youtube",
+        "handle": "thebanarasigirl",
+        "followers": 2834,
+        "avgViews": 1541,
+        "engagementRate": 0.06671601894002316
+      },
+      {
+        "platform": "instagram",
+        "handle": "zoyaworld",
+        "followers": 2834,
+        "avgViews": 1541,
+        "engagementRate": 0.06671601894002316
+      }
+    ],
+    "priceBandInr": {
+      "min": 8337,
+      "max": 12505
+    },
+    "ratingAvg": 4.8,
+    "ratingCount": 125,
+    "completedProjects": 21,
+    "availability": "available",
+    "bio": "Bhopal editor | indie music videos & reels",
+    "portfolio": [],
+    "verified": false,
+    "joinedAt": "2026-10-27T13:00:08.401Z"
+  },
+  {
+    "id": "crt_00000100",
+    "userId": "usr_00000100",
+    "handle": "the_banarasi_guy",
+    "niches": [
+      "startup and career"
+    ],
+    "skills": [
+      "career advice",
+      "startup story",
+      "interview prep",
+      "resume building"
+    ],
+    "city": "Ujjain",
+    "state": "Madhya Pradesh",
+    "languages": [
+      "Hindi",
+      "English"
+    ],
+    "platforms": [
+      {
+        "platform": "shorts",
+        "handle": "theprayaggirl",
+        "followers": 113701,
+        "avgViews": 25821,
+        "engagementRate": 0.04003861310194214
+      }
+    ],
+    "priceBandInr": {
+      "min": 42556,
+      "max": 63834
+    },
+    "ratingAvg": 4.5,
+    "ratingCount": 51,
+    "completedProjects": 22,
+    "availability": "available",
+    "bio": "Hinglish content creator | Ujjain | startup and career",
+    "portfolio": [],
+    "verified": false,
+    "joinedAt": "2026-09-30T13:00:08.401Z"
+  },
+  {
+    "id": "crt_00000101",
+    "userId": "usr_00000101",
+    "handle": "manavethnicwearandwedding",
+    "niches": [
+      "ethnic wear and wedding"
+    ],
+    "skills": [
+      "bridal makeup",
+      "ethnic wear styling",
+      "wedding fashion"
+    ],
+    "city": "Delhi",
+    "state": "Delhi",
+    "languages": [
+      "Hindi",
+      "English"
+    ],
+    "platforms": [
+      {
+        "platform": "shorts",
+        "handle": "manav.ethnicwearandwedding",
+        "followers": 3903,
+        "avgViews": 2117,
+        "engagementRate": 0.07269361465533582
+      },
+      {
+        "platform": "youtube",
+        "handle": "manav.lens",
+        "followers": 3903,
+        "avgViews": 2117,
+        "engagementRate": 0.07269361465533582
+      }
+    ],
+    "priceBandInr": {
+      "min": 2171,
+      "max": 3257
+    },
+    "ratingAvg": 4.6,
+    "ratingCount": 109,
+    "completedProjects": 146,
+    "availability": "busy",
+    "bio": "Delhi creator | regional reels & brand ads",
+    "portfolio": [],
+    "verified": false,
+    "joinedAt": "2026-09-05T13:00:08.401Z"
+  },
+  {
+    "id": "crt_00000102",
+    "userId": "usr_00000102",
+    "handle": "frames.amit",
+    "niches": [
+      "tech reviews"
+    ],
+    "skills": [
+      "gadget unboxing",
+      "smartphone review"
+    ],
+    "city": "Pune",
+    "state": "Maharashtra",
+    "languages": [
+      "Marathi",
+      "Hindi",
+      "English"
+    ],
+    "platforms": [
+      {
+        "platform": "youtube",
+        "handle": "amit.desi",
+        "followers": 34717,
+        "avgViews": 16711,
+        "engagementRate": 0.06670016028608665
+      },
+      {
+        "platform": "x",
+        "handle": "amit_techreviews",
+        "followers": 34717,
+        "avgViews": 16711,
+        "engagementRate": 0.06670016028608665
+      }
+    ],
+    "priceBandInr": {
+      "min": 15497,
+      "max": 23245
+    },
+    "ratingAvg": 4,
+    "ratingCount": 154,
+    "completedProjects": 152,
+    "availability": "available",
+    "bio": "tech reviews content from the streets of Pune",
+    "portfolio": [],
+    "verified": false,
+    "joinedAt": "2026-08-10T13:00:08.401Z"
+  },
+  {
+    "id": "crt_00000103",
+    "userId": "usr_00000103",
+    "handle": "raju_cricketand",
+    "niches": [
+      "cricket and IPL"
+    ],
+    "skills": [
+      "live reaction",
+      "sports editing",
+      "match analysis"
+    ],
+    "city": "Kochi",
+    "state": "Kerala",
+    "languages": [
+      "Malayalam",
+      "English"
+    ],
+    "platforms": [
+      {
+        "platform": "shorts",
+        "handle": "rajucricketand",
+        "followers": 32890,
+        "avgViews": 13661,
+        "engagementRate": 0.05593436194954775
+      },
+      {
+        "platform": "x",
+        "handle": "rajucricketand",
+        "followers": 32890,
+        "avgViews": 13661,
+        "engagementRate": 0.05593436194954775
+      }
+    ],
+    "priceBandInr": {
+      "min": 23906,
+      "max": 35860
+    },
+    "ratingAvg": 4.7,
+    "ratingCount": 75,
+    "completedProjects": 98,
+    "availability": "busy",
+    "bio": "Desi content creator from Kochi | cricket and IPL enthusiast",
+    "portfolio": [],
+    "verified": true,
+    "joinedAt": "2026-11-22T13:00:08.401Z"
+  },
+  {
+    "id": "crt_00000104",
+    "userId": "usr_00000104",
+    "handle": "the.banarasi.guy",
+    "niches": [
+      "street food and regional cuisine"
+    ],
+    "skills": [
+      "street videography",
+      "recipe development"
+    ],
+    "city": "Ranchi",
+    "state": "Jharkhand",
+    "languages": [
+      "Hindi",
+      "English"
+    ],
+    "platforms": [
+      {
+        "platform": "instagram",
+        "handle": "shanaya.creates",
+        "followers": 38255,
+        "avgViews": 12746,
+        "engagementRate": 0.051614448635749155
+      },
+      {
+        "platform": "youtube",
+        "handle": "shanaya_streetfoodandregionalcui",
+        "followers": 38255,
+        "avgViews": 12746,
+        "engagementRate": 0.051614448635749155
+      }
+    ],
+    "priceBandInr": {
+      "min": 13981,
+      "max": 20971
+    },
+    "ratingAvg": 4.6,
+    "ratingCount": 130,
+    "completedProjects": 86,
+    "availability": "available",
+    "bio": "Ranchi videographer | South Indian brand campaigns",
+    "portfolio": [],
+    "verified": false,
+    "joinedAt": "2026-11-11T13:00:08.402Z"
+  },
+  {
+    "id": "crt_00000105",
+    "userId": "usr_00000105",
+    "handle": "nashik_siddhesh",
+    "niches": [
+      "street food and regional cuisine"
+    ],
+    "skills": [
+      "street videography",
+      "food styling",
+      "recipe development"
+    ],
+    "city": "Pune",
+    "state": "Maharashtra",
+    "languages": [
+      "Marathi",
+      "Hindi",
+      "English"
+    ],
+    "platforms": [
+      {
+        "platform": "x",
+        "handle": "siddhesh_lens",
+        "followers": 37625,
+        "avgViews": 15399,
+        "engagementRate": 0.051648611429065606
+      }
+    ],
+    "priceBandInr": {
+      "min": 9595,
+      "max": 14393
+    },
+    "ratingAvg": 4.4,
+    "ratingCount": 240,
+    "completedProjects": 167,
+    "availability": "busy",
+    "bio": "Pune creator | Gujarati cultural content",
+    "portfolio": [],
+    "verified": false,
+    "joinedAt": "2026-08-16T13:00:08.402Z"
+  },
+  {
+    "id": "crt_00000106",
+    "userId": "usr_00000106",
+    "handle": "rushabhlens",
+    "niches": [
+      "travel (Himachal, Rajasthan, Goa)"
+    ],
+    "skills": [
+      "travel guide",
+      "hidden gems",
+      "road trip vlog"
+    ],
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "languages": [
+      "Gujarati",
+      "Hindi",
+      "English"
+    ],
+    "platforms": [
+      {
+        "platform": "instagram",
+        "handle": "desi_rushabh_travelimachalajasth",
+        "followers": 8405,
+        "avgViews": 4175,
+        "engagementRate": 0.058341534647238805
+      }
+    ],
+    "priceBandInr": {
+      "min": 2262,
+      "max": 3394
+    },
+    "ratingAvg": 4.9,
+    "ratingCount": 222,
+    "completedProjects": 96,
+    "availability": "busy",
+    "bio": "Making travel (Himachal, Rajasthan, Goa) reels in Ahmedabad since 2023",
+    "portfolio": [],
+    "verified": true,
+    "joinedAt": "2026-11-30T13:00:08.402Z"
+  },
+  {
+    "id": "crt_00000107",
+    "userId": "usr_00000107",
+    "handle": "desirohaneducation",
+    "niches": [
+      "UPSC/JEE/NEET education"
+    ],
+    "skills": [
+      "subject explanation",
+      "exam prep",
+      "study routine"
+    ],
+    "city": "Indore",
+    "state": "Madhya Pradesh",
+    "languages": [
+      "Hindi",
+      "English"
+    ],
+    "platforms": [
+      {
+        "platform": "shorts",
+        "handle": "lucknowirohan",
+        "followers": 128284,
+        "avgViews": 46363,
+        "engagementRate": 0.03908347459488629
+      }
+    ],
+    "priceBandInr": {
+      "min": 34697,
+      "max": 52045
+    },
+    "ratingAvg": 4.3,
+    "ratingCount": 245,
+    "completedProjects": 52,
+    "availability": "busy",
+    "bio": "Desi content creator from Indore | UPSC/JEE/NEET education enthusiast",
+    "portfolio": [],
+    "verified": false,
+    "joinedAt": "2026-11-17T13:00:08.402Z"
+  },
+  {
+    "id": "crt_00000108",
+    "userId": "usr_00000108",
+    "handle": "darshancast",
+    "niches": [
+      "bollywood and OTT commentary"
+    ],
+    "skills": [
+      "trailer reaction",
+      "Bollywood gossip"
+    ],
+    "city": "Vadodara",
+    "state": "Gujarat",
+    "languages": [
+      "Gujarati",
+      "Hindi",
+      "English"
+    ],
+    "platforms": [
+      {
+        "platform": "shorts",
+        "handle": "darshan_bollywoodandcommentary",
+        "followers": 18011,
+        "avgViews": 5459,
+        "engagementRate": 0.07465990977237465
+      },
+      {
+        "platform": "x",
+        "handle": "darshanhub",
+        "followers": 18011,
+        "avgViews": 5459,
+        "engagementRate": 0.07465990977237465
+      },
+      {
+        "platform": "youtube",
+        "handle": "the.ahmedabad.girl",
+        "followers": 18011,
+        "avgViews": 5459,
+        "engagementRate": 0.07465990977237465
+      }
+    ],
+    "priceBandInr": {
+      "min": 14691,
+      "max": 22037
+    },
+    "ratingAvg": 4.5,
+    "ratingCount": 192,
+    "completedProjects": 120,
+    "availability": "available",
+    "bio": "Hinglish content creator | Vadodara | bollywood and OTT commentary",
+    "portfolio": [],
+    "verified": false,
+    "joinedAt": "2026-12-01T13:00:08.402Z"
+  },
+  {
+    "id": "crt_00000109",
+    "userId": "usr_00000109",
+    "handle": "madhavdilli",
+    "niches": [
+      "street food and regional cuisine"
+    ],
+    "skills": [
+      "food styling",
+      "recipe development"
+    ],
+    "city": "Ranchi",
+    "state": "Jharkhand",
+    "languages": [
+      "Hindi",
+      "English"
+    ],
+    "platforms": [
+      {
+        "platform": "youtube",
+        "handle": "madhav.talks",
+        "followers": 15032,
+        "avgViews": 5229,
+        "engagementRate": 0.04837682086238098
+      }
+    ],
+    "priceBandInr": {
+      "min": 16186,
+      "max": 24280
+    },
+    "ratingAvg": 4.4,
+    "ratingCount": 196,
+    "completedProjects": 163,
+    "availability": "busy",
+    "bio": "Ranchi creator | Malayalam short-form content",
+    "portfolio": [],
+    "verified": false,
+    "joinedAt": "2026-10-03T13:00:08.402Z"
+  },
+  {
+    "id": "crt_00000110",
+    "userId": "usr_00000110",
+    "handle": "madhavan_reels",
+    "niches": [
+      "D2C beauty and skincare"
+    ],
+    "skills": [
+      "acne care",
+      "product review",
+      "makeup tutorial",
+      "skincare routine"
+    ],
+    "city": "Chennai",
+    "state": "Tamil Nadu",
+    "languages": [
+      "Tamil",
+      "English"
+    ],
+    "platforms": [
+      {
+        "platform": "shorts",
+        "handle": "cast.madhavan",
+        "followers": 201217,
+        "avgViews": 47274,
+        "engagementRate": 0.04192077153407055
+      },
+      {
+        "platform": "instagram",
+        "handle": "desimadhavan",
+        "followers": 201217,
+        "avgViews": 47274,
+        "engagementRate": 0.04192077153407055
+      }
+    ],
+    "priceBandInr": {
+      "min": 38904,
+      "max": 58356
+    },
+    "ratingAvg": 3.9,
+    "ratingCount": 279,
+    "completedProjects": 155,
+    "availability": "available",
+    "bio": "Chennai photographer | street & event coverage",
+    "portfolio": [],
+    "verified": false,
+    "joinedAt": "2026-08-28T13:00:08.402Z"
+  },
+  {
+    "id": "crt_00000111",
+    "userId": "usr_00000111",
+    "handle": "the.vadodara.girl",
+    "niches": [
+      "gaming (BGMI, Free Fire)"
+    ],
+    "skills": [
+      "livestreaming",
+      "mobile gaming",
+      "BGMI gameplay",
+      "Free Fire gameplay"
+    ],
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "languages": [
+      "Gujarati",
+      "Hindi",
+      "English"
+    ],
+    "platforms": [
+      {
+        "platform": "shorts",
+        "handle": "the.ahmedabad.girl",
+        "followers": 17311,
+        "avgViews": 7726,
+        "engagementRate": 0.045680176346953996
+      },
+      {
+        "platform": "youtube",
+        "handle": "bhavna_reels",
+        "followers": 17311,
+        "avgViews": 7726,
+        "engagementRate": 0.045680176346953996
+      },
+      {
+        "platform": "instagram",
+        "handle": "vadodara_bhavna",
+        "followers": 17311,
+        "avgViews": 7726,
+        "engagementRate": 0.045680176346953996
+      }
+    ],
+    "priceBandInr": {
+      "min": 7282,
+      "max": 10924
+    },
+    "ratingAvg": 4.8,
+    "ratingCount": 229,
+    "completedProjects": 161,
+    "availability": "available",
+    "bio": "Ahmedabad creator | Gujarati cultural content",
+    "portfolio": [],
+    "verified": true,
+    "joinedAt": "2026-08-20T13:00:08.402Z"
+  },
+  {
+    "id": "crt_00000112",
+    "userId": "usr_00000112",
+    "handle": "rajinderlens",
+    "niches": [
+      "tech reviews"
+    ],
+    "skills": [
+      "smartphone review",
+      "comparison video"
+    ],
+    "city": "Chandigarh",
+    "state": "Chandigarh",
+    "languages": [
+      "Punjabi",
+      "Hindi",
+      "English"
+    ],
+    "platforms": [
+      {
+        "platform": "x",
+        "handle": "ludhiana.rajinder",
+        "followers": 10284,
+        "avgViews": 3419,
+        "engagementRate": 0.04470255666521903
+      },
+      {
+        "platform": "shorts",
+        "handle": "creates.rajinder",
+        "followers": 10284,
+        "avgViews": 3419,
+        "engagementRate": 0.04470255666521903
+      }
+    ],
+    "priceBandInr": {
+      "min": 14946,
+      "max": 22418
+    },
+    "ratingAvg": 4.8,
+    "ratingCount": 207,
+    "completedProjects": 182,
+    "availability": "busy",
+    "bio": "Chandigarh creator | Malayalam short-form content",
+    "portfolio": [],
+    "verified": true,
+    "joinedAt": "2026-11-30T13:00:08.402Z"
+  },
+  {
+    "id": "crt_00000113",
+    "userId": "usr_00000113",
+    "handle": "aditi.diaries",
+    "niches": [
+      "gaming (BGMI, Free Fire)"
+    ],
+    "skills": [
+      "livestreaming",
+      "Free Fire gameplay"
+    ],
+    "city": "Bhopal",
+    "state": "Madhya Pradesh",
+    "languages": [
+      "Hindi",
+      "English"
+    ],
+    "platforms": [
+      {
+        "platform": "instagram",
+        "handle": "cast_aditi",
+        "followers": 13649,
+        "avgViews": 4250,
+        "engagementRate": 0.06202493457636445
+      },
+      {
+        "platform": "x",
+        "handle": "aditi.gamingreeire",
+        "followers": 13649,
+        "avgViews": 4250,
+        "engagementRate": 0.06202493457636445
+      },
+      {
+        "platform": "youtube",
+        "handle": "aditigamingreeire",
+        "followers": 13649,
+        "avgViews": 4250,
+        "engagementRate": 0.06202493457636445
+      }
+    ],
+    "priceBandInr": {
+      "min": 13000,
+      "max": 19500
+    },
+    "ratingAvg": 4.4,
+    "ratingCount": 35,
+    "completedProjects": 19,
+    "availability": "available",
+    "bio": "Bhopal creator | Malayalam short-form content",
+    "portfolio": [],
+    "verified": false,
+    "joinedAt": "2026-10-03T13:00:08.402Z"
+  },
+  {
+    "id": "crt_00000114",
+    "userId": "usr_00000114",
+    "handle": "hubprajakta",
+    "niches": [
+      "ethnic wear and wedding"
+    ],
+    "skills": [
+      "saree draping",
+      "wedding fashion",
+      "ethnic wear styling"
+    ],
+    "city": "Nagpur",
+    "state": "Maharashtra",
+    "languages": [
+      "Marathi",
+      "Hindi",
+      "English"
+    ],
+    "platforms": [
+      {
+        "platform": "x",
+        "handle": "desiprajaktaethnicwearandwedding",
+        "followers": 90014,
+        "avgViews": 31641,
+        "engagementRate": 0.05395911124627085
+      },
+      {
+        "platform": "youtube",
+        "handle": "desiprajaktaethnicwearandwedding",
+        "followers": 90014,
+        "avgViews": 31641,
+        "engagementRate": 0.05395911124627085
+      },
+      {
+        "platform": "shorts",
+        "handle": "gram.prajakta",
+        "followers": 90014,
+        "avgViews": 31641,
+        "engagementRate": 0.05395911124627085
+      }
+    ],
+    "priceBandInr": {
+      "min": 54982,
+      "max": 82472
+    },
+    "ratingAvg": 4.5,
+    "ratingCount": 174,
+    "completedProjects": 113,
+    "availability": "busy",
+    "bio": "Nagpur | ethnic wear and wedding | collab for brand deals",
+    "portfolio": [],
+    "verified": false,
+    "joinedAt": "2026-11-02T13:00:08.403Z"
+  },
+  {
+    "id": "crt_00000115",
+    "userId": "usr_00000115",
+    "handle": "amruthashoots",
+    "niches": [
+      "ethnic wear and wedding"
+    ],
+    "skills": [
+      "wedding fashion",
+      "bridal makeup",
+      "saree draping"
+    ],
+    "city": "Thiruvananthapuram",
+    "state": "Kerala",
+    "languages": [
+      "Malayalam",
+      "English"
+    ],
+    "platforms": [
+      {
+        "platform": "x",
+        "handle": "the.malayali.guy",
+        "followers": 22016,
+        "avgViews": 7602,
+        "engagementRate": 0.06884351655581117
+      }
+    ],
+    "priceBandInr": {
+      "min": 10011,
+      "max": 15017
+    },
+    "ratingAvg": 4.6,
+    "ratingCount": 279,
+    "completedProjects": 167,
+    "availability": "available",
+    "bio": "Hinglish content creator | Thiruvananthapuram | ethnic wear and wedding",
+    "portfolio": [],
+    "verified": false,
+    "joinedAt": "2026-10-01T13:00:08.403Z"
+  },
+  {
+    "id": "crt_00000116",
+    "userId": "usr_00000116",
+    "handle": "the_agra_guy",
+    "niches": [
+      "tech reviews"
+    ],
+    "skills": [
+      "smartphone review",
+      "gadget unboxing"
+    ],
+    "city": "Ujjain",
+    "state": "Madhya Pradesh",
+    "languages": [
+      "Hindi",
+      "English"
+    ],
+    "platforms": [
+      {
+        "platform": "x",
+        "handle": "avnibanarasi",
+        "followers": 63630,
+        "avgViews": 19014,
+        "engagementRate": 0.033021347244042286
+      },
+      {
+        "platform": "shorts",
+        "handle": "avni_techreviews",
+        "followers": 63630,
+        "avgViews": 19014,
+        "engagementRate": 0.033021347244042286
+      },
+      {
+        "platform": "youtube",
+        "handle": "dilliavni",
+        "followers": 63630,
+        "avgViews": 19014,
+        "engagementRate": 0.033021347244042286
+      }
+    ],
+    "priceBandInr": {
+      "min": 37524,
+      "max": 56286
+    },
+    "ratingAvg": 4.2,
+    "ratingCount": 149,
+    "completedProjects": 178,
+    "availability": "busy",
+    "bio": "Ujjain editor | Awadhi storytelling & reels",
+    "portfolio": [],
+    "verified": false,
+    "joinedAt": "2026-08-21T13:00:08.403Z"
+  },
+  {
+    "id": "crt_00000117",
+    "userId": "usr_00000117",
+    "handle": "desikunal",
+    "niches": [
+      "street food and regional cuisine"
+    ],
+    "skills": [
+      "food styling",
+      "recipe development"
+    ],
+    "city": "Nagpur",
+    "state": "Maharashtra",
+    "languages": [
+      "Marathi",
+      "Hindi",
+      "English"
+    ],
+    "platforms": [
+      {
+        "platform": "shorts",
+        "handle": "kunaldiaries",
+        "followers": 8545,
+        "avgViews": 3753,
+        "engagementRate": 0.08611361873012818
+      }
+    ],
+    "priceBandInr": {
+      "min": 4054,
+      "max": 6080
+    },
+    "ratingAvg": 4.6,
+    "ratingCount": 30,
+    "completedProjects": 115,
+    "availability": "busy",
+    "bio": "Nagpur | street food and regional cuisine | collab for brand deals",
+    "portfolio": [],
+    "verified": false,
+    "joinedAt": "2026-11-28T13:00:08.403Z"
+  },
+  {
+    "id": "crt_00000118",
+    "userId": "usr_00000118",
+    "handle": "desi.rishi.techreviews",
+    "niches": [
+      "tech reviews"
+    ],
+    "skills": [
+      "tech explainer",
+      "comparison video"
+    ],
+    "city": "Delhi",
+    "state": "Delhi",
+    "languages": [
+      "Hindi",
+      "English"
+    ],
+    "platforms": [
+      {
+        "platform": "instagram",
+        "handle": "desi.rishi.techreviews",
+        "followers": 94538,
+        "avgViews": 28570,
+        "engagementRate": 0.04534733970774043
+      },
+      {
+        "platform": "youtube",
+        "handle": "agra_rishi",
+        "followers": 94538,
+        "avgViews": 28570,
+        "engagementRate": 0.04534733970774043
+      },
+      {
+        "platform": "shorts",
+        "handle": "rishitalks",
+        "followers": 94538,
+        "avgViews": 28570,
+        "engagementRate": 0.04534733970774043
+      }
+    ],
+    "priceBandInr": {
+      "min": 61046,
+      "max": 91568
+    },
+    "ratingAvg": 4.3,
+    "ratingCount": 21,
+    "completedProjects": 121,
+    "availability": "busy",
+    "bio": "Delhi videographer | South Indian brand campaigns",
+    "portfolio": [],
+    "verified": false,
+    "joinedAt": "2026-10-27T13:00:08.403Z"
+  },
+  {
+    "id": "crt_00000119",
+    "userId": "usr_00000119",
+    "handle": "desi_navjot_ethnicwearandwedding",
+    "niches": [
+      "ethnic wear and wedding"
+    ],
+    "skills": [
+      "ethnic wear styling",
+      "wedding fashion"
+    ],
+    "city": "Chandigarh",
+    "state": "Chandigarh",
+    "languages": [
+      "Punjabi",
+      "Hindi",
+      "English"
+    ],
+    "platforms": [
+      {
+        "platform": "instagram",
+        "handle": "shootsnavjot",
+        "followers": 125679,
+        "avgViews": 41235,
+        "engagementRate": 0.03930550166156736
+      },
+      {
+        "platform": "x",
+        "handle": "navjot_ethnicwearandwedding",
+        "followers": 125679,
+        "avgViews": 41235,
+        "engagementRate": 0.03930550166156736
+      }
+    ],
+    "priceBandInr": {
+      "min": 38535,
+      "max": 57803
+    },
+    "ratingAvg": 4.5,
+    "ratingCount": 189,
+    "completedProjects": 109,
+    "availability": "busy",
+    "bio": "Chandigarh creator | Malayalam short-form content",
+    "portfolio": [],
+    "verified": false,
+    "joinedAt": "2026-11-27T13:00:08.403Z"
+  },
+  {
+    "id": "crt_00000120",
+    "userId": "usr_00000120",
+    "handle": "desi.nisha.cricketand",
+    "niches": [
+      "cricket and IPL"
+    ],
+    "skills": [
+      "cricket commentary",
+      "sports editing",
+      "live reaction"
+    ],
+    "city": "Nashik",
+    "state": "Maharashtra",
+    "languages": [
+      "Marathi",
+      "Hindi",
+      "English"
+    ],
+    "platforms": [
+      {
+        "platform": "x",
+        "handle": "desi.nisha.cricketand",
+        "followers": 109404,
+        "avgViews": 35032,
+        "engagementRate": 0.0389876742542227
+      },
+      {
+        "platform": "shorts",
+        "handle": "nishacricketand",
+        "followers": 109404,
+        "avgViews": 35032,
+        "engagementRate": 0.0389876742542227
+      },
+      {
+        "platform": "youtube",
+        "handle": "nishacricketand",
+        "followers": 109404,
+        "avgViews": 35032,
+        "engagementRate": 0.0389876742542227
+      }
+    ],
+    "priceBandInr": {
+      "min": 73020,
+      "max": 109530
+    },
+    "ratingAvg": 4.4,
+    "ratingCount": 36,
+    "completedProjects": 168,
+    "availability": "busy",
+    "bio": "cricket and IPL content from the streets of Nashik",
+    "portfolio": [],
+    "verified": false,
+    "joinedAt": "2026-09-17T13:00:08.403Z"
+  },
+  {
+    "id": "crt_00000121",
+    "userId": "usr_00000121",
+    "handle": "desigayatri2beautyandskincare",
+    "niches": [
+      "D2C beauty and skincare"
+    ],
+    "skills": [
+      "acne care",
+      "product review",
+      "makeup tutorial",
+      "skincare routine"
+    ],
+    "city": "Patna",
+    "state": "Bihar",
+    "languages": [
+      "Hindi",
+      "Bhojpuri",
+      "English"
+    ],
+    "platforms": [
+      {
+        "platform": "instagram",
+        "handle": "desigayatri2beautyandskincare",
+        "followers": 10681,
+        "avgViews": 3860,
+        "engagementRate": 0.06876881944685448
+      },
+      {
+        "platform": "x",
+        "handle": "the_agra_guy",
+        "followers": 10681,
+        "avgViews": 3860,
+        "engagementRate": 0.06876881944685448
+      },
+      {
+        "platform": "youtube",
+        "handle": "the_dilli_guy",
+        "followers": 10681,
+        "avgViews": 3860,
+        "engagementRate": 0.06876881944685448
+      }
+    ],
+    "priceBandInr": {
+      "min": 19358,
+      "max": 29036
+    },
+    "ratingAvg": 4.6,
+    "ratingCount": 60,
+    "completedProjects": 8,
+    "availability": "busy",
+    "bio": "Patna creator | Bollywood-style short-form content",
+    "portfolio": [],
+    "verified": false,
+    "joinedAt": "2026-11-18T13:00:08.403Z"
+  },
+  {
+    "id": "crt_00000122",
+    "userId": "usr_00000122",
+    "handle": "kavyaeducation",
+    "niches": [
+      "UPSC/JEE/NEET education"
+    ],
+    "skills": [
+      "previous year questions",
+      "study routine",
+      "subject explanation"
+    ],
+    "city": "Bhopal",
+    "state": "Madhya Pradesh",
+    "languages": [
+      "Hindi",
+      "English"
+    ],
+    "platforms": [
+      {
+        "platform": "instagram",
+        "handle": "prayag.kavya",
+        "followers": 212656,
+        "avgViews": 53550,
+        "engagementRate": 0.0314450494669017
+      },
+      {
+        "platform": "youtube",
+        "handle": "kavyavibes",
+        "followers": 212656,
+        "avgViews": 53550,
+        "engagementRate": 0.0314450494669017
+      },
+      {
+        "platform": "x",
+        "handle": "the.dilli.guy",
+        "followers": 212656,
+        "avgViews": 53550,
+        "engagementRate": 0.0314450494669017
+      }
+    ],
+    "priceBandInr": {
+      "min": 50670,
+      "max": 76004
+    },
+    "ratingAvg": 4.4,
+    "ratingCount": 275,
+    "completedProjects": 185,
+    "availability": "busy",
+    "bio": "Bhopal creator | Malayalam short-form content",
+    "portfolio": [],
+    "verified": false,
+    "joinedAt": "2026-08-16T13:00:08.403Z"
+  },
+  {
+    "id": "crt_00000123",
+    "userId": "usr_00000123",
+    "handle": "frames_pranav",
+    "niches": [
+      "D2C beauty and skincare"
+    ],
+    "skills": [
+      "skincare routine",
+      "makeup tutorial"
+    ],
+    "city": "Ujjain",
+    "state": "Madhya Pradesh",
+    "languages": [
+      "Hindi",
+      "English"
+    ],
+    "platforms": [
+      {
+        "platform": "x",
+        "handle": "pranav2beautyandskincare",
+        "followers": 47750,
+        "avgViews": 14425,
+        "engagementRate": 0.06290196380179887
+      }
+    ],
+    "priceBandInr": {
+      "min": 16138,
+      "max": 24208
+    },
+    "ratingAvg": 4.4,
+    "ratingCount": 94,
+    "completedProjects": 176,
+    "availability": "busy",
+    "bio": "Ujjain creator | regional reels & brand ads",
+    "portfolio": [],
+    "verified": false,
+    "joinedAt": "2026-09-23T13:00:08.403Z"
+  },
+  {
+    "id": "crt_00000124",
+    "userId": "usr_00000124",
+    "handle": "cast.sumer",
+    "niches": [
+      "startup and career"
+    ],
+    "skills": [
+      "resume building",
+      "interview prep",
+      "career advice",
+      "startup story"
+    ],
+    "city": "Udaipur",
+    "state": "Rajasthan",
+    "languages": [
+      "Hindi",
+      "Rajasthani",
+      "English"
+    ],
+    "platforms": [
+      {
+        "platform": "youtube",
+        "handle": "lens.sumer",
+        "followers": 11874,
+        "avgViews": 5804,
+        "engagementRate": 0.07125582466629701
+      }
+    ],
+    "priceBandInr": {
+      "min": 22014,
+      "max": 33022
+    },
+    "ratingAvg": 4.9,
+    "ratingCount": 90,
+    "completedProjects": 105,
+    "availability": "busy",
+    "bio": "Udaipur editor | Awadhi storytelling & reels",
+    "portfolio": [],
+    "verified": true,
+    "joinedAt": "2026-10-14T13:00:08.403Z"
+  }
+]

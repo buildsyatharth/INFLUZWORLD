@@ -1,0 +1,187 @@
+[
+  {
+    "id": "ed_001",
+    "name": "Arjun Mehta",
+    "city": "Mumbai",
+    "specialty": "Reels & short-form",
+    "tools": [
+      "Premiere Pro",
+      "After Effects"
+    ],
+    "turnaroundHours": 24,
+    "ratingAvg": 4.9,
+    "verified": true,
+    "role": "Video Editor",
+    "languages": [
+      "Hindi",
+      "English",
+      "Marathi"
+    ],
+    "skills": [
+      "Premiere Pro",
+      "After Effects"
+    ],
+    "bio": "Arjun Mehta | Mumbai editor | vetted on Influzworld"
+  },
+  {
+    "id": "ed_002",
+    "name": "Sneha Iyer",
+    "city": "Bengaluru",
+    "specialty": "Brand films & commercials",
+    "tools": [
+      "Final Cut Pro",
+      "DaVinci Resolve"
+    ],
+    "turnaroundHours": 48,
+    "ratingAvg": 4.9,
+    "verified": true,
+    "role": "Video Editor",
+    "languages": [
+      "English",
+      "Hindi",
+      "Kannada"
+    ],
+    "skills": [
+      "Final Cut Pro",
+      "DaVinci Resolve"
+    ],
+    "bio": "Sneha Iyer | Bengaluru editor | vetted on Influzworld"
+  },
+  {
+    "id": "ed_003",
+    "name": "Kabir Das",
+    "city": "Delhi",
+    "specialty": "Documentary & long-form",
+    "tools": [
+      "Premiere Pro"
+    ],
+    "turnaroundHours": 12,
+    "ratingAvg": 4.7,
+    "verified": true,
+    "role": "Video Editor",
+    "languages": [
+      "Hindi",
+      "English"
+    ],
+    "skills": [
+      "Premiere Pro"
+    ],
+    "bio": "Kabir Das | Delhi editor | vetted on Influzworld"
+  },
+  {
+    "id": "ed_004",
+    "name": "Ananya Reddy",
+    "city": "Hyderabad",
+    "specialty": "Corporate & testimonial",
+    "tools": [
+      "Final Cut Pro"
+    ],
+    "turnaroundHours": 24,
+    "ratingAvg": 4.7,
+    "verified": true,
+    "role": "Video Editor",
+    "languages": [
+      "Hindi",
+      "English",
+      "Telugu"
+    ],
+    "skills": [
+      "Final Cut Pro"
+    ],
+    "bio": "Ananya Reddy | Hyderabad editor | vetted on Influzworld"
+  },
+  {
+    "id": "ed_005",
+    "name": "Rohan Kapoor",
+    "city": "Pune",
+    "specialty": "Wedding films",
+    "tools": [
+      "After Effects",
+      "Cinema 4D"
+    ],
+    "turnaroundHours": 72,
+    "ratingAvg": 4.9,
+    "verified": true,
+    "role": "Video Editor",
+    "languages": [
+      "Hindi",
+      "English",
+      "Marathi"
+    ],
+    "skills": [
+      "After Effects",
+      "Cinema 4D"
+    ],
+    "bio": "Rohan Kapoor | Pune editor | vetted on Influzworld"
+  },
+  {
+    "id": "ed_006",
+    "name": "Ira Desai",
+    "city": "Ahmedabad",
+    "specialty": "Travel & food",
+    "tools": [
+      "Premiere Pro",
+      "DaVinci Resolve"
+    ],
+    "turnaroundHours": 36,
+    "ratingAvg": 4.7,
+    "verified": true,
+    "role": "Video Editor",
+    "languages": [
+      "Hindi",
+      "English",
+      "Gujarati"
+    ],
+    "skills": [
+      "Premiere Pro",
+      "DaVinci Resolve"
+    ],
+    "bio": "Ira Desai | Ahmedabad editor | vetted on Influzworld"
+  },
+  {
+    "id": "ed_007",
+    "name": "Veer Singh",
+    "city": "Chandigarh",
+    "specialty": "Music videos",
+    "tools": [
+      "After Effects"
+    ],
+    "turnaroundHours": 48,
+    "ratingAvg": 4.9,
+    "verified": true,
+    "role": "Video Editor",
+    "languages": [
+      "Punjabi",
+      "Hindi",
+      "English"
+    ],
+    "skills": [
+      "After Effects"
+    ],
+    "bio": "Veer Singh | Chandigarh editor | vetted on Influzworld"
+  },
+  {
+    "id": "ed_008",
+    "name": "Zara Ali",
+    "city": "Kolkata",
+    "specialty": "Fashion & lookbooks",
+    "tools": [
+      "Final Cut Pro",
+      "Premiere Pro"
+    ],
+    "turnaroundHours": 24,
+    "ratingAvg": 4.7,
+    "verified": true,
+    "role": "Video Editor",
+    "languages": [
+      "Hindi",
+      "English",
+      "Bengali"
+    ],
+    "skills": [
+      "Final Cut Pro",
+      "Premiere Pro"
+    ],
+    "bio": "Zara Ali | Kolkata editor | vetted on Influzworld"
+  }
+]

@@ -1,0 +1,10 @@
+[
+  { "id": "ed_001", "userId": "usr_012", "name": "Editor One", "turnaroundHours": 24, "software": ["Premiere Pro", "After Effects"], "rating": 4.9 },
+  { "id": "ed_002", "userId": "usr_012", "name": "Editor One", "turnaroundHours": 48, "software": ["Final Cut Pro", "DaVinci Resolve"], "rating": 4.9 },
+  { "id": "ed_003", "userId": "usr_013", "name": "Editor Two", "turnaroundHours": 12, "software": ["Premiere Pro"], "rating": 4.7 },
+  { "id": "ed_004", "userId": "usr_013", "name": "Editor Two", "turnaroundHours": 24, "software": ["Final Cut Pro"], "rating": 4.7 },
+  { "id": "ed_005", "userId": "usr_012", "name": "Editor One", "turnaroundHours": 72, "software": ["After Effects", "Cinema 4D"], "rating": 4.9 },
+  { "id": "ed_006", "userId": "usr_013", "name": "Editor Two", "turnaroundHours": 36, "software": ["Premiere Pro", "DaVinci Resolve"], "rating": 4.7 },
+  { "id": "ed_007", "userId": "usr_012", "name": "Editor One", "turnaroundHours": 48, "software": ["After Effects"], "rating": 4.9 },
+  { "id": "ed_008", "userId": "usr_013", "name": "Editor Two", "turnaroundHours": 24, "software": ["Final Cut Pro", "Premiere Pro"], "rating": 4.7 }
+]

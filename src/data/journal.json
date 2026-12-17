@@ -1,0 +1,50 @@
+[
+  {
+    "id": "jrn_001",
+    "date": "12 Nov 2026",
+    "title": "On restraint in creator work",
+    "excerpt": "Quiet rooms beat loud marketplaces. Why restraint wins.",
+    "image": "/home/journal-1.webp",
+    "to": "#journal"
+  },
+  {
+    "id": "jrn_002",
+    "date": "05 Nov 2026",
+    "title": "Why briefs need a voice",
+    "excerpt": "Hindi–English project names travel further than you think.",
+    "image": "/home/journal-2.webp",
+    "to": "#journal"
+  },
+  {
+    "id": "jrn_003",
+    "date": "29 Oct 2026",
+    "title": "The case for 48-hour edits",
+    "excerpt": "Timestamps, notes and frame-accurate review.",
+    "image": "/home/journal-3.webp",
+    "to": "#journal"
+  },
+  {
+    "id": "jrn_004",
+    "date": "18 Oct 2026",
+    "title": "Escrow, invoicing and GST/TDS",
+    "excerpt": "Why compliant payouts matter for creator brands and editors alike.",
+    "image": "/home/editor-timeline.webp",
+    "to": "#journal"
+  },
+  {
+    "id": "jrn_005",
+    "date": "09 Oct 2026",
+    "title": "Micro-creators, real reach",
+    "excerpt": "The 10K to 100K follower band that brands actually book.",
+    "image": "/home/creator-set.webp",
+    "to": "#journal"
+  },
+  {
+    "id": "jrn_006",
+    "date": "01 Oct 2026",
+    "title": "Building a vetted editor bench",
+    "excerpt": "48-hour managed edits start with editors who show up.",
+    "image": "/home/film-crew.webp",
+    "to": "#journal"
+  }
+]
