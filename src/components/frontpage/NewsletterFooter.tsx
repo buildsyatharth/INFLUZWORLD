@@ -93,8 +93,8 @@ export default function NewsletterFooter() {
       </div>
 
       <footer className="fw-footer">
-        <div className="fw-footer-wordmark" aria-hidden="true>
-          Influzworld
+        <div className="fw-footer-wordmark" aria-hidden="true">
+                  Influzworld
         </div>
 
         <div className="fw-footer-grid">

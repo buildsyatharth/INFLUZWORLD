@@ -187,7 +187,7 @@ export default function CreatorsEditors() {
         aria-label="Talent profile"
         onClick={() => setDialogOpen(false)}
       >
-        <div className="fw-talent-dialog ${dialogOpen ? "fw-talent-dialog--open" : ""}" onClick={(e) => e.stopPropagation()}>
+        <div className={`fw-talent-dialog ${dialogOpen ? "fw-talent-dialog--open" : ""}`} onClick={(e) => e.stopPropagation()}>
           <button
             type="button"
             className="fw-talent-close"
@@ -198,8 +198,8 @@ export default function CreatorsEditors() {
           </button>
           {selectedPerson && (
             <div className="fw-talent-grid">
-              <div className="fw-talent-image-fallback" aria-hidden="true>
-                {selectedPerson.initials}
+              <div className="fw-talent-image-fallback" aria-hidden="true">
+                              {selectedPerson.initials}
               </div>
               <div className="fw-talent-dialog-content">
                 <h2 className="fw-talent-dialog-name">{selectedPerson.name}</h2>
