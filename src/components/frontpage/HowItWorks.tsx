@@ -1,7 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
-
 const STEPS = [
   {
     number: "1",
@@ -50,23 +48,6 @@ const STEPS = [
 ];
 
 export default function HowItWorks() {
-  const [lineDrawn, setLineDrawn] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setLineDrawn(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.3, rootMargin: "0px 0px -10% 0px" }
-    );
-    const el = document.querySelector(".fw-how-line");
-    if (el) observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <section id="how-it-works" className="fw-how-it-works">
       <div className="fw-section-head">
@@ -75,10 +56,6 @@ export default function HowItWorks() {
       </div>
 
       <div className="fw-how-steps">
-        <div
-          className={`fw-how-line ${lineDrawn ? "fw-how-line--drawn" : ""}`}
-          aria-hidden="true"
-        />
         <ol className="fw-how-step-list">
           {STEPS.map((step, i) => (
             <li key={step.number} className="fw-how-step">

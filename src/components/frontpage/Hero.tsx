@@ -139,7 +139,7 @@ export default function FrontpageHero() {
             className="fw-hero-poster"
             onError={() => setPosterFailed(true)}
           />
-          {(posterFailed || true) && (
+          {posterFailed && (
             <div className="fw-hero-poster--fallback" aria-hidden="true" />
           )}
         </div>

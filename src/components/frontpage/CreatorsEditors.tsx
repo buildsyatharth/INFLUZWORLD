@@ -91,86 +91,84 @@ export default function CreatorsEditors() {
       className="fw-talent-card"
       aria-label={`View profile of ${item.name}`}
     >
-      <div className="fw-talent-image-fallback" aria-hidden="true">
+      <div className="fw-talent-portrait" aria-hidden="true">
         {item.initials}
       </div>
-      <div className="fw-talent-gradient" aria-hidden="true" />
-      <div className="fw-talent-overlay">
-        <span className="fw-talent-role">{item.role}</span>
-        <h3 className="fw-talent-name">{item.name}</h3>
-        <p className="fw-talent-city">{item.city}</p>
-        <ul className="fw-talent-tags">
-          {item.skills.slice(0, 3).map((skill: string) => (
-            <li key={skill} className="fw-talent-tag">{skill}</li>
-          ))}
-        </ul>
-        {"followers" in item && (
-          <>
-            <p className="fw-talent-followers">{item.followers.toLocaleString("en-IN")} followers</p>
-            <div className="fw-talent-languages">
-              <span className="fw-talent-chip">{item.language}</span>
-            </div>
-          </>
-        )}
-      </div>
+      <span className="fw-talent-role">{item.role}</span>
+      <h3 className="fw-talent-name">{item.name}</h3>
+      <p className="fw-talent-city">{item.city}</p>
+      <ul className="fw-talent-tags">
+        {item.skills.slice(0, 3).map((skill: string) => (
+          <li key={skill} className="fw-talent-tag">{skill}</li>
+        ))}
+      </ul>
+      {"followers" in item && (
+        <>
+          <p className="fw-talent-followers">{item.followers.toLocaleString("en-IN")} followers</p>
+          <div className="fw-talent-languages">
+            <span className="fw-talent-chip">{item.language}</span>
+          </div>
+        </>
+      )}
     </article>
   ));
 
   return (
     <section id={tab === "creators" ? "creators" : "editors"} className="fw-creators-editors">
-      <div className="fw-ce-section-head">
-        <span className="fw-eyebrow">{tab === "creators" ? "Creators" : "Editors"}</span>
-        <h2 className="fw-section-title">
-          {tab === "creators" ? "Creators & editors" : "Vetted editors"}
-        </h2>
-      </div>
-
-      <div className="fw-ce-tabs">
-        <button
-          className="fw-ce-tab"
-          aria-selected={tab === "creators"}
-          onClick={() => setTab("creators")}
-        >
-          Creators
-        </button>
-        <button
-          className="fw-ce-tab"
-          aria-selected={tab === "editors"}
-          onClick={() => setTab("editors")}
-        >
-          Editors
-        </button>
-      </div>
-
-      <div className="fw-ce-wrap">
-        <button
-          type="button"
-          className={`fw-ce-arrow fw-ce-arrow--prev ${!canPrev ? "fw-ce-arrow--disabled" : ""}`}
-          onClick={() => scrollByPage(-1)}
-          disabled={!canPrev}
-          aria-label="Previous"
-        >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M15 18l-6-6 6-6" />
-          </svg>
-        </button>
-
-        <div ref={rowRef} className="fw-ce-row" onScroll={() => {}}>
-          {cardItems}
+      <div className="mx-auto max-w-[1200px] px-6">
+        <div className="fw-ce-section-head">
+          <span className="fw-eyebrow">{tab === "creators" ? "Creators" : "Editors"}</span>
+          <h2 className="fw-section-title">
+            {tab === "creators" ? "Creators & editors" : "Vetted editors"}
+          </h2>
         </div>
 
-        <button
-          type="button"
-          className={`fw-ce-arrow fw-ce-arrow--next ${!canNext ? "fw-ce-arrow--disabled" : ""}`}
-          onClick={() => scrollByPage(1)}
-          disabled={!canNext}
-          aria-label="Next"
-        >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M9 18l6-6-6-6" />
-          </svg>
-        </button>
-      </div>
+        <div className="fw-ce-tabs">
+          <button
+            className="fw-ce-tab"
+            aria-selected={tab === "creators"}
+            onClick={() => setTab("creators")}
+          >
+            Creators
+          </button>
+          <button
+            className="fw-ce-tab"
+            aria-selected={tab === "editors"}
+            onClick={() => setTab("editors")}
+          >
+            Editors
+          </button>
+        </div>
+
+        <div className="fw-ce-wrap">
+          <button
+            type="button"
+            className={`fw-ce-arrow fw-ce-arrow--prev ${!canPrev ? "fw-ce-arrow--disabled" : ""}`}
+            onClick={() => scrollByPage(-1)}
+            disabled={!canPrev}
+            aria-label="Previous"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+          </button>
+
+          <div ref={rowRef} className="fw-ce-row overflow-hidden" onScroll={() => {}}>
+            {cardItems}
+          </div>
+
+          <button
+            type="button"
+            className={`fw-ce-arrow fw-ce-arrow--next ${!canNext ? "fw-ce-arrow--disabled" : ""}`}
+            onClick={() => scrollByPage(1)}
+            disabled={!canNext}
+            aria-label="Next"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M9 18l6-6-6-6" />
+            </svg>
+          </button>
+        </div>
 
       <div className="fw-ce-dots">
         {Array.from({ length: totalPages }).map((_, i) => (
@@ -181,6 +179,7 @@ export default function CreatorsEditors() {
             onClick={() => goToPage(i)}
           />
         ))}
+      </div>
       </div>
 
       {/* Dialog */}

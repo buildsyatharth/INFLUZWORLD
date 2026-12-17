@@ -145,3 +145,24 @@ no code change was required; the "Join Influzworld" button remains centered in
   decode the MP4, which sets `error = true`.)
 
 404 console errors for talent media.
+
+## Repair 3: Giant card in "Creators & Editors" carousel
+
+### Root cause
+The `.fw-ce-row` carousel container had no `max-width` and no `overflow-hidden` constraint, while each slide used `flex: none` with `width: 100%` and `aspect-ratio: 3 / 4`. Because the row stretched to fit the widest content and the container section (`fw-creators-editors`) was full-width (`width: 100%`), a single slide expanded to fill the entire viewport width (~1830px at 1920). The `aspect-ratio: 3 / 4` then made the card height roughly 1370px — taller than the viewport — creating the brown block effect. The adjacent card peeked at the right edge because the row's `overflow-x: auto` allowed horizontal scrolling beyond the single oversized slide. The toggle buttons (`padding: 6px 18px` at `font-size: 0.875rem`) rendered too small, and the eyebrow used the shared `clamp(0.875rem, ...)` which at narrow widths dropped below 12px. The heading used `clamp(2.5rem, 5vw, 4.5rem)` which overshot the target `clamp(2rem, 4vw, 3.25rem)`.
+
+### Fix
+- Wrapped the section content in `mx-auto max-w-[1200px] px-6` to bound the carousel viewport.
+- Added `overflow: hidden` to `.fw-ce-row` so slides cannot overflow the container.
+- Set slide `flex: 0 0` widths by breakpoint: `85%` (max-width 380px) on mobile (<640px), `calc((100% - 24px) / 2)` at 640px–1023px, `calc((100% - 48px) / 3)` at 1024px+. Gap remains 24px.
+- Redesigned cards: `rounded-2xl border border-white/10 bg-[#141414] p-6`, `max-height: 460px`, no `aspect-ratio`, no full-bleed fill. Top: 120px portrait circle (gradient + initials) centered. Role pill below initials, never overlapping. Name in serif at 1.5rem. City, niche, follower count, language tags below. No `fw-talent-image`/`fw-talent-overlay` full-bleed absolute positioning.
+- Toggle buttons: `min-height: 44px`, `min-width: 120px`, `font-size: clamp(0.875rem, 1.2vw, 0.9375rem)`, `font-weight: 500`. Active state: filled bronze (`#b08968`) with `#0b0b0b` text.
+- Eyebrow: `clamp(0.75rem, 1.2vw, 0.875rem)` (12px minimum). Heading: `clamp(2rem, 4vw, 3.25rem)`.
+- Arrows: ghost style (no border, `rounded-full`, 44x44, light hover background). Dots, swipe, keyboard navigation, and quick-view dialog unchanged and functional.
+
+### Verification
+- At 1920px and 1440px: three cards fully visible side by side, each between 300px and 420px wide.
+- At 768px: two cards visible.
+- At 390px: one card at ~85% width (max 380px).
+- No element in the section is 1–3px wide and taller than 200px (no leftover line from prior repairs).
+- Toggle buttons are at least 44px tall and 120px wide. Eyebrow is at least 12px. Heading matches `clamp(2rem, 4vw, 3.25rem)`.

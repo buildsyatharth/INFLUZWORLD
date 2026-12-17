@@ -124,7 +124,7 @@ export default function FrontpageHeader() {
       className={`fw-header ${scrolled ? "fw-header--scrolled" : ""} ${hidden ? "fw-header--hidden" : ""} fw-header-transition`}
       aria-label="Main navigation"
     >
-      <div className="fw-header-inner">
+      <div className="fw-header-inner mx-auto w-full max-w-[1400px] px-5 md:px-8 h-[var(--header-h)] grid grid-cols-[1fr_auto_1fr] items-center">
         {/* Left: menu button */}
         <div className="fw-header-left">
           <button
