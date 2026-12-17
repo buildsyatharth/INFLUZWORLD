@@ -1,11 +1,14 @@
 "use client";
 
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef, useCallback, useSyncExternalStore } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
+import { SmartImage } from "@/components/shared/SmartImage";
 
 const FILM_GRAIN = `url("data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noise%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.7%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noise)%22 opacity=%220.5%22/%3E%3C/svg%3E")`;
+
+const PANEL_GRADIENT = "linear-gradient(160deg, #0e1230 0%, #3b2a6b 35%, #c2417a 70%, #f2a33a 100%)";
+const PANEL_OVERLAY = "linear-gradient(to bottom, rgba(14,18,48,.65), rgba(14,18,48,.25) 45%, rgba(14,18,48,.75))";
 
 const ROLE_OPTIONS: { value: "creator" | "editor" | "brand"; label: string; color: string }[] = [
   { value: "creator", label: "Creator", color: "var(--rose)" },
@@ -123,48 +126,74 @@ export default function AuthPage() {
       ? "Log in to continue your campaigns."
       : "Create your account in under a minute.";
 
+  const reducedMotion = useSyncExternalStore(
+    (onStoreChange) => {
+      const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+      mq.addEventListener("change", onStoreChange);
+      return () => mq.removeEventListener("change", onStoreChange);
+    },
+    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    () => false
+  );
+
   return (
     <div
       className="min-h-screen flex flex-col text-[#f7f3ec] bg-gradient-to-br from-[#0e1230] via-[#170f1f] to-[#0e1230]"
     >
       {/* Desktop: two columns */}
-      <div
-        className="hidden flex-1 flex md:flex"
-        style={{ minHeight: "100svh" }}
-      >
+      <div className="hidden lg:flex lg:grid lg:grid-cols-2 min-h-[100svh] w-full overflow-x-hidden">
         {/* Left visual panel */}
-        <div className="flex-1 relative bg-[#0b0b0b] overflow-hidden">
-          <Image
+        <div className="relative overflow-hidden sticky top-0 h-svh lg:col-span-1">
+          {/* Gradient background (always visible) */}
+          <div className="absolute inset-0" style={{ background: PANEL_GRADIENT }} />
+          {/* Mountain image with slow zoom-out */}
+          <SmartImage
             src="/images/hero-mountains.jpg"
-            alt="Mountain landscape"
-            fill
-            sizes="100vw"
-            className="object-cover"
-            priority
+            className={`${
+              reducedMotion ? "" : "animate-[image-zoom_1200ms_ease-out-forwards]"
+            }`}
           />
-          <div className="absolute inset-0 z-10 bg-gradient-to-t from-[rgba(14,18,48,.7)] to-[rgba(194,65,122,.35)]" />
+          {/* Overlay gradient */}
+          <div className="absolute inset-0" style={{ background: PANEL_OVERLAY }} />
+          {/* Film grain */}
           <div
-            className="absolute inset-0 z-20 opacity-35 pointer-events-none"
+            className="absolute inset-0 opacity-20 pointer-events-none"
             style={{ backgroundImage: FILM_GRAIN }}
           />
-          <div className="relative z-30 flex flex-col h-full p-8 md:p-12 justify-between">
-            <Link href="/" className="no-underline">
-              <h2 className="font-serif text-3xl md:text-4xl font-light italic tracking-wide text-[#f7f3ec]">
-                INFLUZWORLD
-              </h2>
-            </Link>
-            <p className="mt-6 text-sm font-sans text-[#f7f3ec]/80">
-              Where talent meets brands
-            </p>
-            <div className="mt-auto space-y-4 text-xs font-sans text-[#f7f3ec]/70">
+          {/* Content layer */}
+          <div className="relative z-10 flex h-full flex-col justify-between p-10 xl:p-14">
+            <div>
+              <Link href="/" className="no-underline block">
+                <h2 className="font-serif uppercase tracking-[0.28em] pl-[calc(0.28em)] text-[#f7f3ec] text-[clamp(1.3rem,1.8vw,1.9rem)] leading-none">
+                  INFLUZWORLD
+                </h2>
+              </Link>
+              <p className="mt-[8px] font-serif italic text-[17px] text-[#f7f3ec]/85 leading-none">
+                Where talent meets brands
+              </p>
+            </div>
+            <div className="space-y-[14px]">
               {[
-                "48-hour managed edits",
-                "Escrow-backed payouts",
-                "GST/TDS-compliant invoicing",
-              ].map((line) => (
-                <div key={line} className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#b08968]" />
-                  <span>{line}</span>
+                { text: "48-hour managed edits", color: "#F2A33A", delay: 400 },
+                { text: "Escrow-backed payouts", color: "#1F8A8A", delay: 500 },
+                { text: "GST/TDS-compliant invoicing", color: "#C2417A", delay: 600 },
+              ].map((item, i) => (
+                <div
+                  key={item.text}
+                  className="flex items-center gap-3 shrink-0"
+                  style={{
+                    animation: "slide-up 400ms ease-out forwards",
+                    animationDelay: `${item.delay}ms`,
+                    opacity: 0,
+                  }}
+                >
+                  <span
+                    className="w-[10px] h-[10px] rounded-full"
+                    style={{ backgroundColor: item.color }}
+                  />
+                  <span className="text-[17px] text-[#f7f3ec] leading-none">
+                    {item.text}
+                  </span>
                 </div>
               ))}
             </div>
@@ -172,7 +201,7 @@ export default function AuthPage() {
         </div>
 
         {/* Right form column */}
-        <div className="flex-1 flex items-start justify-center p-6 md:p-12 pt-24 md:pt-[12vh]">
+        <div className="lg:col-span-1 flex items-start justify-center p-6 md:p-12 pt-24 md:pt-[12vh]">
           <AuthCard
             mode={mode}
             role={role}
@@ -196,28 +225,30 @@ export default function AuthPage() {
       </div>
 
       {/* Mobile & tablet: single column */}
-      <div className="flex-1 flex flex-col md:hidden">
+      <div className="lg:hidden min-h-[100svh] flex flex-col">
         {/* Banner */}
-        <div className="relative h-[140px] bg-[#0b0b0b] overflow-hidden">
-          <Image
+        <div className="relative overflow-hidden h-[160px]">
+          <div className="absolute inset-0" style={{ background: PANEL_GRADIENT }} />
+          <SmartImage
             src="/images/hero-mountains.jpg"
-            alt="Mountain landscape"
-            fill
-            sizes="100vw"
-            className="object-cover"
-            priority
+            className={`${
+              reducedMotion ? "" : "animate-[image-zoom_1200ms_ease-out-forwards]"
+            }`}
           />
-          <div className="absolute inset-0 z-10 bg-gradient-to-t from-[rgba(14,18,48,.7)] to-[rgba(194,65,122,.35)]" />
+          <div className="absolute inset-0" style={{ background: PANEL_OVERLAY }} />
           <div
-            className="absolute inset-0 z-20 opacity-35 pointer-events-none"
+            className="absolute inset-0 opacity-20 pointer-events-none"
             style={{ backgroundImage: FILM_GRAIN }}
           />
-          <div className="relative z-30 flex items-center p-6">
-            <Link href="/" className="no-underline">
-              <h2 className="font-serif text-2xl font-light italic tracking-wide text-[#f7f3ec]">
+          <div className="relative z-10 flex items-center p-6">
+            <Link href="/" className="no-underline block">
+              <h2 className="font-serif uppercase tracking-[0.28em] pl-[calc(0.28em)] text-[#f7f3ec] text-[clamp(1.3rem,1.8vw,1.9rem)] leading-none">
                 INFLUZWORLD
               </h2>
             </Link>
+            <p className="ml-3 mt-[8px] font-serif italic text-[17px] text-[#f7f3ec]/85 leading-none">
+              Where talent meets brands
+            </p>
           </div>
         </div>
 
@@ -243,6 +274,16 @@ export default function AuthPage() {
           />
         </div>
       </div>
+      <style>{`
+        @keyframes image-zoom {
+          from { transform: scale(1.08); }
+          to { transform: scale(1); }
+        }
+        @keyframes slide-up {
+          from { opacity: 0; transform: translateY(12px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+      `}</style>
     </div>
   );
 }
