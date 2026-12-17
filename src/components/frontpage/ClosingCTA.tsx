@@ -7,15 +7,14 @@ export default function ClosingCTA() {
     <section id="join" className="fw-closing-cta">
       <div className="fw-cta-bg">
         <Image
-          src={IMAGES.closingSea}
-          alt="Sea horizon closing background"
-          fill
-          sizes="100vw"
-          priority
-          aria-hidden="true"
-          className="fw-cta-poster"
-          loading="lazy"
-        />
+                  src={IMAGES.closingSea}
+                  alt="Sea horizon closing background"
+                  fill
+                  sizes="100vw"
+                  priority
+                  aria-hidden="true"
+                  className="fw-cta-poster"
+                />
         <div className="fw-cta-overlay" aria-hidden="true" />
         <div className="fw-cta-grain" aria-hidden="true" />
       </div>
