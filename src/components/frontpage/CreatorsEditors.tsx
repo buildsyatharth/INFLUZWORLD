@@ -104,10 +104,14 @@ export default function CreatorsEditors() {
             <li key={skill} className="fw-talent-tag">{skill}</li>
           ))}
         </ul>
-        <p className="fw-talent-followers">{item.followers.toLocaleString("en-IN")} followers</p>
-        <div className="fw-talent-languages">
-          <span className="fw-talent-chip">{item.language}</span>
-        </div>
+        {"followers" in item && (
+          <>
+            <p className="fw-talent-followers">{item.followers.toLocaleString("en-IN")} followers</p>
+            <div className="fw-talent-languages">
+              <span className="fw-talent-chip">{item.language}</span>
+            </div>
+          </>
+        )}
       </div>
     </article>
   ));

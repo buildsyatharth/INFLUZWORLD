@@ -1,4 +1,4 @@
-import { getFrontpageBrands } from "@/lib/data";
+import { getFrontpageBrands, getFrontpageCreators } from "@/lib/data";
 
 const AUDIENCE_CARDS = [
   {
