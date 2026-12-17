@@ -187,7 +187,7 @@ export default function FrontpageHero() {
         </p>
 
         <a
-          href="/signup"
+          href="/auth"
           className="fw-hero-join"
         >
           <span>Join Influzworld</span>

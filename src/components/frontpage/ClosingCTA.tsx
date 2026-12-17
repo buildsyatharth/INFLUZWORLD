@@ -28,7 +28,7 @@ export default function ClosingCTA() {
         </p>
 
         <a
-          href="/signup"
+          href="/auth"
           className="fw-cta-join"
         >
           <span>Join Influzworld</span>
