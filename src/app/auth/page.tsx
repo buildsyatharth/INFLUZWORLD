@@ -3,12 +3,12 @@
 import { useState, useEffect, useRef, useCallback, useSyncExternalStore } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import { SmartImage } from "@/components/shared/SmartImage";
 
 const FILM_GRAIN = `url("data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noise%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.7%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noise)%22 opacity=%220.5%22/%3E%3C/svg%3E")`;
 
-const PANEL_GRADIENT = "linear-gradient(160deg, #0e1230 0%, #3b2a6b 35%, #c2417a 70%, #f2a33a 100%)";
-const PANEL_OVERLAY = "linear-gradient(to bottom, rgba(14,18,48,.65), rgba(14,18,48,.25) 45%, rgba(14,18,48,.75))";
+const BASE_GRADIENT = "linear-gradient(120deg, #0e1230 0%, #2a1f5c 40%, #3a1f4f 70%, #170f1f 100%)";
 
 const ROLE_ICONS: Record<string, React.ReactNode> = {
   creator: (
@@ -159,70 +159,69 @@ export default function AuthPage() {
 
   return (
     <div
-      className="min-h-screen flex flex-col text-[#f7f3ec] bg-gradient-to-br from-[#0e1230] via-[#170f1f] to-[#0e1230]"
+      className="relative min-h-svh overflow-hidden"
+      style={{ background: BASE_GRADIENT }}
     >
-      {/* Desktop: two columns */}
-      <div className="hidden lg:flex lg:grid lg:grid-cols-2 min-h-[100svh] w-full overflow-x-hidden">
-        {/* Left visual panel */}
-        <div className="relative overflow-hidden sticky top-0 h-svh lg:col-span-1">
-          {/* Gradient background (always visible) */}
-          <div className="absolute inset-0" style={{ background: PANEL_GRADIENT }} />
-          {/* Mountain image with slow zoom-out */}
-          <SmartImage
-            src="/images/hero-mountains.jpg"
-            className={`${
-              reducedMotion ? "" : "animate-[image-zoom_1200ms_ease-out-forwards]"
-            }`}
-          />
-          {/* Overlay gradient */}
-          <div className="absolute inset-0" style={{ background: PANEL_OVERLAY }} />
-          {/* Film grain */}
-          <div
-            className="absolute inset-0 opacity-20 pointer-events-none"
-            style={{ backgroundImage: FILM_GRAIN }}
-          />
-          {/* Content layer */}
-          <div className="relative z-10 flex h-full flex-col justify-between p-10 xl:p-14">
-            <div>
-              <Link href="/" className="no-underline block">
-                <h2 className="font-serif uppercase tracking-[0.28em] pl-[calc(0.28em)] text-[#f7f3ec] text-[clamp(1.3rem,1.8vw,1.9rem)] leading-none">
-                  INFLUZWORLD
-                </h2>
-              </Link>
-              <p className="mt-[8px] font-serif italic text-[17px] text-[#f7f3ec]/85 leading-none">
-                Where talent meets brands
-              </p>
-            </div>
-            <div className="space-y-[14px]">
-              {[
-                { text: "48-hour managed edits", color: "#F2A33A", delay: 400 },
-                { text: "Escrow-backed payouts", color: "#1F8A8A", delay: 500 },
-                { text: "GST/TDS-compliant invoicing", color: "#C2417A", delay: 600 },
-              ].map((item, i) => (
-                <div
-                  key={item.text}
-                  className="flex items-center gap-3 shrink-0"
-                  style={{
-                    animation: "slide-up 400ms ease-out forwards",
-                    animationDelay: `${item.delay}ms`,
-                    opacity: 0,
-                  }}
-                >
-                  <span
-                    className="w-[10px] h-[10px] rounded-full"
-                    style={{ backgroundColor: item.color }}
-                  />
-                  <span className="text-[17px] text-[#f7f3ec] leading-none">
-                    {item.text}
-                  </span>
-                </div>
-              ))}
-            </div>
+      {/* Background layers (shared across both halves — no vertical seam) */}
+      <div
+        className="absolute left-0 top-0 h-[100svh] w-[65vw] pointer-events-none opacity-55"
+        style={{
+          maskImage: "linear-gradient(to right, black 40%, transparent 100%)",
+          WebkitMaskImage: "linear-gradient(to right, black 40%, transparent 100%)",
+        }}
+      >
+        <SmartImage src="/images/hero-mountains.jpg" className="object-cover w-full h-full" />
+      </div>
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{ background: "radial-gradient(at 20% 85%, rgba(194,65,122,0.35), 600px)" }}
+      />
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{ background: "radial-gradient(at 85% 10%, rgba(242,163,58,0.18), 500px)" }}
+      />
+      <div className="absolute inset-0 pointer-events-none opacity-10" style={{ backgroundImage: FILM_GRAIN }} />
+
+      {/* Desktop: two equal transparent columns */}
+      <div className="hidden lg:grid lg:grid-cols-2 min-h-svh w-full">
+        {/* Left column: content placed directly on the background */}
+        <div className="relative z-10 p-10 xl:p-14 flex flex-col justify-between">
+          <div>
+            <Link href="/" className="no-underline block">
+              <h2 className="font-serif uppercase tracking-[0.28em] pl-[calc(0.28em)] text-cream text-[clamp(1.3rem,1.8vw,1.9rem)] leading-none">
+                INFLUZWORLD
+              </h2>
+            </Link>
+            <p className="mt-[8px] font-serif italic text-[17px] text-cream/85 leading-none">
+              Where talent meets brands
+            </p>
+          </div>
+          <div className="space-y-[14px]">
+            {[
+              { text: "48-hour managed edits", color: "#F2A33A", delay: 400 },
+              { text: "Escrow-backed payouts", color: "#1F8A8A", delay: 500 },
+              { text: "GST/TDS-compliant invoicing", color: "#C2417A", delay: 600 },
+            ].map((item, i) => (
+              <div
+                key={item.text}
+                className="flex items-center gap-3 shrink-0"
+                style={{
+                  animation: "slide-up 400ms ease-out forwards",
+                  animationDelay: `${item.delay}ms`,
+                  opacity: 0,
+                }}
+              >
+                <span className="w-[10px] h-[10px] rounded-full" style={{ backgroundColor: item.color }} />
+                <span className="text-[17px] text-cream leading-none">
+                  {item.text}
+                </span>
+              </div>
+            ))}
           </div>
         </div>
 
-        {/* Right form column */}
-        <div className="lg:col-span-1 flex items-start justify-center p-6 md:p-12 pt-[6vh]">
+        {/* Right column: content-sized card aligned to the top */}
+        <div className="relative z-10 flex flex-col items-center pt-[10vh] px-6 lg:px-12">
           <AuthCard
             mode={mode}
             role={role}
@@ -241,39 +240,24 @@ export default function AuthPage() {
             signupError={signupError}
             signupIsLoading={signupIsLoading}
             handleSignupSubmit={handleSignupSubmit}
+            reducedMotion={reducedMotion}
           />
         </div>
       </div>
 
-      {/* Mobile & tablet: single column */}
-      <div className="lg:hidden min-h-[100svh] flex flex-col">
-        {/* Banner */}
-        <div className="relative overflow-hidden h-[160px]">
-          <div className="absolute inset-0" style={{ background: PANEL_GRADIENT }} />
-          <SmartImage
-            src="/images/hero-mountains.jpg"
-            className={`${
-              reducedMotion ? "" : "animate-[image-zoom_1200ms_ease-out-forwards]"
-            }`}
-          />
-          <div className="absolute inset-0" style={{ background: PANEL_OVERLAY }} />
-          <div
-            className="absolute inset-0 opacity-20 pointer-events-none"
-            style={{ backgroundImage: FILM_GRAIN }}
-          />
-          <div className="relative z-10 flex items-center p-6">
-            <Link href="/" className="no-underline block">
-              <h2 className="font-serif uppercase tracking-[0.28em] pl-[calc(0.28em)] text-[#f7f3ec] text-[clamp(1.3rem,1.8vw,1.9rem)] leading-none">
-                INFLUZWORLD
-              </h2>
-            </Link>
-            <p className="ml-3 mt-[8px] font-serif italic text-[17px] text-[#f7f3ec]/85 leading-none">
-              Where talent meets brands
-            </p>
-          </div>
+      {/* Mobile & tablet: single column, wordmark + tagline centered at top */}
+      <div className="lg:hidden min-h-svh flex flex-col">
+        <div className="relative z-10 px-6 pt-10 pb-12 text-center">
+          <Link href="/" className="no-underline inline-block">
+            <h2 className="font-serif uppercase tracking-[0.28em] pl-[calc(0.28em)] text-cream text-[clamp(1.3rem,1.8vw,1.9rem)] leading-none">
+              INFLUZWORLD
+            </h2>
+          </Link>
+          <p className="mt-[8px] font-serif italic text-[17px] text-cream/85 leading-none">
+            Where talent meets brands
+          </p>
         </div>
-
-        <div className="flex-1 flex items-center justify-center p-6 pt-[6vh]">
+        <div className="flex-1 px-6 pt-[6vh]">
           <AuthCard
             mode={mode}
             role={role}
@@ -292,14 +276,11 @@ export default function AuthPage() {
             signupError={signupError}
             signupIsLoading={signupIsLoading}
             handleSignupSubmit={handleSignupSubmit}
+            reducedMotion={reducedMotion}
           />
         </div>
       </div>
       <style>{`
-        @keyframes image-zoom {
-          from { transform: scale(1.08); }
-          to { transform: scale(1); }
-        }
         @keyframes slide-up {
           from { opacity: 0; transform: translateY(12px); }
           to { opacity: 1; transform: translateY(0); }
@@ -341,6 +322,7 @@ type AuthCardProps = {
   signupError: string;
   signupIsLoading: boolean;
   handleSignupSubmit: (e: React.FormEvent) => void;
+  reducedMotion: boolean;
 };
 
 function AuthCard({
@@ -361,26 +343,30 @@ function AuthCard({
   signupError,
   signupIsLoading,
   handleSignupSubmit,
+  reducedMotion,
 }: AuthCardProps) {
   const loginTabRef = useRef<HTMLButtonElement>(null);
   const signupTabRef = useRef<HTMLButtonElement>(null);
   return (
-    <div
-      className="max-w-[480px] w-full rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md p-8 shadow-2xl min-h-[640px]"
-    >
-      <div className="space-y-6">
+    <div className="max-w-[480px] w-full rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md p-8 md:p-10">
+      <motion.div
+        layout={!reducedMotion}
+        transition={{ duration: 0.25, ease: "easeInOut" }}
+        initial={false}
+        className="space-y-6"
+      >
         <div
           className={`auth-form-panel transition-all duration-250 ease-out ${
             exit ? "opacity-0 translate-y-2" : "opacity-100 translate-y-0"
           } ${enter ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"}`}
         >
-          <h1 className="font-serif text-[clamp(1.6rem,2.3vw,2.25rem)] font-light italic tracking-wide text-[#f7f3ec] leading-none">
+          <h1 className="font-serif text-[clamp(1.6rem,2.3vw,2.25rem)] font-light italic tracking-wide text-cream leading-none">
             Welcome to{" "}
             <span className="bg-gradient-to-r from-[#F2A33A] to-[#C2417A] bg-clip-text text-transparent">
               Influzworld
             </span>
           </h1>
-          <p className="mt-2 mb-7 text-[15px] font-sans text-[#f7f3ec]/60">{subtitle}</p>
+          <p className="mt-2 mb-7 text-[15px] font-sans text-cream/60">{subtitle}</p>
 
           {/* Tabs: segmented control */}
           <div
@@ -401,7 +387,7 @@ function AuthCard({
                 }
               }}
               className={`relative z-10 h-11 rounded-lg text-[15px] font-medium text-center transition-colors ${
-                mode === "login" ? "text-[#0b0b0b]" : "text-[#f7f3ec]/75"
+                mode === "login" ? "text-[#0b0b0b]" : "text-cream/75"
               }`}
             >
               Log in
@@ -419,7 +405,7 @@ function AuthCard({
                 }
               }}
               className={`relative z-10 h-11 rounded-lg text-[15px] font-medium text-center transition-colors ${
-                mode === "signup" ? "text-[#0b0b0b]" : "text-[#f7f3ec]/75"
+                mode === "signup" ? "text-[#0b0b0b]" : "text-cream/75"
               }`}
             >
               Create account
@@ -452,14 +438,35 @@ function AuthCard({
             />
           )}
         </div>
-      </div>
 
-      <Link
-        href="/"
-        className="mt-5 text-xs font-sans text-[#b08968] underline underline-offset-4 hover:text-[#a37653] transition-colors"
-      >
-        ← Back to home
-      </Link>
+        {/* Integrated Back to home: divider + "or" + ghost pill */}
+        <div className="relative mt-4">
+          <div className="border-t border-white/12" />
+          <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-white/5 px-1.5 text-[12px] font-sans text-cream/70">
+            or
+          </span>
+        </div>
+        <Link
+          href="/"
+          className="block w-full h-11 rounded-full border border-white/20 px-4 text-[15px] font-sans text-cream/90 transition-colors hover:bg-white/10 hover:border-white/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/30 flex items-center justify-center gap-2"
+        >
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+            className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:-translate-x-1"
+          >
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+          Back to home
+        </Link>
+      </motion.div>
     </div>
   );
 }
@@ -482,24 +489,24 @@ function LoginForm({
   return (
     <form onSubmit={onSubmit} className="space-y-[16px] text-left">
       <div className="space-y-[6px]">
-        <label className="text-[13px] font-sans text-[#f7f3ec]/70 leading-none">
+        <label className="text-[13px] font-sans text-cream/70 leading-none">
           Email Address
         </label>
         <input
           type="email"
-          className="w-full h-12 rounded-xl px-4 border border-white/14 bg-white/6 text-[#f7f3ec] text-[16px] placeholder-[#f7f3ec]/50 focus:outline-none focus:border-[#F2A33A] focus:ring-2 focus:ring-[#F2A33A]/40 transition-all duration-150"
+          className="w-full h-12 rounded-xl px-4 border border-white/14 bg-white/6 text-cream text-[16px] placeholder-cream/50 focus:outline-none focus:border-[#F2A33A] focus:ring-2 focus:ring-[#F2A33A]/40 transition-all duration-150"
           placeholder="you@example.com"
           value={formData.email}
           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
         />
       </div>
       <div className="space-y-[6px]">
-        <label className="text-[13px] font-sans text-[#f7f3ec]/70 leading-none">
+        <label className="text-[13px] font-sans text-cream/70 leading-none">
           Password
         </label>
         <input
           type="password"
-          className="w-full h-12 rounded-xl px-4 border border-white/14 bg-white/6 text-[#f7f3ec] text-[16px] placeholder-[#f7f3ec]/50 focus:outline-none focus:border-[#F2A33A] focus:ring-2 focus:ring-[#F2A33A]/40 transition-all duration-150"
+          className="w-full h-12 rounded-xl px-4 border border-white/14 bg-white/6 text-cream text-[16px] placeholder-cream/50 focus:outline-none focus:border-[#F2A33A] focus:ring-2 focus:ring-[#F2A33A]/40 transition-all duration-150"
           placeholder="••••••••"
           value={formData.password}
           onChange={(e) => setFormData({ ...formData, password: e.target.value })}
@@ -552,42 +559,42 @@ function SignupForm({
   return (
     <form onSubmit={onSubmit} className="space-y-[16px] text-left">
       <div className="space-y-[6px]">
-        <label className="text-[13px] font-sans text-[#f7f3ec]/70 leading-none">
+        <label className="text-[13px] font-sans text-cream/70 leading-none">
           Full Name
         </label>
         <input
-          className="w-full h-12 rounded-xl px-4 border border-white/14 bg-white/6 text-[#f7f3ec] text-[16px] placeholder-[#f7f3ec]/50 focus:outline-none focus:border-[#F2A33A] focus:ring-2 focus:ring-[#F2A33A]/40 transition-all duration-150"
+          className="w-full h-12 rounded-xl px-4 border border-white/14 bg-white/6 text-cream text-[16px] placeholder-cream/50 focus:outline-none focus:border-[#F2A33A] focus:ring-2 focus:ring-[#F2A33A]/40 transition-all duration-150"
           placeholder="John Doe"
           value={formData.name}
           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
         />
       </div>
       <div className="space-y-[6px]">
-        <label className="text-[13px] font-sans text-[#f7f3ec]/70 leading-none">
+        <label className="text-[13px] font-sans text-cream/70 leading-none">
           Email Address
         </label>
         <input
           type="email"
-          className="w-full h-12 rounded-xl px-4 border border-white/14 bg-white/6 text-[#f7f3ec] text-[16px] placeholder-[#f7f3ec]/50 focus:outline-none focus:border-[#F2A33A] focus:ring-2 focus:ring-[#F2A33A]/40 transition-all duration-150"
+          className="w-full h-12 rounded-xl px-4 border border-white/14 bg-white/6 text-cream text-[16px] placeholder-cream/50 focus:outline-none focus:border-[#F2A33A] focus:ring-2 focus:ring-[#F2A33A]/40 transition-all duration-150"
           placeholder="you@example.com"
           value={formData.email}
           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
         />
       </div>
       <div className="space-y-[6px]">
-        <label className="text-[13px] font-sans text-[#f7f3ec]/70 leading-none">
+        <label className="text-[13px] font-sans text-cream/70 leading-none">
           Password
         </label>
         <input
           type="password"
-          className="w-full h-12 rounded-xl px-4 border border-white/14 bg-white/6 text-[#f7f3ec] text-[16px] placeholder-[#f7f3ec]/50 focus:outline-none focus:border-[#F2A33A] focus:ring-2 focus:ring-[#F2A33A]/40 transition-all duration-150"
+          className="w-full h-12 rounded-xl px-4 border border-white/14 bg-white/6 text-cream text-[16px] placeholder-cream/50 focus:outline-none focus:border-[#F2A33A] focus:ring-2 focus:ring-[#F2A33A]/40 transition-all duration-150"
           placeholder="••••••••"
           value={formData.password}
           onChange={(e) => setFormData({ ...formData, password: e.target.value })}
         />
       </div>
       <div className="space-y-[6px]">
-        <label className="text-[13px] font-sans text-[#f7f3ec]/70 leading-none">
+        <label className="text-[13px] font-sans text-cream/70 leading-none">
           Role
         </label>
         <div
@@ -606,7 +613,7 @@ function SignupForm({
                 className="sr-only peer"
               />
               <label
-                className={`relative flex min-h-[84px] flex-col items-center justify-center gap-2 rounded-xl border p-3 text-[15px] cursor-pointer transition-all ${role === opt.value ? `border-2 border-[${opt.borderColor}] bg-[${opt.tintBg}] text-[#f7f3ec]` : "border-white/10 bg-white/5 text-[#f7f3ec]/60 hover:border-[${opt.borderColor}]/60"} peer-focus-visible:outline-none peer-focus-visible:ring-2 peer-focus-visible:ring-[#F2A33A]`}
+                className={`relative flex min-h-[84px] flex-col items-center justify-center gap-2 rounded-xl border p-3 text-[15px] cursor-pointer transition-all ${role === opt.value ? `border-2 border-[${opt.borderColor}] bg-[${opt.tintBg}] text-cream` : "border-white/10 bg-white/5 text-cream/60 hover:border-[${opt.borderColor}]/60"} peer-focus-visible:outline-none peer-focus-visible:ring-2 peer-focus-visible:ring-[#F2A33A]`}
               >
                 <div
                   className={`w-7 h-7 rounded-full flex items-center justify-center ${role === opt.value ? `bg-[${opt.borderColor}] text-[#0b0b0b]` : `border border-[${opt.borderColor}]/30 bg-[${opt.tintBg}]`}`}
@@ -616,7 +623,7 @@ function SignupForm({
                 <span>{opt.label}</span>
                 {role === opt.value && (
                   <span
-                    className="absolute top-2 right-2 w-3 h-3 rounded-full bg-[#0b0b0b] text-[#f7f3ec] text-[10px] flex items-center justify-center"
+                    className="absolute top-2 right-2 w-3 h-3 rounded-full bg-[#0b0b0b] text-cream text-[10px] flex items-center justify-center"
                     aria-hidden="true"
                   >
                     ✓
@@ -628,11 +635,11 @@ function SignupForm({
         </div>
       </div>
       <div className="space-y-[6px]">
-        <label className="text-[13px] font-sans text-[#f7f3ec]/70 leading-none">
+        <label className="text-[13px] font-sans text-cream/70 leading-none">
           Display Name (optional)
         </label>
         <input
-          className="w-full h-12 rounded-xl px-4 border border-white/14 bg-white/6 text-[#f7f3ec] text-[16px] placeholder-[#f7f3ec]/50 focus:outline-none focus:border-[#F2A33A] focus:ring-2 focus:ring-[#F2A33A]/40 transition-all duration-150"
+          className="w-full h-12 rounded-xl px-4 border border-white/14 bg-white/6 text-cream text-[16px] placeholder-cream/50 focus:outline-none focus:border-[#F2A33A] focus:ring-2 focus:ring-[#F2A33A]/40 transition-all duration-150"
           placeholder="yourname"
           value={formData.displayName}
           onChange={(e) =>
