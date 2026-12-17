@@ -245,7 +245,7 @@ export default function CreatorsEditors() {
                   <p className="fw-talent-dialog-campaign-meta">{selectedPerson.recentCampaign}</p>
                 </div>
                 <div className="fw-talent-join">
-                  <a href="/signup" className="fw-talent-join-btn">
+                  <a href="/auth?tab=signup" className="fw-talent-join-btn">
                     Join Influzworld to work with {selectedPerson.name.split(" ")[0]}
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <path d="M5 12h14" />

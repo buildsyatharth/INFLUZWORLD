@@ -200,7 +200,7 @@ export default function HomeHero() {
 
         <JoinButton
           label={joinButton.label}
-          to={joinButton.to}
+          to="/auth?tab=signup"
           textIndent="0.22em"
           className="home-hero-join"
         />

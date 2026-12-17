@@ -78,13 +78,13 @@ export function Navbar() {
           ) : (
             <>
               <Link
-                href="/login"
+                href="/auth"
                 className="px-3 py-2 text-xs uppercase tracking-[0.18em] text-slateMuted hover:text-ivory"
               >
                 Log In
               </Link>
               <Link
-                href="/signup"
+                href="/auth?tab=signup"
                 className="border border-champagne-400 bg-champagne-400/15 px-4 py-2 text-xs uppercase tracking-[0.18em] text-champagne-300 transition hover:bg-champagne-400 hover:text-obsidian-950"
               >
                 Sign Up

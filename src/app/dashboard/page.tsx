@@ -32,7 +32,7 @@ export default function DashboardPage() {
                   </button>
                 </div>
               ) : (
-                <Link href="/login" className="bg-sapphire text-alabaster px-5 py-2 rounded-xl font-medium hover:bg-cyan transition-colors">Sign In</Link>
+                <Link href="/auth" className="bg-sapphire text-alabaster px-5 py-2 rounded-xl font-medium hover:bg-cyan transition-colors">Sign In</Link>
               )}
             </div>
           </div>

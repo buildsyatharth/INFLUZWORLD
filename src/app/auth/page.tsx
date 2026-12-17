@@ -1,122 +1,599 @@
 "use client";
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useState, useEffect, useRef, useCallback } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 
-import { SignupForm } from "@/app/signup/SignupForm";
+const FILM_GRAIN = `url("data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noise%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.7%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noise)%22 opacity=%220.5%22/%3E%3C/svg%3E")`;
+
+const ROLE_OPTIONS: { value: "creator" | "editor" | "brand"; label: string; color: string }[] = [
+  { value: "creator", label: "Creator", color: "var(--rose)" },
+  { value: "editor", label: "Editor", color: "var(--teal)" },
+  { value: "brand", label: "Brand", color: "var(--saffron)" },
+];
 
 export default function AuthPage() {
-  const [mode, setMode] = useState<"login" | "signup">("signup");
+  const searchParams = useSearchParams();
+  const router = useRouter();
+
+  const urlRole = searchParams.get("role");
+  const urlTab = searchParams.get("tab");
+
+  const initialMode: "login" | "signup" =
+    urlTab === "signup" || urlRole ? "signup" : "login";
+  const initialRole: "creator" | "editor" | "brand" =
+    ["creator", "editor", "brand"].includes(urlRole || "")
+      ? (urlRole as "creator" | "editor" | "brand")
+      : "creator";
+
+  const [mode, setMode] = useState<"login" | "signup">(initialMode);
+  const [role, setRole] = useState<"creator" | "editor" | "brand">(initialRole);
+
+  // Keep formData.role in sync with the selected radio role.
+  useEffect(() => {
+    setSignupFormData((prev) => ({ ...prev, role }));
+  }, [role]);
+
+  const prevModeRef = useRef<"login" | "signup">(initialMode);
+  const [exit, setExit] = useState(false);
+  const [enter, setEnter] = useState(false);
+
+  // Crossfade/slide transition between tabs
+  useEffect(() => {
+    if (prevModeRef.current === mode) return;
+    setExit(true);
+    const t = setTimeout(() => {
+      setExit(false);
+      setEnter(true);
+      const t2 = setTimeout(() => setEnter(false), 250);
+      return () => clearTimeout(t2);
+    }, 120);
+    return () => clearTimeout(t);
+  }, [mode]);
+
+  useEffect(() => {
+    prevModeRef.current = mode;
+  }, [mode]);
+
+  /* ---------- Login form ---------- */
+  const [loginFormData, setLoginFormData] = useState({ email: "", password: "" });
+  const [loginError, setLoginError] = useState("");
+  const [loginIsLoading, setLoginIsLoading] = useState(false);
+
+  const handleLoginSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoginError("");
+    setLoginIsLoading(true);
+    try {
+      const res = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(loginFormData),
+      });
+      const data = await res.json();
+      if (!data.ok) {
+        setLoginError(data.error?.message || "Login failed.");
+      } else {
+        router.push("/dashboard");
+      }
+    } catch (err) {
+      setLoginError(err instanceof Error ? err.message : "Login failed.");
+    } finally {
+      setLoginIsLoading(false);
+    }
+  };
+
+  /* ---------- Signup form ---------- */
+  const [signupFormData, setSignupFormData] = useState({
+    name: "",
+    email: "",
+    password: "",
+    role: "creator",
+    displayName: "",
+  });
+  const [signupError, setSignupError] = useState("");
+  const [signupIsLoading, setSignupIsLoading] = useState(false);
+
+  const handleSignupSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSignupError("");
+    setSignupIsLoading(true);
+    try {
+      const res = await fetch("/api/auth/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(signupFormData),
+      });
+      const data = await res.json();
+      if (!data.ok) {
+        setSignupError(data.error?.message || "Signup failed.");
+      } else {
+        router.push("/dashboard");
+      }
+    } catch (err) {
+      setSignupError(err instanceof Error ? err.message : "Signup failed.");
+    } finally {
+      setSignupIsLoading(false);
+    }
+  };
+
+  const subtitle =
+    mode === "login"
+      ? "Log in to continue your campaigns."
+      : "Create your account in under a minute.";
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#0b0b0b] p-6 text-[#f7f3ec]">
-      <div className="max-w-md w-full text-center space-y-6">
-        <h1 className="text-4xl font-serif font-light italic tracking-wide">
-          Welcome to Influzworld
-        </h1>
-        <div className="flex justify-center gap-2 border-b pb-4">
-          <button
-            onClick={() => setMode("login")}
-            className={`px-4 py-2 text-sm font-medium transition-colors ${
-              mode === "login"
-                ? "text-[#b08968] border-b-2 border-[#b08968]"
-                : "text-[#f7f3ec]/50"
-            }`}
-          >
-            Log in
-          </button>
-          <button
-            onClick={() => setMode("signup")}
-            className={`px-4 py-2 text-sm font-medium transition-colors ${
-              mode === "signup"
-                ? "text-[#b08968] border-b-2 border-[#b08968]"
-                : "text-[#f7f3ec]/50"
-            }`}
-          >
-            Create account
-          </button>
+    <div
+      className="min-h-screen flex flex-col text-[#f7f3ec] bg-gradient-to-br from-[#0e1230] via-[#170f1f] to-[#0e1230]"
+    >
+      {/* Desktop: two columns */}
+      <div
+        className="hidden flex-1 flex md:flex"
+        style={{ minHeight: "100svh" }}
+      >
+        {/* Left visual panel */}
+        <div className="flex-1 relative bg-[#0b0b0b] overflow-hidden">
+          <Image
+            src="/images/hero-mountains.jpg"
+            alt="Mountain landscape"
+            fill
+            sizes="100vw"
+            className="object-cover"
+            priority
+          />
+          <div className="absolute inset-0 z-10 bg-gradient-to-t from-[rgba(14,18,48,.7)] to-[rgba(194,65,122,.35)]" />
+          <div
+            className="absolute inset-0 z-20 opacity-35 pointer-events-none"
+            style={{ backgroundImage: FILM_GRAIN }}
+          />
+          <div className="relative z-30 flex flex-col h-full p-8 md:p-12 justify-between">
+            <Link href="/" className="no-underline">
+              <h2 className="font-serif text-3xl md:text-4xl font-light italic tracking-wide text-[#f7f3ec]">
+                INFLUZWORLD
+              </h2>
+            </Link>
+            <p className="mt-6 text-sm font-sans text-[#f7f3ec]/80">
+              Where talent meets brands
+            </p>
+            <div className="mt-auto space-y-4 text-xs font-sans text-[#f7f3ec]/70">
+              {[
+                "48-hour managed edits",
+                "Escrow-backed payouts",
+                "GST/TDS-compliant invoicing",
+              ].map((line) => (
+                <div key={line} className="flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#b08968]" />
+                  <span>{line}</span>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
-        {mode === "login" ? <LoginForm /> : <SignupForm />}
-        <Link
-          href="/"
-          className="text-[#b08968] underline underline-offset-4 hover:text-[#a37653] text-sm"
-        >
-          ← Back to home
-        </Link>
+
+        {/* Right form column */}
+        <div className="flex-1 flex items-start justify-center p-6 md:p-12 pt-24 md:pt-[12vh]">
+          <AuthCard
+            mode={mode}
+            role={role}
+            setRole={setRole}
+            setMode={setMode}
+            subtitle={subtitle}
+            exit={exit}
+            enter={enter}
+            loginFormData={loginFormData}
+            setLoginFormData={setLoginFormData}
+            loginError={loginError}
+            loginIsLoading={loginIsLoading}
+            handleLoginSubmit={handleLoginSubmit}
+            signupFormData={signupFormData}
+            setSignupFormData={setSignupFormData}
+            signupError={signupError}
+            signupIsLoading={signupIsLoading}
+            handleSignupSubmit={handleSignupSubmit}
+          />
+        </div>
+      </div>
+
+      {/* Mobile & tablet: single column */}
+      <div className="flex-1 flex flex-col md:hidden">
+        {/* Banner */}
+        <div className="relative h-[140px] bg-[#0b0b0b] overflow-hidden">
+          <Image
+            src="/images/hero-mountains.jpg"
+            alt="Mountain landscape"
+            fill
+            sizes="100vw"
+            className="object-cover"
+            priority
+          />
+          <div className="absolute inset-0 z-10 bg-gradient-to-t from-[rgba(14,18,48,.7)] to-[rgba(194,65,122,.35)]" />
+          <div
+            className="absolute inset-0 z-20 opacity-35 pointer-events-none"
+            style={{ backgroundImage: FILM_GRAIN }}
+          />
+          <div className="relative z-30 flex items-center p-6">
+            <Link href="/" className="no-underline">
+              <h2 className="font-serif text-2xl font-light italic tracking-wide text-[#f7f3ec]">
+                INFLUZWORLD
+              </h2>
+            </Link>
+          </div>
+        </div>
+
+        <div className="flex-1 flex items-center justify-center p-6 pt-6">
+          <AuthCard
+            mode={mode}
+            role={role}
+            setRole={setRole}
+            setMode={setMode}
+            subtitle={subtitle}
+            exit={exit}
+            enter={enter}
+            loginFormData={loginFormData}
+            setLoginFormData={setLoginFormData}
+            loginError={loginError}
+            loginIsLoading={loginIsLoading}
+            handleLoginSubmit={handleLoginSubmit}
+            signupFormData={signupFormData}
+            setSignupFormData={setSignupFormData}
+            signupError={signupError}
+            signupIsLoading={signupIsLoading}
+            handleSignupSubmit={handleSignupSubmit}
+          />
+        </div>
       </div>
     </div>
   );
 }
 
-function LoginForm() {
-  const [formData, setFormData] = useState({ email: "", password: "" });
-  const [error, setError] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
-  const router = useRouter();
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setError("");
-    setIsLoading(true);
-    try {
-      const res = await fetch("/api/auth/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
-      });
-      const data = await res.json();
-      if (!data.ok) {
-        setError(data.error?.message || "Login failed.");
-      } else {
-        router.push("/dashboard");
-      }
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Login failed.");
-    } finally {
-      setIsLoading(false);
-    }
+type AuthCardProps = {
+  mode: "login" | "signup";
+  role: "creator" | "editor" | "brand";
+  setRole: (r: "creator" | "editor" | "brand") => void;
+  setMode: (m: "login" | "signup") => void;
+  subtitle: string;
+  exit: boolean;
+  enter: boolean;
+  loginFormData: { email: string; password: string };
+  setLoginFormData: React.Dispatch<React.SetStateAction<{ email: string; password: string }>>;
+  loginError: string;
+  loginIsLoading: boolean;
+  handleLoginSubmit: (e: React.FormEvent) => void;
+  signupFormData: {
+    name: string;
+    email: string;
+    password: string;
+    role: string;
+    displayName: string;
   };
+  setSignupFormData: React.Dispatch<
+    React.SetStateAction<{
+      name: string;
+      email: string;
+      password: string;
+      role: string;
+      displayName: string;
+    }>
+  >;
+  signupError: string;
+  signupIsLoading: boolean;
+  handleSignupSubmit: (e: React.FormEvent) => void;
+};
 
+function AuthCard({
+  mode,
+  role,
+  setRole,
+  setMode,
+  subtitle,
+  exit,
+  enter,
+  loginFormData,
+  setLoginFormData,
+  loginError,
+  loginIsLoading,
+  handleLoginSubmit,
+  signupFormData,
+  setSignupFormData,
+  signupError,
+  signupIsLoading,
+  handleSignupSubmit,
+}: AuthCardProps) {
   return (
-    <form onSubmit={handleSubmit} className="space-y-4 text-left">
+    <div
+      className="max-w-[480px] w-full rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md p-8 md:p-10 shadow-2xl min-h-[500px]"
+      style={mode === "signup" ? { minHeight: "620px" } : { minHeight: "500px" }}
+    >
+      <div className="space-y-6">
+        <div
+          className={`auth-form-panel transition-all duration-250 ease-out ${
+            exit ? "opacity-0 translate-y-2" : "opacity-100 translate-y-0"
+          } ${enter ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"}`}
+        >
+          <h1 className="font-serif text-3xl md:text-4xl font-light italic tracking-wide text-[#f7f3ec]">
+            Welcome to{" "}
+            <span className="bg-gradient-to-r from-[#F2A33A] to-[#C2417A] bg-clip-text text-transparent">
+              Influzworld
+            </span>
+          </h1>
+          <p className="text-sm font-sans text-[#f7f3ec]/60">{subtitle}</p>
+
+          {/* Tabs: segmented control */}
+          <div className="mt-8 flex w-full items-center rounded-xl border border-white/10 bg-white/5">
+            <button
+              onClick={() => setMode("login")}
+              className={`flex-1 py-3 text-sm font-medium transition-all duration-200 ease-out ${
+                mode === "login"
+                  ? "text-[#f7f3ec]"
+                  : "text-[#f7f3ec]/40"
+              }`}
+            >
+              Log in
+            </button>
+            <div
+              className={`h-[36px] w-1/2 bg-gradient-to-r from-[#F2A33A] to-[#C8553D] rounded-lg shadow-lg transition-all duration-220 ease-out ${
+                mode === "login" ? "translate-x-0" : "translate-x-full"
+              }`}
+            />
+            <button
+              onClick={() => setMode("signup")}
+              className={`flex-1 py-3 text-sm font-medium transition-all duration-200 ease-out ${
+                mode === "signup"
+                  ? "text-[#f7f3ec]"
+                  : "text-[#f7f3ec]/40"
+              }`}
+            >
+              Create account
+            </button>
+          </div>
+
+          {mode === "login" ? (
+            <LoginForm
+              formData={loginFormData}
+              setFormData={setLoginFormData}
+              error={loginError}
+              isLoading={loginIsLoading}
+              onSubmit={handleLoginSubmit}
+            />
+          ) : (
+            <SignupForm
+              formData={signupFormData}
+              setFormData={setSignupFormData}
+              role={role}
+              setRole={setRole}
+              error={signupError}
+              isLoading={signupIsLoading}
+              onSubmit={handleSignupSubmit}
+            />
+          )}
+        </div>
+      </div>
+
+      <Link
+        href="/"
+        className="mt-6 text-xs font-sans text-[#b08968] underline underline-offset-4 hover:text-[#a37653] transition-colors"
+      >
+        ← Back to home
+      </Link>
+    </div>
+  );
+}
+
+type FormCommonProps = {
+  formData: any;
+  setFormData: any;
+  error: string;
+  isLoading: boolean;
+  onSubmit: (e: React.FormEvent) => void;
+};
+
+function LoginForm({
+  formData,
+  setFormData,
+  error,
+  isLoading,
+  onSubmit,
+}: FormCommonProps) {
+  return (
+    <form onSubmit={onSubmit} className="space-y-5 text-left">
       <div className="space-y-2">
-        <label className="text-xs font-medium text-[#f7f3ec]/70">
+        <label className="text-[13px] font-sans text-[#f7f3ec]/70 leading-none">
           Email Address
         </label>
         <input
           type="email"
-          className="w-full px-4 py-3 rounded-lg border border-[#f7f3ec]/20 bg-white/5 text-[#f7f3ec] focus:outline-none focus:ring-2 focus:ring-[#b08968] transition-all"
+          className="w-full h-[52px] rounded-xl border border-white/14 bg-white/6 text-[#f7f3ec] placeholder-[#f7f3ec]/45 focus:outline-none focus:ring-2 focus:ring-[#F2A33A] transition-all duration-150"
           placeholder="you@example.com"
           value={formData.email}
-          onChange={(e) =>
-            setFormData({ ...formData, email: e.target.value })
-          }
+          onChange={(e) => setFormData({ ...formData, email: e.target.value })}
         />
       </div>
       <div className="space-y-2">
-        <label className="text-xs font-medium text-[#f7f3ec]/70">Password</label>
+        <label className="text-[13px] font-sans text-[#f7f3ec]/70 leading-none">
+          Password
+        </label>
         <input
           type="password"
-          className="w-full px-4 py-3 rounded-lg border border-[#f7f3ec]/20 bg-white/5 text-[#f7f3ec] focus:outline-none focus:ring-2 focus:ring-[#b08968] transition-all"
+          className="w-full h-[52px] rounded-xl border border-white/14 bg-white/6 text-[#f7f3ec] placeholder-[#f7f3ec]/45 focus:outline-none focus:ring-2 focus:ring-[#F2A33A] transition-all duration-150"
           placeholder="••••••••"
           value={formData.password}
-          onChange={(e) =>
-            setFormData({ ...formData, password: e.target.value })
-          }
+          onChange={(e) => setFormData({ ...formData, password: e.target.value })}
         />
       </div>
       {error && (
-        <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 text-sm">
+        <div className="p-3 rounded-lg bg-[#C2417A]/10 border border-[#C2417A]/20 text-[#ff9aa8] text-sm">
           {error}
         </div>
       )}
       <button
         type="submit"
         disabled={isLoading}
-        className="w-full py-4 rounded-lg bg-[#b08968] text-white font-medium transition-all hover:bg-[#a37653] disabled:opacity-50 disabled:cursor-not-allowed"
+        className="w-full h-[52px] rounded-xl bg-gradient-to-r from-[#F2A33A] to-[#C8553D] text-[#0b0b0b] font-semibold transition-all duration-150 hover:brightness-110 hover:-translate-y-1 active:translate-y-0 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
       >
-        {isLoading ? "Signing in…" : "Sign in"}
+        {isLoading ? (
+          <>
+            <svg
+              className="w-4 h-4 animate-spin"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            >
+              <path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              <path d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+            </svg>
+            Signing in…
+          </>
+        ) : (
+          "Sign in"
+        )}
+      </button>
+    </form>
+  );
+}
+
+function SignupForm({
+  formData,
+  setFormData,
+  role,
+  setRole,
+  error,
+  isLoading,
+  onSubmit,
+}: FormCommonProps & {
+  role: "creator" | "editor" | "brand";
+  setRole: (r: "creator" | "editor" | "brand") => void;
+}) {
+  return (
+    <form onSubmit={onSubmit} className="space-y-5 text-left">
+      <div className="space-y-2">
+        <label className="text-[13px] font-sans text-[#f7f3ec]/70 leading-none">
+          Full Name
+        </label>
+        <input
+          className="w-full h-[52px] rounded-xl border border-white/14 bg-white/6 text-[#f7f3ec] placeholder-[#f7f3ec]/45 focus:outline-none focus:ring-2 focus:ring-[#F2A33A] transition-all duration-150"
+          placeholder="John Doe"
+          value={formData.name}
+          onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+        />
+      </div>
+      <div className="space-y-2">
+        <label className="text-[13px] font-sans text-[#f7f3ec]/70 leading-none">
+          Email Address
+        </label>
+        <input
+          type="email"
+          className="w-full h-[52px] rounded-xl border border-white/14 bg-white/6 text-[#f7f3ec] placeholder-[#f7f3ec]/45 focus:outline-none focus:ring-2 focus:ring-[#F2A33A] transition-all duration-150"
+          placeholder="you@example.com"
+          value={formData.email}
+          onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+        />
+      </div>
+      <div className="space-y-2">
+        <label className="text-[13px] font-sans text-[#f7f3ec]/70 leading-none">
+          Password
+        </label>
+        <input
+          type="password"
+          className="w-full h-[52px] rounded-xl border border-white/14 bg-white/6 text-[#f7f3ec] placeholder-[#f7f3ec]/45 focus:outline-none focus:ring-2 focus:ring-[#F2A33A] transition-all duration-150"
+          placeholder="••••••••"
+          value={formData.password}
+          onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+        />
+      </div>
+      <div className="space-y-2">
+        <label className="text-[13px] font-sans text-[#f7f3ec]/70 leading-none">
+          Role
+        </label>
+        <div
+          role="radiogroup"
+          aria-labelledby="role-label"
+          className="grid grid-cols-3 gap-3"
+        >
+          {ROLE_OPTIONS.map((opt) => (
+            <button
+              key={opt.value}
+              type="button"
+              role="radio"
+              aria-checked={role === opt.value}
+              onClick={() => setRole(opt.value)}
+              className={`h-[52px] rounded-xl border-2 transition-all duration-200 flex flex-col items-center justify-center gap-1 px-3 text-sm font-medium ${
+                role === opt.value
+                  ? `border-[${opt.color}] bg-[${opt.color}]/10 text-[#f7f3ec]`
+                  : "border-white/10 bg-white/5 text-[#f7f3ec]/60"
+              } hover:border-white/20`}
+              onKeyDown={(e: React.KeyboardEvent) => {
+                const idx = ROLE_OPTIONS.findIndex((o) => o.value === opt.value);
+                if (e.key === "ArrowRight") {
+                  e.preventDefault();
+                  const next = ROLE_OPTIONS[(idx + 1) % ROLE_OPTIONS.length];
+                  setRole(next.value);
+                  const nextEl = (e.currentTarget as HTMLElement)
+                    .nextElementSibling as HTMLElement | null;
+                  nextEl?.focus();
+                } else if (e.key === "ArrowLeft") {
+                  e.preventDefault();
+                  const prev = ROLE_OPTIONS[(idx - 1 + ROLE_OPTIONS.length) % ROLE_OPTIONS.length];
+                  setRole(prev.value);
+                  const prevEl = (e.currentTarget as HTMLElement)
+                    .previousElementSibling as HTMLElement | null;
+                  prevEl?.focus();
+                }
+              }}
+            >
+              <span
+                className={`w-2.5 h-2.5 rounded-full ${
+                  role === opt.value
+                    ? "bg-[#0b0b0b]"
+                    : "bg-transparent border border-white/30"
+                }`}
+              />
+              <span>{opt.label}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="space-y-2">
+        <label className="text-[13px] font-sans text-[#f7f3ec]/70 leading-none">
+          Display Name (optional)
+        </label>
+        <input
+          className="w-full h-[52px] rounded-xl border border-white/14 bg-white/6 text-[#f7f3ec] placeholder-[#f7f3ec]/45 focus:outline-none focus:ring-2 focus:ring-[#F2A33A] transition-all duration-150"
+          placeholder="yourname"
+          value={formData.displayName}
+          onChange={(e) =>
+            setFormData({ ...formData, displayName: e.target.value })
+          }
+        />
+      </div>
+      {error && (
+        <div className="p-3 rounded-lg bg-[#C2417A]/10 border border-[#C2417A]/20 text-[#ff9aa8] text-sm">
+          {error}
+        </div>
+      )}
+      <button
+        type="submit"
+        disabled={isLoading}
+        className="w-full h-[52px] rounded-xl bg-gradient-to-r from-[#F2A33A] to-[#C8553D] text-[#0b0b0b] font-semibold transition-all duration-150 hover:brightness-110 hover:-translate-y-1 active:translate-y-0 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+      >
+        {isLoading ? (
+          <>
+            <svg
+              className="w-4 h-4 animate-spin"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            >
+              <path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              <path d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+            </svg>
+            Creating account…
+          </>
+        ) : (
+          "Create account"
+        )}
       </button>
     </form>
   );

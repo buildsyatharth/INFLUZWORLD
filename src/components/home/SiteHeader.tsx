@@ -142,7 +142,7 @@ export default function SiteHeader() {
               {ICON_SEARCH}
             </button>
             <Link
-              href="/login"
+              href="/auth"
               className="site-header__icon-btn"
               onClick={closeAll}
               aria-label="Account"

@@ -18,9 +18,9 @@ interface QuickActionsPopoverProps {
 }
 
 const ACTIONS = [
-  { label: 'Join Influzworld', href: '/signup' },
+  { label: 'Join Influzworld', href: '/auth?tab=signup' },
   { label: 'Post a brief', href: '/campaigns' },
-  { label: 'Become an editor', href: '/signup?role=editor' },
+  { label: 'Become an editor', href: '/auth?tab=signup&role=editor' },
 ] as const;
 
 const CHARCOAL = '#0B0B0C';

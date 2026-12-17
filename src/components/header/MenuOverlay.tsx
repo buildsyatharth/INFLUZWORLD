@@ -150,7 +150,7 @@ export default function MenuOverlay({
         <div className="mt-auto pt-12">
           <JoinButton
             label={joinLabel}
-            to={joinHref}
+            to="/auth?tab=signup"
             textIndent="0.02em"
             className="mx-auto"
             style={{
