@@ -97,6 +97,12 @@ export default function SiteHeader() {
     };
   }, [anyOpen]);
 
+  const closeAll = useCallback(() => {
+    setMenuOpen(false);
+    setSearchOpen(false);
+    setPopoverOpen(false);
+  }, []);
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") closeAll();
@@ -104,12 +110,6 @@ export default function SiteHeader() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [closeAll]);
-
-  const closeAll = useCallback(() => {
-    setMenuOpen(false);
-    setSearchOpen(false);
-    setPopoverOpen(false);
-  }, []);
 
   const toggleMenu = useCallback(() => {
     setSearchOpen(false);
