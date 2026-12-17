@@ -125,7 +125,7 @@ export default function FrontpageHeader() {
       aria-label="Main navigation"
     >
       <div className="fw-header-inner">
-        {/* Left: menu button */}
+        {/* Left: options */}
         <div className="fw-header-left">
           <button
             type="button"
@@ -136,18 +136,6 @@ export default function FrontpageHeader() {
           >
             {menuOpen ? icons.close : icons.menu}
           </button>
-        </div>
-
-        {/* Center: wordmark */}
-        <div className="fw-header-center">
-          <h2 className="fw-wordmark" aria-label="Influzworld">
-            INFLUZWORLD
-          </h2>
-          <span className="fw-tagline">Where talent meets brands</span>
-        </div>
-
-        {/* Right: icons */}
-        <div className="fw-header-right">
           <button
             type="button"
             className="fw-icon-btn"
@@ -170,6 +158,17 @@ export default function FrontpageHeader() {
             {icons.plus}
           </button>
         </div>
+
+        {/* Center: wordmark */}
+        <div className="fw-header-center">
+          <h2 className="fw-wordmark" aria-label="Influzworld">
+            INFLUZWORLD
+          </h2>
+          <span className="fw-tagline">Where talent meets brands</span>
+        </div>
+
+        {/* Right: kept empty so the wordmark stays centered */}
+        <div className="fw-header-right" />
       </div>
 
       {/* Menu overlay */}
