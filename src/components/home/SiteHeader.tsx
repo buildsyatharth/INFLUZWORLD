@@ -30,51 +30,15 @@ export default function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [popoverOpen, setPopoverOpen] = useState(false);
-  const [lastScrollY, setLastScrollY] = useState(0);
+  const lastScrollYRef = useRef(0);
 
   const anyOpen = menuOpen || searchOpen || popoverOpen;
 
-  // Scroll handling: scrolled after 80px; hide on scroll down after 120px,
-  // show on scroll up; always visible while an overlay is open.
-  useEffect(() => {
-    let ticking = false;
-    const onScroll = () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        const y = window.scrollY;
-        setScrolled(y > 80);
-        if (!anyOpen) {
-          if (y > lastScrollY && y > 120) {
-            setHidden(true);
-          } else if (y < lastScrollY) {
-            setHidden(false);
-          }
-        }
-        setLastScrollY(y);
-        ticking = false;
-      });
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [lastScrollY, anyOpen]);
-
-  // Lock body scroll while any overlay is open.
-  useEffect(() => {
-    document.body.style.overflow = anyOpen ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [anyOpen]);
-
-  // Close overlays on Escape.
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") closeAll();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [closeAll]);
+  const closeAll = useCallback(() => {
+    setMenuOpen(false);
+    setSearchOpen(false);
+    setPopoverOpen(false);
+  }, []);
 
   const toggleMenu = useCallback(() => {
     setSearchOpen(false);
@@ -94,11 +58,48 @@ export default function SiteHeader() {
     setPopoverOpen((prev) => !prev);
   }, []);
 
-  const closeAll = useCallback(() => {
-    setMenuOpen(false);
-    setSearchOpen(false);
-    setPopoverOpen(false);
-  }, []);
+  // Scroll handling: scrolled after 80px; hide on scroll down after 120px,
+  // show on scroll up; always visible while an overlay is open.
+  useEffect(() => {
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const y = window.scrollY;
+        const lastY = lastScrollYRef.current;
+        setScrolled(y > 80);
+        if (!anyOpen) {
+          if (y > lastY && y > 120) {
+            setHidden(true);
+          } else if (y < lastY) {
+            setHidden(false);
+          }
+        }
+        lastScrollYRef.current = y;
+        ticking = false;
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [anyOpen]);
+
+  // Lock body scroll while any overlay is open.
+  useEffect(() => {
+    document.body.style.overflow = anyOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [anyOpen]);
+
+  // Close overlays on Escape.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeAll();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [closeAll]);
 
   return (
     <>
