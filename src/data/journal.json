@@ -7,7 +7,6 @@
     "excerpt": "Clear briefs get better cuts faster. Here's the five-line structure that works for creator-brand collaborations.",
     "date": "12 Nov 2026",
     "readingTime": "4 min read",
-    "coverGradient": "linear-gradient(135deg, var(--teal), rgba(14,18,48,0.6))",
     "body": "A tight brief is the difference between a 48-hour delivery and a week of back-and-forth. Start with the one-line goal: what should the viewer feel or do after watching? Next, name the platform and aspect ratio — reels, shorts, or YouTube each need different framing. Third, list the non-negotiables: brand colours, logo placement, must-include timestamps. Fourth, give the reference links — two or three examples of the pace and style you want. Finally, set the review window: when will you give timestamped feedback, and when is the final cut due? Send this to your editor and you will get a cleaner first cut, faster. Most rework happens because the brief assumed context the editor does not have. Write it down, share it early, and the edit will come back closer to what you imagined."
   },
   {
@@ -18,7 +17,6 @@
     "excerpt": "What creators earning brand collaborations need to know about GST registration, invoicing and input credit.",
     "date": "05 Nov 2026",
     "readingTime": "6 min read",
-    "coverGradient": "linear-gradient(135deg, var(--indigo), rgba(14,18,48,0.6))",
     "body": "If you are a creator accepting brand sponsorships, GST is not optional once you cross the threshold. At ₹20 lakhs in annual turnover (₹10 lakhs in special category states), you must register for GST and issue GST-compliant invoices to brands. The standard rate for most creative services is 18%. When you invoice a brand, include your GSTIN, their GSTIN, HSN/SAC code (998393 for creative services), and a clear tax breakdown. Brands will often deduct TDS at 10% under Section 194J if your annual fees exceed ₹30,000. Keep records of every invoice, payment receipt, and TDS certificate (Form 16A). You can claim input tax credit on business expenses like equipment, software subscriptions, and travel. File GSTR-1 and GSTR-3B on time to avoid penalties. Good bookkeeping keeps you audit-ready and makes escrow payouts smoother when the platform handles compliance on your behalf."
   },
   {
@@ -29,7 +27,6 @@
     "excerpt": "Practical techniques for shooting reels after sunset without expensive gear, from exposure lock to practical lights.",
     "date": "28 Oct 2026",
     "readingTime": "5 min read",
-    "coverGradient": "linear-gradient(135deg, var(--rose), rgba(14,18,48,0.6))",
     "body": "Low-light reels do not need a cinema camera. Start by locking exposure and focus on your subject's face — tap and hold until AE/AF Lock appears, then drag the sun icon down to darken the frame slightly. This stops the camera from hunting and keeps skin tones stable. Use practical light sources already in the room: a table lamp, a phone flashlight diffused with tracing paper, or streetlights outside the window. Position the light at a 45-degree angle to the face rather than straight on. Shoot in 4K at 24fps or 30fps; higher frame rates in low light increase noise. Turn on Night mode if your phone has it, but test it first — it can soften motion. Record audio separately if possible, since phone microphones struggle in quiet, dark rooms. Finally, grade conservatively in post: lift shadows, add contrast, and keep colour temperature consistent across shots. A clean, underexposed shot is easier to fix than a noisy, overexposed one."
   },
   {
@@ -40,7 +37,6 @@
     "excerpt": "A framework for brands to budget creator fees, production costs and platform escrow for festive campaigns.",
     "date": "18 Oct 2026",
     "readingTime": "7 min read",
-    "coverGradient": "linear-gradient(135deg, var(--saffron), rgba(14,18,48,0.6))",
     "body": "Diwali is India's biggest shopping moment, and creator campaigns need clear budgeting. Start with creator fees: micro-creators (10K–100K followers) typically charge between ₹15,000 and ₹75,000 per reel depending on reach and niche. Add production costs if you want managed editing — our 48-hour edit service adds ₹8,000 to ₹25,000 per video. Then factor in platform fees: Influzworld charges 20% on managed campaigns, which covers escrow, GST/TDS-compliant invoicing, and payout handling. For a three-creator Diwali campaign with managed edits, budget roughly ₹2,50,000 to ₹4,00,000 all-in. Payments are held in escrow and released only after you approve the final cut. Every payout includes a GST/TDS-compliant invoice, so your finance team stays audit-ready. Book creators at least two weeks before Diwali — the best editors fill up fast during the festive season."
   },
   {
@@ -51,7 +47,6 @@
     "excerpt": "Timestamped review loops in a managed workflow replace endless WhatsApp messages and lost feedback.",
     "date": "03 Nov 2026",
     "readingTime": "4 min read",
-    "coverGradient": "linear-gradient(135deg, var(--teal), rgba(14,18,48,0.6))",
     "body": "WhatsApp threads are the enemy of good edits. Feedback gets buried under emojis, timestamps are vague, and no one knows which version is current. A managed 48-hour review loop fixes this: you upload raw footage, the editor delivers a first cut within 48 hours, and you leave timestamped comments directly on the timeline. The editor revises, you re-review, and every round is tracked. No more 'can you make it punchier?' without a timestamp. No more scrolling through 200 messages to find last Tuesday's note. The whole process stays within the escrow window, so funds are only released when you approve the final cut. For Indian creators and D2C brands running festive campaigns, this predictability means content goes live on time. WhatsApp is for quick check-ins. The review platform is where the work actually happens."
   },
   {
@@ -62,7 +57,6 @@
     "excerpt": "How escrow protects both sides: brands pay only when the final cut is approved, creators get paid on time.",
     "date": "15 Dec 2026",
     "readingTime": "5 min read",
-    "coverGradient": "linear-gradient(135deg, var(--indigo), rgba(14,18,48,0.6))",
     "body": "Escrow means the brand's money is held by a neutral third party until the work is approved. On Influzworld, when a brand books a managed campaign, the full budget is held in escrow before the editor starts. The creator or editor knows the funds are secured, so they can begin work without chasing invoices. When the final cut is delivered, the brand reviews it in the platform. If revisions are needed, they go back within the escrow window. Once the brand approves, the payout is released with a GST/TDS-compliant invoice. If the deliverable is never accepted, the funds can be returned to the brand. This removes trust gaps on both sides: brands do not pay for work they have not approved, and creators do not deliver work without payment security. Every transaction on the platform follows this flow, making collaborations predictable and professional."
   }
 ]

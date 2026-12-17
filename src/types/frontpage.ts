@@ -62,7 +62,6 @@ export const FrontpageJournalSchema = z.object({
   excerpt: z.string().min(1),
   date: z.string().min(1),
   readingTime: z.string().min(1),
-  coverGradient: z.string().min(1),
   body: z.string().min(10),
 });
 export type FrontpageJournal = z.infer<typeof FrontpageJournalSchema>;

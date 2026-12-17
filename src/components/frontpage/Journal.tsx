@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
 
-import { IMAGES } from "@/lib/images";
+import { getJournalCover } from "@/lib/images";
 import { getFrontpageJournal } from "@/lib/data";
 
 const CATEGORY_COLORS: Record<string, string> = {
@@ -15,24 +15,27 @@ const CATEGORY_COLORS: Record<string, string> = {
   Compliance: "var(--indigo)",
 };
 
-const CATEGORY_IMAGES: Record<string, string> = {
-  Brands: IMAGES.journalBrands,
-  Creators: IMAGES.journalCreators,
-  Editors: IMAGES.journalEditors,
-  Compliance: IMAGES.journalCompliance,
-};
-
 const CATEGORIES = ["All", "Brands", "Creators", "Editors", "Compliance"] as const;
 
 interface JournalCardProps {
   note: any;
   catColor: string;
-  imageSrc: string;
   openNote: (note: any) => void;
 }
 
-function JournalCard({ note, catColor, imageSrc, openNote }: JournalCardProps) {
-  const [coverFailed, setCoverFailed] = useState(false);
+function JournalCard({ note, catColor, openNote }: JournalCardProps) {
+  const [loaded, setLoaded] = useState(false);
+  const imgRef = useRef<HTMLImageElement>(null);
+
+  // Catch images that finished loading before hydration
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img && img.complete && img.naturalWidth > 0) {
+      setLoaded(true);
+    }
+  }, []);
+
+  const imageSrc = getJournalCover(note.category);
 
   return (
     <article
@@ -44,27 +47,29 @@ function JournalCard({ note, catColor, imageSrc, openNote }: JournalCardProps) {
       tabIndex={0}
       aria-label={`Read note: ${note.title}`}
     >
-      <div className="fw-journal-cover-wrapper">
+      <div
+        className="fw-journal-cover-wrapper"
+        style={{
+          background: `linear-gradient(135deg, ${catColor}, rgba(14, 18, 48, 0.6))`,
+        }}
+      >
         <Image
+          ref={imgRef}
           src={imageSrc}
-          alt={`Cover image for ${note.title}`}
+          alt=""
           fill
           sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
           loading="lazy"
-          className="fw-journal-cover-img"
-          onError={() => setCoverFailed(true)}
-          style={{ objectFit: "cover" }}
+          className={`fw-journal-cover-img ${loaded ? "fw-journal-cover-img--loaded" : ""}`}
+          onLoad={() => setLoaded(true)}
+          style={{ objectFit: "cover", opacity: loaded ? 1 : 0 }}
         />
-        {coverFailed && (
-          <div
-            className="fw-journal-cover-fallback"
-            style={{
-              background: `linear-gradient(135deg, ${catColor}, rgba(14, 18, 48, 0.6))`,
-            }}
-          >
-            {note.title.slice(0, 2).toUpperCase()}
-          </div>
-        )}
+        <div
+          className="fw-journal-cover-initials"
+          aria-hidden="true"
+        >
+          {note.title.slice(0, 2).toUpperCase()}
+        </div>
         <div
           className="fw-journal-cover-tint"
           style={{ backgroundColor: `${catColor}` }}
@@ -201,13 +206,11 @@ export default function Journal() {
       <div className="fw-journal-grid">
         {filteredNotes.map((note) => {
           const catColor = CATEGORY_COLORS[note.category] || "var(--saffron)";
-          const imageSrc = CATEGORY_IMAGES[note.category];
           return (
             <JournalCard
               key={note.id}
               note={note}
               catColor={catColor}
-              imageSrc={imageSrc}
               openNote={openNote}
             />
           );

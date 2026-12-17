@@ -6,3 +6,18 @@ export const IMAGES = {
   journalEditors: "/images/journal-editors.jpg",
   journalCompliance: "/images/journal-compliance.jpg",
 } as const;
+
+export function getJournalCover(category: string): string {
+  switch (category) {
+    case "Brands":
+      return IMAGES.journalBrands;
+    case "Creators":
+      return IMAGES.journalCreators;
+    case "Editors":
+      return IMAGES.journalEditors;
+    case "Compliance":
+      return IMAGES.journalCompliance;
+    default:
+      return IMAGES.journalBrands;
+  }
+}

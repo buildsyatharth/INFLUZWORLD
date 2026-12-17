@@ -21,7 +21,6 @@ export const JournalEntrySchema = z.object({
   readingTime: z.string().min(1),
   title: z.string().min(1),
   excerpt: z.string().min(1),
-  coverGradient: z.string().min(1),
   image: z.string().min(1),
   to: z.string().min(1),
   body: z.array(z.string().min(1)).min(3),

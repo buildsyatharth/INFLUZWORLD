@@ -1840,24 +1840,32 @@
 .home-root .fw-journal-cover-wrapper {
   position: relative;
   width: 100%;
-  height: 200px;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
 }
 
 .home-root .fw-journal-cover-img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 700ms var(--home-ease);
+  opacity: 0;
+  transition: opacity 400ms ease, transform 700ms var(--home-ease);
 }
 
-.home-root .fw-journal-card:hover .fw-journal-cover-img {
+.home-root .fw-journal-cover-img--loaded {
+  opacity: 1;
+}
+
+.home-root .fw-journal-card:hover .fw-journal-cover-img--loaded {
   transform: scale(1.06);
 }
 
-.home-root .fw-journal-cover-fallback {
-  width: 100%;
-  height: 100%;
+/* Two-letter category initials, shown when cover fails to load */
+.home-root .fw-journal-cover-initials {
+  position: absolute;
+  inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1866,6 +1874,7 @@
   font-style: italic;
   font-weight: 300;
   font-size: clamp(1.25rem, 2vw, 1.5rem);
+  pointer-events: none;
 }
 
 /* 25% category-colored overlay tint */
