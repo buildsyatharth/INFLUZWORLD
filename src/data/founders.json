@@ -1,0 +1,26 @@
+[
+  {
+    "id": "fd_001",
+    "name": "Yatharth Dewangan",
+    "role": "CEO",
+    "initials": "YD",
+    "bio": "Formerly at a creator economy unicorn, building the infrastructure for India's micro-creator middle class.",
+    "avatarGradient": "from-indigo-900/40 to-violet-900/20"
+  },
+  {
+    "id": "fd_002",
+    "name": "Aaradhy Shrivastava",
+    "role": "CTO",
+    "initials": "AS",
+    "bio": "Systems engineer who built escrow and payout rails at scale for Indian marketplaces.",
+    "avatarGradient": "from-emerald-900/40 to-teal-900/20"
+  },
+  {
+    "id": "fd_003",
+    "name": "Vatsal Shukla",
+    "role": "COO",
+    "initials": "VS",
+    "bio": "Operations lead with experience scaling D2C brands and creator networks across Tier-2 India.",
+    "avatarGradient": "from-amber-900/40 to-orange-900/20"
+  }
+]

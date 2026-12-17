@@ -1,0 +1,45 @@
+export default function ClosingCTA() {
+  return (
+    <section id="join" className="fw-closing-cta">
+      <div className="fw-cta-bg">
+        <div className="fw-cta-poster fw-cta-poster--fallback" aria-hidden="true" />
+        <div className="fw-cta-overlay" aria-hidden="true" />
+        <div className="fw-cta-grain" aria-hidden="true" />
+      </div>
+
+      <div className="fw-cta-content">
+        <span className="fw-cta-eyebrow">Begin your story.</span>
+        <h1 className="fw-cta-headline">Begin your story.</h1>
+        <p className="fw-cta-support">
+          Join Influzworld to connect with vetted editors, launch 48-hour
+          managed campaigns, and get paid with GST/TDS-compliant invoicing.
+        </p>
+
+        <a
+          href="/signup"
+          className="fw-cta-join"
+        >
+          <span>Join Influzworld</span>
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 12h14" />
+            <path d="M12 5l7 7-7 7" />
+          </svg>
+        </a>
+
+        <a href="/campaigns" className="fw-cta-browse">
+          Browse campaigns
+        </a>
+      </div>
+    </section>
+  );
+}

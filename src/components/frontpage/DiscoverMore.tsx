@@ -1,0 +1,58 @@
+import Link from "next/link";
+
+import { formatINRCompact } from "@/lib/format";
+import { getFrontpageCampaigns } from "@/lib/data";
+
+const VALUE_CARDS = [
+  {
+    number: "01",
+    title: "48-hour managed edit",
+    body: "Raw footage to final cut in 48 hours, with timestamped review loops and vetted editors.",
+  },
+  {
+    number: "02",
+    title: "Escrow-backed payouts",
+    body: "Brand funds are held in escrow and released only when the final cut is approved.",
+  },
+  {
+    number: "03",
+    title: "GST/TDS-compliant invoicing",
+    body: "Every payout comes with GST/TDS-compliant invoices for Indian brands and creators.",
+  },
+];
+
+export default function DiscoverMore() {
+  const campaigns = getFrontpageCampaigns();
+
+  return (
+    <section id="discover-more" className="fw-discover">
+      <div className="fw-section-head">
+        <span className="fw-eyebrow">Discover more</span>
+        <h2 className="fw-section-title">Built for how India creates</h2>
+      </div>
+
+      <div className="fw-value-grid">
+        {VALUE_CARDS.map((card, i) => (
+          <article key={card.number} className="fw-value-card">
+            <span className="fw-value-number">{card.number}</span>
+            <h3 className="fw-value-title">{card.title}</h3>
+            <p className="fw-value-body">{card.body}</p>
+          </article>
+        ))}
+      </div>
+
+      <div className="fw-campaign-grid">
+        {campaigns.map((campaign) => (
+          <article key={campaign.id} className="fw-campaign-card">
+            <Link href="/campaigns" className="fw-campaign-link" aria-label={`View the ${campaign.brand} campaign`}>
+              <h3 className="fw-campaign-brand">{campaign.brand}</h3>
+              <p className="fw-campaign-niche">{campaign.niche}</p>
+              <p className="fw-campaign-city">{campaign.city}</p>
+              <p className="fw-campaign-budget">{formatINRCompact(campaign.budgetInr)}</p>
+            </Link>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}

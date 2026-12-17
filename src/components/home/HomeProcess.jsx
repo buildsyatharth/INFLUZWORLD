@@ -1,49 +1,107 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
-
-import homeContent from '@/data/homeContent';
+import { useEffect, useRef, useState } from 'react';
 import TextReveal from './TextReveal';
+import homeContent from '@/data/homeContent';
 
-const { process: processData } = homeContent;
+const STEPS = [
+  {
+    num: '01',
+    title: 'Brief',
+    text: 'Share your product, campaign deliverables, target city, and raw footage vault in minutes.',
+    icon: (
+      <svg
+        width="28"
+        height="28"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+        <polyline points="14 2 14 8 20 8" />
+        <line x1="8" y1="13" x2="16" y2="13" />
+        <line x1="8" y1="17" x2="13" y2="17" />
+      </svg>
+    ),
+  },
+  {
+    num: '02',
+    title: 'Match',
+    text: 'Get paired with vetted micro-creators (10K–100K) and specialist editors suited to your niche.',
+    icon: (
+      <svg
+        width="28"
+        height="28"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <circle cx="9" cy="7" r="3.5" />
+        <path d="M3 20v-1.5A4.5 4.5 0 0 1 7.5 14h3a4.5 4.5 0 0 1 4.5 4.5V20" />
+        <circle cx="17.5" cy="8.5" r="2.5" />
+        <path d="M17.5 14a4 4 0 0 1 3.5 3.8V20" />
+      </svg>
+    ),
+  },
+  {
+    num: '03',
+    title: '48-hour edit with timestamped review',
+    text: 'Vetted editors deliver the first cut in 48 hours with frame-accurate, timestamped review loops.',
+    icon: (
+      <svg
+        width="28"
+        height="28"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="9" />
+        <polyline points="12 7 12 12 15.5 14" />
+        <path d="M4 4l3 3" />
+      </svg>
+    ),
+  },
+  {
+    num: '04',
+    title: 'Escrow payout with GST/TDS invoice',
+    text: 'Funds held in escrow release on approval, accompanied by GST and TDS-compliant invoices.',
+    icon: (
+      <svg
+        width="28"
+        height="28"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        <polyline points="9 12 11.2 14.2 15.5 9.8" />
+      </svg>
+    ),
+  },
+];
 
-function CountUpNumber({ target, className, style }) {
-  const [displayed, setDisplayed] = useState(0);
-  const ref = useRef(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          let current = 0;
-          const increment = Math.ceil(target / 40);
-          const timer = setInterval(() => {
-            current += increment;
-            if (current >= target) {
-              setDisplayed(target);
-              clearInterval(timer);
-              observer.unobserve(el);
-            } else {
-              setDisplayed(current);
-            }
-          }, 16);
-          return () => clearInterval(timer);
-        }
-      },
-      { threshold: 0.3 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [target]);
-
-  return (
-    <span ref={ref} className={className} style={style}>
-      {displayed === 0 ? target : displayed.toString().padStart(2, '0')}
-    </span>
-  );
-}
+const TRUST_CLAIMS = [
+  '48-HOUR TURNAROUND',
+  'VETTED EDITORS',
+  'TIMESTAMPED REVIEWS',
+  'ESCROW & GST/TDS',
+];
 
 export default function HomeProcess() {
   const containerRef = useRef(null);
@@ -60,15 +118,11 @@ export default function HomeProcess() {
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
-  // Scroll-reveal with a 1.5s safety net so the section is never left stuck
-  // at opacity 0 (which previously left a blank black band above the talent
-  // section when the observer never fired before the user scrolled).
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
 
     const safetyTimer = setTimeout(() => setVisible(true), 1500);
-
     const rect = el.getBoundingClientRect();
     const alreadyVisible =
       rect.top < window.innerHeight &&
@@ -98,99 +152,128 @@ export default function HomeProcess() {
     };
   }, [reducedMotion]);
 
+  const isRevealed = visible || reducedMotion;
+
   return (
     <section
       id="how-it-works"
       ref={containerRef}
-      className={`home-section home-fade-section relative ${visible || reducedMotion ? 'visible' : ''}`}
+      className={`home-section home-fade-section relative ${isRevealed ? 'visible' : ''}`}
       style={{
-        backgroundColor: '#0B0B0C',
-        color: '#F6F3EE',
+        backgroundColor: 'var(--home-bg)',
+        color: 'var(--home-text)',
       }}
     >
       <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <div className="flex flex-col items-center text-center gap-2 mb-10">
+        <div className="flex flex-col items-center text-center gap-2 mb-14">
           <TextReveal tag="span" animation={homeContent.animation} className="block">
             How it works
           </TextReveal>
           <h2 className="home-section-headline mt-2 mb-2">
             <TextReveal tag="span" animation={homeContent.animation} className="block">
-              A three-step vault
+              Four steps from brief to payout
             </TextReveal>
           </h2>
           <span className="home-accent-line block">
             <TextReveal tag="span" animation={homeContent.animation} className="block">
-              Raw footage in, finished edit out.
+              Brief, match, 48-hour edit, and escrow-backed settlement.
             </TextReveal>
           </span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-0 items-stretch" style={{ position: 'relative' }}>
-          {processData.steps.map((step, i) => (
+        {/* Scroll-drawn horizontal connecting line on desktop */}
+        <div className="relative">
+          <div
+            aria-hidden="true"
+            className="hidden lg:block absolute top-[52px] left-[8%] right-[8%] h-px bg-[rgba(247,243,236,0.12)] overflow-hidden"
+          >
             <div
-              key={step.num}
-              className="relative py-16 md:py-24 px-6 flex flex-col h-full"
+              className="h-full bg-[#B08968]"
               style={{
-                borderRight:
-                  i < processData.steps.length - 1
-                    ? '1px solid rgba(246, 243, 238, 0.10)'
-                    : 'none',
+                width: isRevealed ? '100%' : '0%',
+                transition: reducedMotion
+                  ? 'none'
+                  : 'width 1100ms cubic-bezier(0.22, 1, 0.36, 1) 150ms',
               }}
-            >
-              <span
-                className="block mb-6 home-process-num"
+            />
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 items-stretch">
+            {STEPS.map((step, i) => (
+              <article
+                key={step.num}
+                className="relative flex flex-col items-center text-center px-5 py-8 border border-[rgba(247,243,236,0.12)] bg-[#141414]/60 rounded-sm"
                 style={{
-                  fontFamily: 'var(--home-sans)',
-                  fontWeight: 300,
-                  fontSize: 'clamp(4rem, 8vw, 7rem)',
-                  lineHeight: 0.9,
-                  letterSpacing: '-0.05em',
-                  color: '#B08968',
+                  opacity: isRevealed ? 1 : 0,
+                  transform: isRevealed ? 'translateY(0)' : 'translateY(18px)',
+                  transition: reducedMotion
+                    ? 'none'
+                    : `opacity 700ms cubic-bezier(0.22, 1, 0.36, 1) ${i * 120}ms, transform 700ms cubic-bezier(0.22, 1, 0.36, 1) ${i * 120}ms`,
                 }}
               >
-                <CountUpNumber target={parseInt(step.num)} />
-              </span>
-              <h3
-                className="font-normal mb-4 tracking-tight text-center"
-                style={{
-                  fontFamily: 'var(--home-sans)',
-                  fontWeight: 300,
-                  fontSize: '1.5rem',
-                  color: '#F6F3EE',
-                }}
-              >
-                {step.title}
-              </h3>
-              <p
-                className="leading-relaxed text-center max-w-[34ch] mx-auto"
-                style={{
-                  fontFamily: 'var(--home-sans)',
-                  fontWeight: 400,
-                  fontSize: '1.0625rem',
-                  color: 'rgba(246, 243, 238, 0.60)',
-                }}
-              >
-                {step.text}
-              </p>
-            </div>
-          ))}
+                <div
+                  className="w-14 h-14 rounded-full flex items-center justify-center mb-5 border border-[#B08968]/50 bg-[#0B0B0B] text-[#B08968] relative z-10"
+                >
+                  {step.icon}
+                </div>
+
+                <span
+                  className="block mb-2"
+                  style={{
+                    fontFamily: 'var(--home-serif)',
+                    fontStyle: 'italic',
+                    fontSize: '2.25rem',
+                    lineHeight: 1,
+                    color: '#B08968',
+                  }}
+                >
+                  {step.num}
+                </span>
+
+                <h3
+                  className="mb-3 tracking-tight"
+                  style={{
+                    fontFamily: 'var(--home-serif)',
+                    fontWeight: 500,
+                    fontSize: '1.5rem',
+                    lineHeight: 1.25,
+                    color: '#F7F3EC',
+                  }}
+                >
+                  {step.title}
+                </h3>
+
+                <p
+                  className="leading-relaxed max-w-[30ch]"
+                  style={{
+                    fontFamily: 'var(--home-sans)',
+                    fontWeight: 400,
+                    fontSize: '1rem',
+                    color: 'rgba(247, 243, 236, 0.72)',
+                  }}
+                >
+                  {step.text}
+                </p>
+              </article>
+            ))}
+          </div>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
+      <div className="max-w-7xl mx-auto px-6 md:px-12 mt-14">
         <div
-          className="flex flex-wrap justify-center gap-6 md:gap-8 border-t border-[#F6F3EE]/10 pt-8 md:pt-16 pb-8"
+          className="flex flex-wrap justify-center gap-6 md:gap-10 border-t border-[#F7F3EC]/12 pt-8 pb-4"
           style={{
             fontFamily: 'var(--home-sans)',
             fontSize: '0.875rem',
             textTransform: 'uppercase',
-            letterSpacing: '0.25em',
+            letterSpacing: '0.22em',
             fontWeight: 400,
-            color: 'rgba(246, 243, 238, 0.85)',
+            color: 'rgba(247, 243, 236, 0.85)',
             textAlign: 'center',
           }}
         >
-          {processData.trust.map((claim) => (
+          {TRUST_CLAIMS.map((claim) => (
             <span key={claim}>{claim}</span>
           ))}
         </div>

@@ -1,27 +1,31 @@
-﻿export const instant = false;
+export const instant = false;
 
-import Header from "@/components/header/Header";
-import HomeHero from "@/components/home/HomeHero";
-import HomeIntro from "@/components/home/HomeIntro";
-import HomeProcess from "@/components/home/HomeProcess";
-import HomeTalent from "@/components/home/HomeTalent";
-import HomeJournal from "@/components/home/HomeJournal";
-import HomeCTA from "@/components/home/HomeCTA";
-import HomeFooter from "@/components/home/HomeFooter";
+import FrontpageHeader from "@/components/frontpage/Header";
+import FrontpageHero from "@/components/frontpage/Hero";
+import DiscoverMore from "@/components/frontpage/DiscoverMore";
+import HowItWorks from "@/components/frontpage/HowItWorks";
+import CreatorsEditors from "@/components/frontpage/CreatorsEditors";
+import Brands from "@/components/frontpage/Brands";
+import About from "@/components/frontpage/About";
+import Journal from "@/components/frontpage/Journal";
+import ClosingCTA from "@/components/frontpage/ClosingCTA";
+import NewsletterFooter from "@/components/frontpage/NewsletterFooter";
 
 import "@/components/home/theme.css";
 
 export default function LandingPage() {
   return (
     <div className="home-root">
-      <Header />
-      <HomeHero />
-      <HomeIntro />
-      <HomeProcess />
-      <HomeTalent />
-      <HomeJournal />
-      <HomeCTA />
-      <HomeFooter />
+      <FrontpageHeader />
+      <FrontpageHero />
+      <DiscoverMore />
+      <HowItWorks />
+      <CreatorsEditors />
+      <Brands />
+      <About />
+      <Journal />
+      <ClosingCTA />
+      <NewsletterFooter />
     </div>
   );
 }

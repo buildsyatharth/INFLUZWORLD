@@ -15,6 +15,7 @@ import editorsRaw from "@/data/editors.json";
 import brandsRaw from "@/data/brands.json";
 import campaignsRaw from "@/data/campaigns.json";
 import journalRaw from "@/data/journal.json";
+import foundersRaw from "@/data/founders.json";
 
 import { HomeDataSchema } from "@/types/home";
 import { CreatorSchema } from "@/types/creators";
@@ -23,6 +24,14 @@ import { BrandSchema } from "@/types/brands";
 import { CampaignSchema } from "@/types/campaigns";
 import { JournalEntrySchema } from "@/types/journal";
 import { StatsSchema } from "@/types/stats";
+import {
+  FrontpageCreatorSchema,
+  FrontpageEditorSchema,
+  FrontpageBrandSchema,
+  FrontpageCampaignSchema,
+  FrontpageJournalSchema,
+  FrontpageFounderSchema,
+} from "@/types/frontpage";
 
 export type HomeData = z.infer<typeof HomeDataSchema>;
 export type Creator = z.infer<typeof CreatorSchema>;
@@ -31,6 +40,13 @@ export type Brand = z.infer<typeof BrandSchema>;
 export type Campaign = z.infer<typeof CampaignSchema>;
 export type JournalEntry = z.infer<typeof JournalEntrySchema>;
 export type Stats = z.infer<typeof StatsSchema>;
+
+export type FrontpageCreator = z.infer<typeof FrontpageCreatorSchema>;
+export type FrontpageEditor = z.infer<typeof FrontpageEditorSchema>;
+export type FrontpageBrand = z.infer<typeof FrontpageBrandSchema>;
+export type FrontpageCampaign = z.infer<typeof FrontpageCampaignSchema>;
+export type FrontpageJournal = z.infer<typeof FrontpageJournalSchema>;
+export type FrontpageFounder = z.infer<typeof FrontpageFounderSchema>;
 
 function load<T>(name: string, schema: z.ZodType<T>, raw: unknown): T {
   try {
@@ -101,3 +117,58 @@ export function getStats(): Stats {
     microCreatorFollowersMax: 100_000,
   });
 }
+
+/** Front page creator records (Indian names, cities, follower tiers 10K-100K). */
+export function getFrontpageCreators(): FrontpageCreator[] {
+  return load(
+    "creators.json",
+    z.array(FrontpageCreatorSchema),
+    creatorsRaw,
+  );
+}
+
+/** Front page vetted editor records. */
+export function getFrontpageEditors(): FrontpageEditor[] {
+  return load(
+    "editors.json",
+    z.array(FrontpageEditorSchema),
+    editorsRaw,
+  );
+}
+
+/** Front page brand records for the marquee. */
+export function getFrontpageBrands(): FrontpageBrand[] {
+  return load(
+    "brands.json",
+    z.array(FrontpageBrandSchema),
+    brandsRaw,
+  );
+}
+
+/** Front page campaign briefs for the Discover grid. */
+export function getFrontpageCampaigns(): FrontpageCampaign[] {
+  return load(
+    "campaigns.json",
+    z.array(FrontpageCampaignSchema),
+    campaignsRaw,
+  );
+}
+
+/** Front page journal notes with dates like "12 Nov 2026". */
+export function getFrontpageJournal(): FrontpageJournal[] {
+  return load(
+    "journal.json",
+    z.array(FrontpageJournalSchema),
+    journalRaw,
+  );
+}
+
+/** Three founders for the About strip. */
+export function getFounders(): FrontpageFounder[] {
+  return load(
+    "founders.json",
+    z.array(FrontpageFounderSchema),
+    foundersRaw,
+  );
+}
+

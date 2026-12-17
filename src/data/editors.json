@@ -1,187 +1,106 @@
 [
   {
     "id": "ed_001",
-    "name": "Arjun Mehta",
-    "city": "Mumbai",
-    "specialty": "Reels & short-form",
-    "tools": [
-      "Premiere Pro",
-      "After Effects"
-    ],
-    "turnaroundHours": 24,
-    "ratingAvg": 4.9,
-    "verified": true,
+    "name": "Siddhesh Deshpande",
+    "city": "Pune",
     "role": "Video Editor",
-    "languages": [
-      "Hindi",
-      "English",
-      "Marathi"
-    ],
-    "skills": [
-      "Premiere Pro",
-      "After Effects"
-    ],
-    "bio": "Arjun Mehta | Mumbai editor | vetted on Influzworld"
+    "bio": "Vetted editor delivering 48-hour managed edits with timestamped review loops for D2C brands.",
+    "skills": ["Premiere Pro", "After Effects", "Colour Grading", "Sound Design"],
+    "recentCampaign": "RupeeWise Fintech – Explainer Series",
+    "turnaround": "48 hours",
+    "initials": "SD",
+    "avatarGradient": "from-indigo-900/40 to-violet-900/20",
+    "speciality": "Managed 48-hour edits"
   },
   {
     "id": "ed_002",
-    "name": "Sneha Iyer",
-    "city": "Bengaluru",
-    "specialty": "Brand films & commercials",
-    "tools": [
-      "Final Cut Pro",
-      "DaVinci Resolve"
-    ],
-    "turnaroundHours": 48,
-    "ratingAvg": 4.9,
-    "verified": true,
+    "name": "Kabir Das",
+    "city": "Kolkata",
     "role": "Video Editor",
-    "languages": [
-      "English",
-      "Hindi",
-      "Kannada"
-    ],
-    "skills": [
-      "Final Cut Pro",
-      "DaVinci Resolve"
-    ],
-    "bio": "Sneha Iyer | Bengaluru editor | vetted on Influzworld"
+    "bio": "Independent film editor and colourist working on brand content and short-form campaigns.",
+    "skills": ["DaVinci Resolve", "Premiere Pro", "Colour Grading", "Sound Mixing"],
+    "recentCampaign": "NorthEast Weaves – Artisan Stories",
+    "turnaround": "48 hours",
+    "initials": "KD",
+    "avatarGradient": "from-emerald-900/40 to-teal-900/20",
+    "speciality": "Colour & finish"
   },
   {
     "id": "ed_003",
-    "name": "Kabir Das",
-    "city": "Delhi",
-    "specialty": "Documentary & long-form",
-    "tools": [
-      "Premiere Pro"
-    ],
-    "turnaroundHours": 12,
-    "ratingAvg": 4.7,
-    "verified": true,
+    "name": "Raju Saji",
+    "city": "Kochi",
     "role": "Video Editor",
-    "languages": [
-      "Hindi",
-      "English"
-    ],
-    "skills": [
-      "Premiere Pro"
-    ],
-    "bio": "Kabir Das | Delhi editor | vetted on Influzworld"
+    "bio": "Freelance editor specialising in reels and short-form content for Kerala D2C brands.",
+    "skills": ["Premiere Pro", "After Effects", "CapCut", "Colour Grading"],
+    "recentCampaign": "NorthEast Weaves – Diwali Reel Series",
+    "turnaround": "48 hours",
+    "initials": "RS",
+    "avatarGradient": "from-amber-900/40 to-orange-900/20",
+    "speciality": "Short-form reels"
   },
   {
     "id": "ed_004",
-    "name": "Ananya Reddy",
-    "city": "Hyderabad",
-    "specialty": "Corporate & testimonial",
-    "tools": [
-      "Final Cut Pro"
-    ],
-    "turnaroundHours": 24,
-    "ratingAvg": 4.7,
-    "verified": true,
+    "name": "Kunal Tilak",
+    "city": "Nagpur",
     "role": "Video Editor",
-    "languages": [
-      "Hindi",
-      "English",
-      "Telugu"
-    ],
-    "skills": [
-      "Final Cut Pro"
-    ],
-    "bio": "Ananya Reddy | Hyderabad editor | vetted on Influzworld"
+    "bio": "Editor focused on brand films and short-form content for central India's creator economy.",
+    "skills": ["Premiere Pro", "DaVinci Resolve", "Sound Design", "Motion Graphics"],
+    "recentCampaign": "Darjeeling Dreams – Tea Harvest Film",
+    "turnaround": "48 hours",
+    "initials": "KT",
+    "avatarGradient": "from-amber-800/40 to-orange-800/20",
+    "speciality": "Brand films"
   },
   {
     "id": "ed_005",
-    "name": "Rohan Kapoor",
-    "city": "Pune",
-    "specialty": "Wedding films",
-    "tools": [
-      "After Effects",
-      "Cinema 4D"
-    ],
-    "turnaroundHours": 72,
-    "ratingAvg": 4.9,
-    "verified": true,
-    "role": "Video Editor",
-    "languages": [
-      "Hindi",
-      "English",
-      "Marathi"
-    ],
-    "skills": [
-      "After Effects",
-      "Cinema 4D"
-    ],
-    "bio": "Rohan Kapoor | Pune editor | vetted on Influzworld"
+    "name": "Ira Desai",
+    "city": "Mumbai",
+    "role": "Animator",
+    "bio": "Motion designer creating animated explainers and social films for Mumbai agencies.",
+    "skills": ["After Effects", "Illustrator", "2D Animation", "Storyboarding"],
+    "recentCampaign": "Chai Tapri Co. – Animated Spot",
+    "turnaround": "48 hours",
+    "initials": "ID",
+    "avatarGradient": "from-indigo-700/40 to-violet-700/20",
+    "speciality": "Animation & motion"
   },
   {
     "id": "ed_006",
-    "name": "Ira Desai",
-    "city": "Ahmedabad",
-    "specialty": "Travel & food",
-    "tools": [
-      "Premiere Pro",
-      "DaVinci Resolve"
-    ],
-    "turnaroundHours": 36,
-    "ratingAvg": 4.7,
-    "verified": true,
-    "role": "Video Editor",
-    "languages": [
-      "Hindi",
-      "English",
-      "Gujarati"
-    ],
-    "skills": [
-      "Premiere Pro",
-      "DaVinci Resolve"
-    ],
-    "bio": "Ira Desai | Ahmedabad editor | vetted on Influzworld"
+    "name": "Sneha Iyer",
+    "city": "Chennai",
+    "role": "Animator",
+    "bio": "Motion designer creating animated explainers and social films for Chennai creative agencies.",
+    "skills": ["After Effects", "Illustrator", "2D Animation", "Storyboarding"],
+    "recentCampaign": "Chai Tapri Co. – Animated Spot",
+    "turnaround": "48 hours",
+    "initials": "SI",
+    "avatarGradient": "from-indigo-800/40 to-violet-800/20",
+    "speciality": "Explainer videos"
   },
   {
     "id": "ed_007",
-    "name": "Veer Singh",
-    "city": "Chandigarh",
-    "specialty": "Music videos",
-    "tools": [
-      "After Effects"
-    ],
-    "turnaroundHours": 48,
-    "ratingAvg": 4.9,
-    "verified": true,
-    "role": "Video Editor",
-    "languages": [
-      "Punjabi",
-      "Hindi",
-      "English"
-    ],
-    "skills": [
-      "After Effects"
-    ],
-    "bio": "Veer Singh | Chandigarh editor | vetted on Influzworld"
+    "name": "Rishi Roy",
+    "city": "Delhi",
+    "role": "Content Creator",
+    "bio": "Delhi-based creator covering urban culture, food trails and brand collaborations.",
+    "skills": ["Vlogging", "Editing", "Community Building", "Sponsorships"],
+    "recentCampaign": "NeemTree Personal Care – Winter Range",
+    "turnaround": "48 hours",
+    "initials": "RR",
+    "avatarGradient": "from-rose-800/40 to-pink-800/20",
+    "speciality": "Urban content"
   },
   {
     "id": "ed_008",
-    "name": "Zara Ali",
-    "city": "Kolkata",
-    "specialty": "Fashion & lookbooks",
-    "tools": [
-      "Final Cut Pro",
-      "Premiere Pro"
-    ],
-    "turnaroundHours": 24,
-    "ratingAvg": 4.7,
-    "verified": true,
-    "role": "Video Editor",
-    "languages": [
-      "Hindi",
-      "English",
-      "Bengali"
-    ],
-    "skills": [
-      "Final Cut Pro",
-      "Premiere Pro"
-    ],
-    "bio": "Zara Ali | Kolkata editor | vetted on Influzworld"
+    "name": "Navjot Khosa",
+    "city": "Chandigarh",
+    "role": "UI/UX Designer",
+    "bio": "Product designer crafting mobile experiences for D2C brands and creator-led startups.",
+    "skills": ["Figma", "User Research", "Prototyping", "Design Systems"],
+    "recentCampaign": "RupeeWise Fintech – App Redesign",
+    "turnaround": "48 hours",
+    "initials": "NK",
+    "avatarGradient": "from-indigo-900/40 to-violet-900/20",
+    "speciality": "Product design"
   }
 ]

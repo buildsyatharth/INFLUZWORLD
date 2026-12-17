@@ -1,0 +1,83 @@
+import { getFrontpageBrands } from "@/lib/data";
+
+const AUDIENCE_CARDS = [
+  {
+    title: "Creators",
+    benefits: ["10K–100K follower tier", "Indian cities & languages", "48-hour managed edits"],
+  },
+  {
+    title: "Editors",
+    benefits: ["Vetted professionals", "Timestamped review loops", "48-hour turnaround"],
+  },
+  {
+    title: "Brands",
+    benefits: ["Escrow-backed payouts", "GST/TDS-compliant invoicing", "Campaign briefs"],
+  },
+  {
+    title: "Specialists",
+    benefits: ["Motion graphics", "Colour grading", "Sound design"],
+  },
+];
+
+export default function Brands() {
+  const brands = getFrontpageBrands();
+
+  const marqueeItems = [...brands, ...brands];
+
+  return (
+    <section id="brands" className="fw-brands">
+      <div className="fw-section-head">
+        <span className="fw-eyebrow">Trusted by Indian brands</span>
+        <h2 className="fw-section-title">Brands that grow with us</h2>
+      </div>
+
+      <div className="fw-marquee" aria-label="Brand wordmarks">
+        <div className="fw-marquee-track">
+          {marqueeItems.map((brand) => (
+            <span key={brand.id} className="fw-marquee-brand" aria-hidden="true">
+              {brand.name}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <div className="fw-audience-cards">
+        {AUDIENCE_CARDS.map((card) => (
+          <article key={card.title} className="fw-audience-card">
+            <h3 className="fw-audience-title">{card.title}</h3>
+            <ul className="fw-audience-list">
+              {card.benefits.map((benefit, i) => (
+                <li key={i}>{benefit}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+
+      <div className="fw-numbers-band">
+        <div className="fw-numbers-grid">
+          <div className="fw-number-item">
+            <span className="fw-number-value">48h</span>
+            <p className="fw-number-label">managed edit turnaround</p>
+          </div>
+          <div className="fw-number-item">
+            <span className="fw-number-value">20%</span>
+            <p className="fw-number-label">platform fee on managed campaigns</p>
+          </div>
+          <div className="fw-number-item">
+            <span className="fw-number-value">₹0</span>
+            <p className="fw-number-label">paid out in demo (escrow-backed)</p>
+          </div>
+          <div className="fw-number-item">
+            <span className="fw-number-value">{brands.length}</span>
+            <p className="fw-number-label">campaigns completed</p>
+          </div>
+          <div className="fw-number-item">
+            <span className="fw-number-value">{getFrontpageBrands().length + getFrontpageCreators().length}</span>
+            <p className="fw-number-label">creators &amp; editors onboarded</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
