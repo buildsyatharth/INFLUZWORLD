@@ -1,0 +1,5 @@
+QA screenshots for header rebuild verification. Run Playwright tests to generate:
+- top state (all breakpoints)
+- scrolled state
+- menu open state
+- 390px mobile state
