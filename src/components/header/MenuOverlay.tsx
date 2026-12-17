@@ -52,7 +52,6 @@ export default function MenuOverlay({
   }, [open]);
 
   const text = scrolled ? CHARCOAL : CREAM;
-  const mute = scrolled ? 'rgba(11, 11, 12, 0.55)' : 'rgba(246, 243, 238, 0.70)';
 
   const navigate = useCallback(
     (href: string) => {
@@ -155,14 +154,6 @@ export default function MenuOverlay({
             textIndent="0.02em"
             className="mx-auto"
             style={{
-              border: `1px solid ${mute}`,
-              padding: '10px 18px',
-              borderRadius: 4,
-              fontSize: 'clamp(1.125rem, 3vw, 1.5rem)',
-              fontFamily: 'var(--home-serif)',
-              fontStyle: 'italic',
-              fontWeight: '300',
-              color: text,
               width: 'fit-content',
               marginLeft: 'auto',
               marginRight: 'auto',
