@@ -82,7 +82,7 @@ test.describe("Header rebuild", () => {
         const eyebrowBox = await heroEyebrow.boundingBox();
 
         // Eyebrow top should be below header bottom with at least 24px gap
-        expect(eyebrowBox!.top - (headerBox!.y + headerBox!.height)).toBeGreaterThanOrEqual(24);
+        expect(eyebrowBox!.y - (headerBox!.y + headerBox!.height)).toBeGreaterThanOrEqual(24);
       });
 
       test("scrollWidth equals innerWidth (no horizontal overflow)", async ({
