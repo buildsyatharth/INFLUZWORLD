@@ -1,11 +1,44 @@
-﻿import { handle, ok, fail } from "@/lib/http";
+import bcrypt from "bcryptjs";
+import { handle, ok, fail } from "@/lib/http";
+import { repos } from "@/lib/repo";
+import { makeSession, sessionCookie } from "@/lib/auth";
+import { toPublicUser } from "@/lib/user";
+import { RegisterSchema } from "@/lib/schemas";
+
+const SIGNUP_ROLES = ["creator", "freelancer", "brand", "editor"] as const;
 
 export const POST = handle(async (req) => {
-  const { email, password, role, displayName } = await req.json();
-  if (!email || !password || password.length < 6) {
-    return fail(400, "VALIDATION", "Email and password (6+ chars) required");
+  const body = RegisterSchema.parse(await req.json());
+  const email = body.email.trim().toLowerCase();
+
+  if (!SIGNUP_ROLES.includes(body.role as (typeof SIGNUP_ROLES)[number])) {
+    return fail(400, "VALIDATION", "That role cannot be selected at sign-up");
   }
-  const userId = "usr_" + crypto.randomUUID().slice(0, 8);
-  const user = { id: userId, email, name: displayName, displayName, role: role || "creator", avatarUrl: undefined };
-  return ok({ user }, undefined, 201);
+
+  const { items } = await repos.users.list({
+    page: 1,
+    limit: 1,
+    filter: { email },
+  });
+  if (items.length > 0) {
+    return fail(409, "CONFLICT", "An account with that email already exists");
+  }
+
+  const passwordHash = await bcrypt.hash(body.password, 10);
+  const created = await repos.users.create({
+    email,
+    name: body.name,
+    displayName: body.name,
+    role: body.role,
+    avatarUrl: null,
+    lastLoginAt: null,
+    passwordHash,
+    createdAt: new Date().toISOString(),
+  });
+
+  const res = ok({ user: toPublicUser(created) }, undefined, 201);
+  res.cookies.set(
+    sessionCookie(makeSession({ id: created.id, role: created.role })),
+  );
+  return res;
 });

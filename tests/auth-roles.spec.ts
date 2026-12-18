@@ -119,21 +119,74 @@ test.describe("Freelancer navigation and dashboard", () => {
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
   });
 
-  test("dashboard links to the Freelancer Portal and legacy URL redirects", async ({
+  test("legacy dashboard role URLs redirect to the session-guarded dashboard", async ({
     page,
   }) => {
+    for (const path of [
+      "/dashboard/creator",
+      "/dashboard/freelancer",
+      "/dashboard/editor",
+      "/dashboard/brand",
+    ]) {
+      await page.goto(path);
+      await expect(page).toHaveURL(/\/auth\?tab=login$/);
+    }
+  });
+});
+
+test.describe("Session auth", () => {
+  test("wrong password shows an inline error", async ({ page }) => {
+    await page.goto("/auth");
+    await page.getByPlaceholder("you@example.com").fill("demo.creator@influzworld.dev");
+    await page.getByPlaceholder("••••••••").fill("wrong-password");
+    await page.getByRole("button", { name: "Sign in" }).click();
+
+    await expect(page.getByText("Invalid email or password")).toBeVisible();
+    await expect(page).toHaveURL(/\/auth/);
+  });
+
+  test("login sets an httpOnly session cookie and me reports the user", async ({
+    page,
+  }) => {
+    await page.goto("/auth");
+    await page.getByPlaceholder("you@example.com").fill("demo.creator@influzworld.dev");
+    await page.getByPlaceholder("••••••••").fill("password123");
+    await page.getByRole("button", { name: "Sign in" }).click();
+    await expect(page).toHaveURL(/\/dashboard$/);
+
+    const cookies = await page.context().cookies();
+    const session = cookies.find((cookie) => cookie.name === "session");
+    expect(session).toBeTruthy();
+    expect(session?.httpOnly).toBeTruthy();
+
+    const me = await page.request.get("/api/auth/me");
+    expect(me.ok()).toBeTruthy();
+    const body = await me.json();
+    expect(body.data.user.email).toBe("demo.creator@influzworld.dev");
+    expect(body.data.user.role).toBe("creator");
+  });
+
+  test("me returns 401 without a session cookie", async ({ page }) => {
+    await page.context().clearCookies();
+    const me = await page.request.get("/api/auth/me");
+    expect(me.status()).toBe(401);
+  });
+
+  test("logout clears the cookie and blocks the dashboard", async ({ page }) => {
+    await page.goto("/auth");
+    await page
+      .getByRole("button", { name: "Use demo account — Freelancer" })
+      .click();
+    await expect(page).toHaveURL(/\/dashboard$/);
+
+    await page.getByRole("button", { name: "Logout" }).click();
+    await expect(page).toHaveURL(/\/auth\?tab=login$/);
+
+    const cookies = await page.context().cookies();
+    const session = cookies.find((cookie) => cookie.name === "session");
+    expect(session?.value ?? "").toBe("");
+
     await page.goto("/dashboard");
-
-    const card = page.getByRole("link", { name: /I'm a Freelancer/ });
-    await expect(card).toBeVisible();
-    await expect(card).toHaveAttribute("href", "/dashboard/freelancer");
-    await expect(card).toContainText("View freelance jobs, manage assignments");
-    await expect(card).toContainText("Enter Freelancer Portal");
-
-    await page.goto("/dashboard/freelancer");
-    await expect(page.getByRole("heading", { name: "Freelancer Portal" })).toBeVisible();
-
-    await page.goto("/dashboard/editor");
-    await expect(page).toHaveURL(/\/dashboard\/freelancer$/);
+    await expect(page).toHaveURL(/\/auth\?tab=login$/);
   });
 });

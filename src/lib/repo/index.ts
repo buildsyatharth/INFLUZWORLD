@@ -21,17 +21,44 @@ import assignments from "@/data/demo/assignments.json";
 import payouts from "@/data/demo/payouts.json";
 import mediaAssets from "@/data/demo/media_assets.json";
 import loginEvents from "@/data/demo/login_events.json";
+import jobs from "@/data/demo/jobs.json";
+import demoAccounts from "@/data/demo/demo-accounts.json";
+import type { CreatorProfile, EditorProfile, User } from "@/lib/schemas";
+import type { Job } from "@/types/jobs";
+
+type AssignmentRow = typeof assignments[number];
+
+// The demo-account fixture is merged on top of the generated seeds so that
+// re-running the seed generators can never wipe the sign-in demo accounts.
+const allUsers = [
+  ...(users as unknown as User[]),
+  ...(demoAccounts.users as unknown as User[]),
+];
+const allCreators = [
+  ...(creators as unknown as CreatorProfile[]),
+  ...(demoAccounts.creatorProfiles as unknown as CreatorProfile[]),
+];
+const allEditors = [
+  ...(editors as unknown as EditorProfile[]),
+  ...(demoAccounts.editorProfiles as unknown as EditorProfile[]),
+];
+const allAssignments = [
+  ...(assignments as unknown as AssignmentRow[]),
+  ...(demoAccounts.assignments as unknown as AssignmentRow[]),
+];
+const allJobs = jobs as unknown as Job[];
 
 export const repos = {
-  users: new JsonRepo<typeof users[number]>(users, "usr_"),
+  users: new JsonRepo<User>(allUsers, "usr_"),
   campaigns: new JsonRepo<typeof campaigns[number]>(campaigns, "cmp_"),
-  creators: new JsonRepo<typeof creators[number]>(creators, "crt_"),
-  editors: new JsonRepo<typeof editors[number]>(editors, "edt_"),
+  creators: new JsonRepo<CreatorProfile>(allCreators, "crt_"),
+  editors: new JsonRepo<EditorProfile>(allEditors, "edt_"),
   brands: new JsonRepo<typeof brands[number]>(brands, "brd_"),
-  assignments: new JsonRepo<typeof assignments[number]>(assignments, "asg_"),
+  assignments: new JsonRepo<AssignmentRow>(allAssignments, "asg_"),
   payouts: new JsonRepo<typeof payouts[number]>(payouts, "pay_"),
   mediaAssets: new JsonRepo<typeof mediaAssets[number]>(mediaAssets, "ma_"),
   loginEvents: new JsonRepo<typeof loginEvents[number]>(loginEvents, "le_"),
+  jobs: new JsonRepo<Job>(allJobs, "job_"),
 };
 
 /** Reset every in-memory repo overlay back to its seed (demo mode only). */

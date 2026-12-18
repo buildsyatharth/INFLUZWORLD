@@ -1,0 +1,176 @@
+[
+  {
+    "id": "job_00000001",
+    "brandId": "brd_00000111",
+    "brandName": "NorthEast Weaves",
+    "title": "Short-form reels edit for Northeast weave launch",
+    "objective": "Turn 6 raw fabric shoot clips into punchy 20-second reels with subtitles, hooks and trending audio.",
+    "deliverables": [
+      { "type": "Instagram Reel", "count": 4 },
+      { "type": "YouTube Short", "count": 2 }
+    ],
+    "requiredSkills": ["Premiere Pro", "subtitle styling", "hook writing"],
+    "budgetInr": 18000,
+    "turnaroundHours": 48,
+    "deadline": "2026-12-18T18:00:00.000Z",
+    "status": "open",
+    "applicantsCount": 12,
+    "createdAt": "2026-12-02T09:00:00.000Z"
+  },
+  {
+    "id": "job_00000002",
+    "brandId": "brd_00000107",
+    "brandName": "RupeeWise Fintech",
+    "title": "Motion graphics explainer for mutual fund basics",
+    "objective": "Design a 45-second motion explainer that breaks down SIP basics for first-time investors with clean charts.",
+    "deliverables": [
+      { "type": "Motion graphics video", "count": 1 },
+      { "type": "Vertical cutdown", "count": 3 }
+    ],
+    "requiredSkills": ["After Effects", "motion design", "chart animation"],
+    "budgetInr": 42000,
+    "turnaroundHours": 96,
+    "deadline": "2026-12-26T18:00:00.000Z",
+    "status": "open",
+    "applicantsCount": 9,
+    "createdAt": "2026-12-03T11:30:00.000Z"
+  },
+  {
+    "id": "job_00000003",
+    "brandId": "brd_00000108",
+    "brandName": "Chai Tapri Co.",
+    "title": "Product edit pack for masala chai bottles",
+    "objective": "Cut 8 product clips into a consistent, warm-toned edit pack with logo stingers and pricing cards.",
+    "deliverables": [
+      { "type": "Instagram Reel", "count": 8 }
+    ],
+    "requiredSkills": ["Premiere Pro", "colour grading", "product edits"],
+    "budgetInr": 24000,
+    "turnaroundHours": 72,
+    "deadline": "2026-12-22T18:00:00.000Z",
+    "status": "open",
+    "applicantsCount": 21,
+    "createdAt": "2026-12-04T08:15:00.000Z"
+  },
+  {
+    "id": "job_00000004",
+    "brandId": "brd_00000104",
+    "brandName": "SpiceTrail Foods",
+    "title": "Recipe-style shorts for ready-to-cook masalas",
+    "objective": "Edit 10 vertical recipe shorts with step overlays, steam effects and upbeat music.",
+    "deliverables": [
+      { "type": "YouTube Short", "count": 10 }
+    ],
+    "requiredSkills": ["Final Cut Pro", "short-form editing", "sound design"],
+    "budgetInr": 32000,
+    "turnaroundHours": 120,
+    "deadline": "2027-01-06T18:00:00.000Z",
+    "status": "open",
+    "applicantsCount": 34,
+    "createdAt": "2026-12-05T10:00:00.000Z"
+  },
+  {
+    "id": "job_00000005",
+    "brandId": "brd_00000105",
+    "brandName": "Saffron Skincare",
+    "title": "Serum unboxing edits with soft glow grade",
+    "objective": "Produce 5 premium unboxing edits for the Kashmiri saffron serum with soft glow grading and ASMR audio.",
+    "deliverables": [
+      { "type": "Product edit", "count": 5 }
+    ],
+    "requiredSkills": ["DaVinci Resolve", "colour grading", "sound design"],
+    "budgetInr": 27500,
+    "turnaroundHours": 72,
+    "deadline": "2026-12-20T18:00:00.000Z",
+    "status": "open",
+    "applicantsCount": 18,
+    "createdAt": "2026-12-06T12:45:00.000Z"
+  },
+  {
+    "id": "job_00000006",
+    "brandId": "brd_00000103",
+    "brandName": "Monsoon Threads",
+    "title": "Lookbook carousel stills for linen drop",
+    "objective": "Retouch and sequence 12 lookbook stills into a carousel-ready set with consistent tone.",
+    "deliverables": [
+      { "type": "Retouched still", "count": 12 }
+    ],
+    "requiredSkills": ["Photoshop", "product retouching", "colour consistency"],
+    "budgetInr": 16000,
+    "turnaroundHours": 48,
+    "deadline": "2026-12-16T18:00:00.000Z",
+    "status": "open",
+    "applicantsCount": 7,
+    "createdAt": "2026-12-07T09:20:00.000Z"
+  },
+  {
+    "id": "job_00000007",
+    "brandId": "brd_00000106",
+    "brandName": "Vividh Cosmetics",
+    "title": "Skin-tone shade comparison short",
+    "objective": "Edit a 30-second shade comparison video with swatch callouts, captions and a soft CTA end card.",
+    "deliverables": [
+      { "type": "Instagram Reel", "count": 1 },
+      { "type": "Caption file", "count": 1 }
+    ],
+    "requiredSkills": ["Premiere Pro", "caption styling", "beauty edits"],
+    "budgetInr": 9500,
+    "turnaroundHours": 24,
+    "deadline": "2026-12-14T18:00:00.000Z",
+    "status": "open",
+    "applicantsCount": 5,
+    "createdAt": "2026-12-08T15:10:00.000Z"
+  },
+  {
+    "id": "job_00000008",
+    "brandId": "brd_00000102",
+    "brandName": "Kashi Crafts",
+    "title": "Craft-process documentary edits",
+    "objective": "Cut a 3-minute documentary on brassware craftsmanship with narration subtitles and archival stills.",
+    "deliverables": [
+      { "type": "Documentary edit", "count": 1 },
+      { "type": "Teaser cut", "count": 1 }
+    ],
+    "requiredSkills": ["Premiere Pro", "documentary editing", "subtitle styling"],
+    "budgetInr": 48000,
+    "turnaroundHours": 168,
+    "deadline": "2027-01-12T18:00:00.000Z",
+    "status": "open",
+    "applicantsCount": 11,
+    "createdAt": "2026-12-09T07:40:00.000Z"
+  },
+  {
+    "id": "job_00000009",
+    "brandId": "brd_00000100",
+    "brandName": "NeemTree Personal Care",
+    "title": "Soap packaging unbox edit (in production)",
+    "objective": "Support the in-flight soap launch with weekly unbox edits and quick turnaround variants.",
+    "deliverables": [
+      { "type": "Product edit", "count": 4 }
+    ],
+    "requiredSkills": ["Premiere Pro", "product edits", "quick turnaround"],
+    "budgetInr": 14000,
+    "turnaroundHours": 36,
+    "deadline": "2026-12-12T18:00:00.000Z",
+    "status": "in_progress",
+    "applicantsCount": 14,
+    "createdAt": "2026-11-28T10:00:00.000Z"
+  },
+  {
+    "id": "job_00000010",
+    "brandId": "brd_00000101",
+    "brandName": "Darjeeling Dreams",
+    "title": "Tea subscription thank-you edit (closed)",
+    "objective": "A short thank-you edit for subscribers, now closed for this cycle.",
+    "deliverables": [
+      { "type": "Instagram Reel", "count": 1 }
+    ],
+    "requiredSkills": ["Final Cut Pro", "short-form editing"],
+    "budgetInr": 6500,
+    "turnaroundHours": 24,
+    "deadline": "2026-11-22T18:00:00.000Z",
+    "status": "closed",
+    "applicantsCount": 23,
+    "createdAt": "2026-11-14T09:00:00.000Z"
+  }
+]

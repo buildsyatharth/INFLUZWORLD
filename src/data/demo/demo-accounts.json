@@ -1,0 +1,97 @@
+{
+  "users": [
+    {
+      "id": "usr_demo_00000001",
+      "email": "demo.creator@influzworld.dev",
+      "passwordHash": "$2b$10$abcdefghijklmnopqrstuu0SYq8twpcthS10uxQ26rv0s3Obj8Ufu",
+      "role": "creator",
+      "name": "Demo Creator",
+      "displayName": "Demo Creator",
+      "avatarUrl": null,
+      "createdAt": "2026-11-01T09:00:00.000Z",
+      "lastLoginAt": null
+    },
+    {
+      "id": "usr_demo_00000002",
+      "email": "demo.freelancer@influzworld.dev",
+      "passwordHash": "$2b$10$abcdefghijklmnopqrstuu0SYq8twpcthS10uxQ26rv0s3Obj8Ufu",
+      "role": "freelancer",
+      "name": "Demo Freelancer",
+      "displayName": "Demo Freelancer",
+      "avatarUrl": null,
+      "createdAt": "2026-11-01T09:05:00.000Z",
+      "lastLoginAt": null
+    }
+  ],
+  "creatorProfiles": [
+    {
+      "id": "crt_demo_00000001",
+      "userId": "usr_demo_00000001",
+      "handle": "demo_creator",
+      "niches": ["street food and regional cuisine"],
+      "skills": ["food styling", "regional language narration", "recipe development"],
+      "city": "Indore",
+      "state": "Madhya Pradesh",
+      "languages": ["Hindi", "English"],
+      "platforms": [
+        {
+          "platform": "instagram",
+          "handle": "demo_creator",
+          "followers": 12480,
+          "avgViews": 3120,
+          "engagementRate": 0.072
+        },
+        {
+          "platform": "youtube",
+          "handle": "demo_creator",
+          "followers": 12480,
+          "avgViews": 3120,
+          "engagementRate": 0.072
+        }
+      ],
+      "priceBandInr": { "min": 8000, "max": 14000 },
+      "ratingAvg": 4.7,
+      "ratingCount": 38,
+      "completedProjects": 21,
+      "availability": "available",
+      "bio": "Demo creator account for InfluzWorld walkthroughs.",
+      "portfolio": [],
+      "verified": true,
+      "joinedAt": "2026-11-01T09:00:00.000Z"
+    }
+  ],
+  "editorProfiles": [
+    {
+      "id": "edt_demo_00000001",
+      "userId": "usr_demo_00000002",
+      "tools": ["Premiere Pro", "After Effects", "DaVinci Resolve"],
+      "specialties": ["short-form editing", "motion graphics", "product edits"],
+      "turnaroundHours": 48,
+      "pricePerReelInr": 4500,
+      "ratingAvg": 4.8,
+      "completedJobs": 14,
+      "city": "Indore",
+      "portfolio": []
+    }
+  ],
+  "assignments": [
+    {
+      "id": "asg_demo_00000001",
+      "campaignId": "cmp_00000001",
+      "creatorId": "crt_demo_00000001",
+      "editorId": "edt_demo_00000001",
+      "status": "in_edit",
+      "budgetInr": 18000,
+      "assignedAt": "2026-12-02T10:00:00.000Z"
+    },
+    {
+      "id": "asg_demo_00000002",
+      "campaignId": "cmp_00000015",
+      "creatorId": "crt_demo_00000001",
+      "editorId": "edt_demo_00000001",
+      "status": "in_review",
+      "budgetInr": 26000,
+      "assignedAt": "2026-12-05T10:00:00.000Z"
+    }
+  ]
+}

@@ -46,6 +46,15 @@
   --color-ink-teal: var(--ink-teal);
   --color-ink-plum: var(--ink-plum);
 
+  /* Dashboard palette */
+  --color-sapphire: #4f46e5;
+  --color-sapphire-400: #818cf8;
+  --color-sapphire-500: #6366f1;
+  --color-sapphire-600: #4f46e5;
+  --color-sapphire-700: #4338ca;
+  --color-alabaster: #f6f3ee;
+
+  --font-display: var(--font-geist-sans);
   --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
 }
 

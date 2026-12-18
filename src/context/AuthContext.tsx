@@ -2,7 +2,14 @@
 import { createContext, useContext, useState, useEffect, useCallback } from "react";
 import { api } from "@/services/apiClient";
 
-type AuthUser = { id: string; email: string; name: string; role: string };
+export type AuthUser = {
+  id: string;
+  email: string;
+  name: string;
+  displayName: string | null;
+  role: string;
+  avatarUrl: string | null;
+};
 type AuthMe = { user: AuthUser };
 
 const AuthContext = createContext<{
@@ -19,7 +26,7 @@ const AuthContext = createContext<{
 } | null>(null);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const [user, setUser] = useState<{ id: string; email: string; name: string; role: string } | null>(null);
+  const [user, setUser] = useState<AuthUser | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [selectedRole, setSelectedRole] = useState<string | null>(null);
 
@@ -43,41 +50,36 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const login = useCallback(async (email: string, password: string) => {
-    setIsLoading(true);
     try {
       const { data } = await api<AuthMe>("/auth/login", {
         method: "POST",
         body: JSON.stringify({ email, password }),
       });
+      if (!data?.user) throw new Error("Unexpected sign-in response");
       setUser(data.user);
       setSelectedRole(data.user.role);
       return { success: true, user: data.user };
     } catch (e) {
       return { success: false, error: e instanceof Error ? e.message : String(e) };
-    } finally {
-      setIsLoading(false);
     }
   }, []);
 
   const register = useCallback(async (userData: unknown) => {
-    setIsLoading(true);
     try {
       const { data } = await api<AuthMe>("/auth/register", {
         method: "POST",
         body: JSON.stringify(userData),
       });
+      if (!data?.user) throw new Error("Unexpected sign-up response");
       setUser(data.user);
       setSelectedRole(data.user.role);
       return { success: true, user: data.user };
     } catch (e) {
       return { success: false, error: e instanceof Error ? e.message : String(e) };
-    } finally {
-      setIsLoading(false);
     }
   }, []);
 
   const socialLogin = useCallback(async (provider: string) => {
-    setIsLoading(true);
     try {
       await new Promise((resolve) => setTimeout(resolve, 500));
       const email = `social_${Date.now()}@${provider}.com`;
@@ -90,8 +92,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       return { success: true, user: data.user };
     } catch (e) {
       return { success: false, error: e instanceof Error ? e.message : String(e) };
-    } finally {
-      setIsLoading(false);
     }
   }, []);
 

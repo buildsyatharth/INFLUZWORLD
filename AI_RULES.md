@@ -42,3 +42,10 @@
 ### 6. Testing & Quality Assurance
 * **End-to-End Tests:** Use Playwright for browser flows and automated smoke checks.
 * **Scripts:** Place seed, data validation, and maintenance tasks inside `scripts/` using `tsx` or Node scripts.
+
+### 7. Auth & Sessions
+* **Session Layer:** `src/lib/auth.ts` owns the HMAC-SHA256 signed `session` cookie (httpOnly, SameSite=Lax, 7d, Secure in production) built on `SESSION_SECRET`; `src/lib/session.ts` exposes the cached server-side reader (`getSessionUser`).
+* **Guards:** `src/proxy.ts` redirects unauthenticated `/dashboard/*` traffic to `/auth?tab=login`; `src/app/dashboard/layout.tsx` re-verifies the session server-side before rendering.
+* **Credentials:** Passwords are bcrypt hashes (`bcryptjs`). The one-click demo accounts live in `src/data/demo/demo-accounts.json` (password `password123`) and are merged into the repos in `src/lib/repo/index.ts`.
+* **Demo Persistence:** `JsonRepo` writes are an in-memory overlay — registered users and new assignments are lost when the dev server restarts.
+* **Roles:** Role is fixed at sign-up (`src/lib/roles.ts` maps `editor` → Freelancer, `admin` → both tabs); the dashboard tabs are derived from that single helper.

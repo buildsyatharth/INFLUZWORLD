@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useAuth } from "@/context/AuthContext";
 
 export function SignupForm() {
   const [formData, setFormData] = useState({
@@ -13,28 +14,19 @@ export function SignupForm() {
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
+  const { register } = useAuth();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
     setIsLoading(true);
-    try {
-      const res = await fetch("/api/auth/register", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
-      });
-      const data = await res.json();
-      if (!data.ok) {
-        setError(data.error?.message || "Signup failed.");
-      } else {
-        router.push("/dashboard");
-      }
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Signup failed.");
-    } finally {
-      setIsLoading(false);
+    const res = await register(formData);
+    setIsLoading(false);
+    if (!res.success) {
+      setError(res.error ?? "Signup failed.");
+      return;
     }
+    router.push("/dashboard");
   };
 
   return (

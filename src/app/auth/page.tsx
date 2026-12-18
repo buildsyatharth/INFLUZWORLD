@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { SmartImage } from "@/components/shared/SmartImage";
+import { useAuth } from "@/context/AuthContext";
 
 const FILM_GRAIN = `url("data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noise%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.7%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noise)%22 opacity=%220.5%22/%3E%3C/svg%3E")`;
 
@@ -42,6 +43,7 @@ const ROLE_OPTIONS: { value: SignupRole; label: string; borderColor: string; tin
 export default function AuthPage() {
   const searchParams = useSearchParams();
   const router = useRouter();
+  const { login, register: registerAccount } = useAuth();
 
   const urlRole = searchParams.get("role");
   const urlTab = searchParams.get("tab");
@@ -88,28 +90,37 @@ export default function AuthPage() {
   const [loginFormData, setLoginFormData] = useState({ email: "", password: "" });
   const [loginError, setLoginError] = useState("");
   const [loginIsLoading, setLoginIsLoading] = useState(false);
+  const [demoLoading, setDemoLoading] = useState<"creator" | "freelancer" | null>(
+    null,
+  );
 
   const handleLoginSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoginError("");
     setLoginIsLoading(true);
-    try {
-      const res = await fetch("/api/auth/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(loginFormData),
-      });
-      const data = await res.json();
-      if (!data.ok) {
-        setLoginError(data.error?.message || "Login failed.");
-      } else {
-        router.push("/dashboard");
-      }
-    } catch (err) {
-      setLoginError(err instanceof Error ? err.message : "Login failed.");
-    } finally {
-      setLoginIsLoading(false);
+    const res = await login(loginFormData.email, loginFormData.password);
+    setLoginIsLoading(false);
+    if (!res.success) {
+      setLoginError(res.error ?? "Login failed.");
+      return;
     }
+    router.push("/dashboard");
+  };
+
+  const handleDemoLogin = async (kind: "creator" | "freelancer") => {
+    setLoginError("");
+    setDemoLoading(kind);
+    const email =
+      kind === "creator"
+        ? "demo.creator@influzworld.dev"
+        : "demo.freelancer@influzworld.dev";
+    const res = await login(email, "password123");
+    setDemoLoading(null);
+    if (!res.success) {
+      setLoginError(res.error ?? "Demo sign-in failed.");
+      return;
+    }
+    router.push("/dashboard");
   };
 
   /* ---------- Signup form ---------- */
@@ -127,23 +138,13 @@ export default function AuthPage() {
     e.preventDefault();
     setSignupError("");
     setSignupIsLoading(true);
-    try {
-      const res = await fetch("/api/auth/register", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(signupFormData),
-      });
-      const data = await res.json();
-      if (!data.ok) {
-        setSignupError(data.error?.message || "Signup failed.");
-      } else {
-        router.push("/dashboard");
-      }
-    } catch (err) {
-      setSignupError(err instanceof Error ? err.message : "Signup failed.");
-    } finally {
-      setSignupIsLoading(false);
+    const res = await registerAccount(signupFormData);
+    setSignupIsLoading(false);
+    if (!res.success) {
+      setSignupError(res.error ?? "Signup failed.");
+      return;
     }
+    router.push("/dashboard");
   };
 
   const subtitle =
@@ -239,6 +240,8 @@ export default function AuthPage() {
             loginError={loginError}
             loginIsLoading={loginIsLoading}
             handleLoginSubmit={handleLoginSubmit}
+            handleDemoLogin={handleDemoLogin}
+            demoLoading={demoLoading}
             signupFormData={signupFormData}
             setSignupFormData={setSignupFormData}
             signupError={signupError}
@@ -275,6 +278,8 @@ export default function AuthPage() {
             loginError={loginError}
             loginIsLoading={loginIsLoading}
             handleLoginSubmit={handleLoginSubmit}
+            handleDemoLogin={handleDemoLogin}
+            demoLoading={demoLoading}
             signupFormData={signupFormData}
             setSignupFormData={setSignupFormData}
             signupError={signupError}
@@ -307,6 +312,8 @@ type AuthCardProps = {
   loginError: string;
   loginIsLoading: boolean;
   handleLoginSubmit: (e: React.FormEvent) => void;
+  handleDemoLogin: (kind: "creator" | "freelancer") => void;
+  demoLoading: "creator" | "freelancer" | null;
   signupFormData: {
     name: string;
     email: string;
@@ -342,6 +349,8 @@ function AuthCard({
   loginError,
   loginIsLoading,
   handleLoginSubmit,
+  handleDemoLogin,
+  demoLoading,
   signupFormData,
   setSignupFormData,
   signupError,
@@ -430,6 +439,8 @@ function AuthCard({
               error={loginError}
               isLoading={loginIsLoading}
               onSubmit={handleLoginSubmit}
+              onDemo={handleDemoLogin}
+              demoLoading={demoLoading}
             />
           ) : (
             <SignupForm
@@ -490,7 +501,12 @@ function LoginForm({
   error,
   isLoading,
   onSubmit,
-}: FormCommonProps) {
+  onDemo,
+  demoLoading,
+}: FormCommonProps & {
+  onDemo: (kind: "creator" | "freelancer") => void;
+  demoLoading: "creator" | "freelancer" | null;
+}) {
   return (
     <form onSubmit={onSubmit} className="space-y-[16px] text-left">
       <div className="space-y-[6px]">
@@ -545,6 +561,26 @@ function LoginForm({
           "Sign in"
         )}
       </button>
+      <div className="flex flex-col gap-2 pt-1">
+        <button
+          type="button"
+          onClick={() => onDemo("creator")}
+          disabled={isLoading || demoLoading !== null}
+          className="w-full h-11 rounded-xl border border-white/14 bg-white/5 px-4 text-[14px] font-sans text-cream/75 transition-colors hover:bg-white/10 hover:border-white/30 hover:text-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/30 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+        >
+          {demoLoading === "creator" ? "Signing in…" : "Use demo account — Creator"}
+        </button>
+        <button
+          type="button"
+          onClick={() => onDemo("freelancer")}
+          disabled={isLoading || demoLoading !== null}
+          className="w-full h-11 rounded-xl border border-white/14 bg-white/5 px-4 text-[14px] font-sans text-cream/75 transition-colors hover:bg-white/10 hover:border-white/30 hover:text-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/30 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+        >
+          {demoLoading === "freelancer"
+            ? "Signing in…"
+            : "Use demo account — Freelancer"}
+        </button>
+      </div>
     </form>
   );
 }

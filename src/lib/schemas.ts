@@ -19,7 +19,7 @@ export type User = z.infer<typeof UserSchema>;
 
 export const LoginSchema = z.object({
   email: z.string().email(),
-  password: z.string().min(6),
+  password: z.string().min(1),
 });
 export type LoginInput = z.infer<typeof LoginSchema>;
 
@@ -177,11 +177,42 @@ export const CampaignCreateSchema = CampaignSchema.omit({
 });
 export type CampaignCreateInput = z.infer<typeof CampaignCreateSchema>;
 
+export const JobStatus = z.enum(["open", "in_progress", "closed"]);
+export type JobStatus = z.infer<typeof JobStatus>;
+
+export const JobDeliverableSchema = z.object({
+  type: z.string().min(1).max(64),
+  count: z.number().int().positive(),
+});
+export type JobDeliverable = z.infer<typeof JobDeliverableSchema>;
+
+export const JobSchema = z.object({
+  id: z.string().regex(/^job_/),
+  brandId: z.string().regex(/^brd_/).optional().nullable(),
+  brandName: z.string().min(1).max(120),
+  title: z.string().min(3).max(160),
+  objective: z.string().min(1).max(500),
+  deliverables: z.array(JobDeliverableSchema).min(1),
+  requiredSkills: z.array(z.string().min(1)).min(1),
+  budgetInr: z.number().positive(),
+  turnaroundHours: z.number().int().positive(),
+  deadline: z.string().datetime(),
+  status: JobStatus,
+  applicantsCount: z.number().int().nonnegative().default(0),
+  createdAt: z.string().datetime(),
+});
+export type Job = z.infer<typeof JobSchema>;
+
 export const PageQuery = z.object({
   page: z.coerce.number().int().min(1).default(1),
   limit: z.coerce.number().int().min(1).max(100).default(20),
 });
 export type PageQueryInput = z.infer<typeof PageQuery>;
+
+export const JobListQuery = PageQuery.extend({
+  status: JobStatus.optional(),
+});
+export type JobListQueryInput = z.infer<typeof JobListQuery>;
 
 export const CreatorListQuery = PageQuery.extend({
   category: z.string().optional(),
