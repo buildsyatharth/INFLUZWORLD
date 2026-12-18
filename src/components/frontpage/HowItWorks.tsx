@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 const STEP_COLORS: Record<string, string> = {
   "1": "var(--saffron)",
@@ -57,25 +57,39 @@ const STEPS = [
 ];
 
 export default function HowItWorks() {
+  const reducedMotion = useReducedMotion() ?? false;
+
   return (
-    <motion.section
-      id="how-it-works"
-      className="fw-how-it-works"
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0, transition: { duration: 0.6 } }}
-      viewport={{ once: true }}
-    >
-      <div className="fw-section-head">
+    <section id="how-it-works" className="fw-how-it-works">
+      <motion.div
+        className="fw-section-head"
+        initial={reducedMotion ? false : { opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0, transition: { duration: 0.6 } }}
+        viewport={{ once: true }}
+      >
         <span className="fw-eyebrow">How it works</span>
         <h2 className="fw-section-title">Four steps, four days at most</h2>
-      </div>
+      </motion.div>
 
       <div className="fw-how-steps">
         <ol className="fw-how-step-list">
           {STEPS.map((step, i) => {
             const color = STEP_COLORS[step.number];
+            const initialOffset = i % 2 === 0 ? -56 : 56;
+
             return (
-              <li key={step.number} className="fw-how-step">
+              <motion.li
+                key={step.number}
+                className="fw-how-step"
+                data-testid={`how-it-works-step-${step.number}`}
+                initial={reducedMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: initialOffset }}
+                whileInView={{
+                  opacity: 1,
+                  x: 0,
+                  transition: { duration: reducedMotion ? 0 : 0.6, ease: "easeOut" },
+                }}
+                viewport={{ once: false, amount: 0.3 }}
+              >
                 <span
                   className="fw-how-number"
                   style={{
@@ -97,11 +111,11 @@ export default function HowItWorks() {
                 >
                   {step.illustration}
                 </div>
-              </li>
+              </motion.li>
             );
           })}
         </ol>
       </div>
-    </motion.section>
+    </section>
   );
 }

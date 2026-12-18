@@ -867,6 +867,13 @@
   flex-direction: row-reverse;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .home-root .fw-how-step {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
 .home-root .fw-how-number {
   width: 48px;
   height: 48px;
