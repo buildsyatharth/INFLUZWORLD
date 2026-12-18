@@ -2157,24 +2157,6 @@
   stroke-linejoin: round;
 }
 
-/* Reading progress bar */
-.home-root .fw-reading-progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: rgba(242, 163, 58, 0.3);
-  z-index: 85;
-  transform-origin: left;
-  transform: scaleX(0);
-  transition: transform 100ms linear;
-}
-
-.home-root .fw-sheet-backdrop--open ~ .fw-reading-progress {
-  display: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .home-root .fw-journal-card,
   .home-root .fw-journal-card:hover {

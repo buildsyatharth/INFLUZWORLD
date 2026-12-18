@@ -128,7 +128,6 @@ export default function Journal() {
   const [sheetOpen, setSheetOpen] = useState(false);
   const [currentNote, setCurrentNote] = useState<any>(null);
   const [allNotes, setAllNotes] = useState<any[]>([]);
-  const [scrollProgress, setScrollProgress] = useState(0);
   const backdropRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -145,25 +144,6 @@ export default function Journal() {
       }
     }
   }, []);
-
-  useEffect(() => {
-    const onScroll = () => {
-      const el = backdropRef.current;
-      if (!el || !sheetOpen) return;
-      const sheet = el.querySelector(".fw-sheet");
-      if (!sheet) return;
-      const scrollTop = sheet.scrollTop;
-      const maxScroll = sheet.scrollHeight - sheet.clientHeight;
-      setScrollProgress(maxScroll > 0 ? scrollTop / maxScroll : 0);
-    };
-    const sheet = document.querySelector(".fw-sheet");
-    if (sheet) {
-      sheet.addEventListener("scroll", onScroll, { passive: true });
-    }
-    return () => {
-      if (sheet) sheet.removeEventListener("scroll", onScroll);
-    };
-  }, [sheetOpen]);
 
   const filteredNotes = filter === "All"
     ? allNotes
@@ -234,13 +214,6 @@ export default function Journal() {
           );
         })}
       </div>
-
-      {/* Reading progress bar */}
-      <div
-        className={`fw-reading-progress ${sheetOpen ? "fw-sheet-open" : ""}`}
-        style={{ transform: `scaleX(${scrollProgress})` }}
-        aria-hidden="true"
-      />
 
       {/* Sheet */}
       <div
