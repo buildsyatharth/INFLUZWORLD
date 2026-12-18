@@ -2322,8 +2322,8 @@
 }
 
 .home-root .fw-cta-join > span {
-  color: #0b0b0b;
-  background-color: #f7f3ec;
+  color: inherit;
+  background-color: transparent;
   opacity: 1;
   font-size: 14px;
   font-weight: 500;

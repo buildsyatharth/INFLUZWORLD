@@ -40,11 +40,49 @@ test.describe("Sign-up role picker", () => {
 
     const freelancerLabel = page.locator('label[for="role-freelancer"]');
     await freelancerLabel.click();
-    await expect(freelancerLabel).toHaveCSS("border-color", "rgb(61, 181, 181)");
+    await expect(freelancerLabel).toHaveCSS("border-color", "rgb(108, 123, 242)");
     await expect(freelancerLabel).toHaveCSS(
       "background-color",
-      "rgba(31, 138, 138, 0.15)"
+      "rgba(76, 94, 214, 0.20)"
     );
+  });
+
+  test("role selection crossfades the page-wide accent layer", async ({ page }) => {
+    const creatorAccent = page.getByTestId("auth-role-accent-creator");
+    const freelancerAccent = page.getByTestId("auth-role-accent-freelancer");
+    const brandAccent = page.getByTestId("auth-role-accent-brand");
+
+    await expect(creatorAccent).toHaveCSS("opacity", "1");
+    await expect(freelancerAccent).toHaveCSS("opacity", "0");
+    await expect(brandAccent).toHaveCSS("opacity", "0");
+
+    await page.locator('label[for="role-freelancer"]').click();
+    await expect(freelancerAccent).toHaveCSS("opacity", "1");
+    await expect(creatorAccent).toHaveCSS("opacity", "0");
+    await expect(brandAccent).toHaveCSS("opacity", "0");
+
+    await page.locator('label[for="role-brand"]').click();
+    await expect(brandAccent).toHaveCSS("opacity", "1");
+    await expect(creatorAccent).toHaveCSS("opacity", "0");
+    await expect(freelancerAccent).toHaveCSS("opacity", "0");
+  });
+
+  test("login returns the page background to neutral", async ({ page }) => {
+    const creatorAccent = page.getByTestId("auth-role-accent-creator");
+    const freelancerAccent = page.getByTestId("auth-role-accent-freelancer");
+    const brandAccent = page.getByTestId("auth-role-accent-brand");
+
+    await page.locator('label[for="role-freelancer"]').click();
+    await expect(freelancerAccent).toHaveCSS("opacity", "1");
+
+    await page.getByRole("tab", { name: "Log in" }).click();
+    await expect(creatorAccent).toHaveCSS("opacity", "0");
+    await expect(freelancerAccent).toHaveCSS("opacity", "0");
+    await expect(brandAccent).toHaveCSS("opacity", "0");
+
+    await page.getByRole("tab", { name: "Create account" }).click();
+    await expect(freelancerAccent).toHaveCSS("opacity", "1");
+    await expect(page.locator("#role-freelancer")).toBeChecked();
   });
 
   test("shows Freelancer instead of Editor", async ({ page }) => {

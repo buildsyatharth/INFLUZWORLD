@@ -34,11 +34,46 @@ const ROLE_ICONS: Record<string, React.ReactNode> = {
 
 type SignupRole = "creator" | "freelancer" | "brand";
 
-const ROLE_OPTIONS: { value: SignupRole; label: string; borderColor: string; tintBg: string }[] = [
-  { value: "creator", label: "Creator", borderColor: "#E0679B", tintBg: "rgba(194,65,122,0.15)" },
-  { value: "freelancer", label: "Freelancer", borderColor: "#3DB5B5", tintBg: "rgba(31,138,138,0.15)" },
-  { value: "brand", label: "Brand", borderColor: "#F2A33A", tintBg: "rgba(242,163,58,0.15)" },
-];
+type RoleTheme = {
+  label: string;
+  accentColor: string;
+  borderColor: string;
+  tintBg: string;
+  gradient: string;
+};
+
+const ROLE_THEMES: Record<SignupRole, RoleTheme> = {
+  creator: {
+    label: "Creator",
+    accentColor: "#E0679B",
+    borderColor: "#E0679B",
+    tintBg: "rgba(194,65,122,0.15)",
+    gradient:
+      "radial-gradient(circle at 18% 78%, rgba(224,63,140,0.58) 0%, rgba(190,42,120,0.32) 30%, transparent 68%), radial-gradient(circle at 84% 12%, rgba(157,42,112,0.28) 0%, transparent 56%)",
+  },
+  freelancer: {
+    label: "Freelancer",
+    accentColor: "#6C7BF2",
+    borderColor: "#6C7BF2",
+    tintBg: "rgba(76,94,214,0.20)",
+    gradient:
+      "radial-gradient(circle at 18% 78%, rgba(76,94,214,0.62) 0%, rgba(52,62,170,0.38) 32%, transparent 70%), radial-gradient(circle at 84% 12%, rgba(63,81,201,0.30) 0%, transparent 58%)",
+  },
+  brand: {
+    label: "Brand",
+    accentColor: "#F2A33A",
+    borderColor: "#F2A33A",
+    tintBg: "rgba(242,163,58,0.15)",
+    gradient:
+      "radial-gradient(circle at 18% 78%, rgba(242,163,58,0.56) 0%, rgba(214,111,42,0.34) 30%, transparent 68%), radial-gradient(circle at 84% 12%, rgba(242,163,58,0.26) 0%, transparent 56%)",
+  },
+};
+
+const SIGNUP_ROLES: SignupRole[] = ["creator", "freelancer", "brand"];
+const ROLE_OPTIONS = SIGNUP_ROLES.map((value) => ({
+  value,
+  ...ROLE_THEMES[value],
+}));
 
 export default function AuthPage() {
   const searchParams = useSearchParams();
@@ -177,14 +212,22 @@ export default function AuthPage() {
       >
         <SmartImage src="/images/hero-mountains.jpg" className="object-cover w-full h-full" />
       </div>
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{ background: "radial-gradient(at 20% 85%, rgba(194,65,122,0.35), 600px)" }}
-      />
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{ background: "radial-gradient(at 85% 10%, rgba(242,163,58,0.18), 500px)" }}
-      />
+      {SIGNUP_ROLES.map((accentRole) => (
+        <motion.div
+          key={accentRole}
+          data-testid={`auth-role-accent-${accentRole}`}
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none"
+          style={{ background: ROLE_THEMES[accentRole].gradient }}
+          initial={false}
+          animate={{ opacity: mode === "signup" && role === accentRole ? 1 : 0 }}
+          transition={
+            reducedMotion
+              ? { duration: 0 }
+              : { duration: 0.8, ease: "easeInOut" }
+          }
+        />
+      ))}
       <div className="absolute inset-0 pointer-events-none opacity-10" style={{ backgroundImage: FILM_GRAIN }} />
 
       {/* Desktop: two equal transparent columns */}
