@@ -51,11 +51,11 @@ export default function Brands() {
 
       <div className="fw-marquee" aria-label="Brand wordmarks">
         <div className="fw-marquee-track">
-          {marqueeItems.map((brand) => {
+          {marqueeItems.map((brand, i) => {
             const brandColor = BRAND_COLORS[brand.name] || "var(--bronze)";
             return (
               <span
-                key={brand.id}
+                key={`${brand.id}-${i}`}
                 className="fw-marquee-brand"
                 aria-hidden="true"
                 style={{ color: brandColor }}
