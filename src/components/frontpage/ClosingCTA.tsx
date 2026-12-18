@@ -1,10 +1,17 @@
+import { motion } from "framer-motion";
 import Image from "next/image";
 
 import { IMAGES } from "@/lib/images";
 
 export default function ClosingCTA() {
   return (
-    <section id="join" className="fw-closing-cta">
+    <motion.section
+      id="join"
+      className="fw-closing-cta"
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0, transition: { duration: 0.6 } }}
+      viewport={{ once: true }}
+    >
       <div className="fw-cta-bg">
         <Image
                   src={IMAGES.closingSea}
@@ -52,6 +59,6 @@ export default function ClosingCTA() {
           Browse campaigns
         </a>
       </div>
-    </section>
+    </motion.section>
   );
 }

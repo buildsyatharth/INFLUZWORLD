@@ -1,5 +1,7 @@
 "use client";
 
+import { motion } from "framer-motion";
+
 const STEP_COLORS: Record<string, string> = {
   "1": "var(--saffron)",
   "2": "var(--teal)",
@@ -56,7 +58,13 @@ const STEPS = [
 
 export default function HowItWorks() {
   return (
-    <section id="how-it-works" className="fw-how-it-works">
+    <motion.section
+      id="how-it-works"
+      className="fw-how-it-works"
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0, transition: { duration: 0.6 } }}
+      viewport={{ once: true }}
+    >
       <div className="fw-section-head">
         <span className="fw-eyebrow">How it works</span>
         <h2 className="fw-section-title">Four steps, four days at most</h2>
@@ -94,6 +102,6 @@ export default function HowItWorks() {
           })}
         </ol>
       </div>
-    </section>
+    </motion.section>
   );
 }

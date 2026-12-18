@@ -1,10 +1,17 @@
+import { motion } from "framer-motion";
 import { getFounders } from "@/lib/data";
 
 export default function About() {
   const founders = getFounders();
 
   return (
-    <section id="about" className="fw-about">
+    <motion.section
+      id="about"
+      className="fw-about"
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0, transition: { duration: 0.6 } }}
+      viewport={{ once: true }}
+    >
       <div className="fw-about-section-head">
         <span className="fw-eyebrow">About Influzworld</span>
         <h2 className="fw-section-title">Founded by builders, for builders</h2>
@@ -26,6 +33,6 @@ export default function About() {
           </article>
         ))}
       </div>
-    </section>
+    </motion.section>
   );
 }

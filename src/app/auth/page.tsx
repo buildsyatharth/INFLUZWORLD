@@ -351,8 +351,9 @@ function AuthCard({
     <div className="max-w-[480px] w-full rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md p-8 md:p-10">
       <motion.div
         layout={!reducedMotion}
-        transition={{ duration: 0.25, ease: "easeInOut" }}
-        initial={false}
+        initial={{ opacity: 0, y: 15 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
         className="space-y-6"
       >
         <div

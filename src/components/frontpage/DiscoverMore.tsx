@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { motion } from "framer-motion";
 
 import { formatINRCompact } from "@/lib/format";
 import { getFrontpageCampaigns } from "@/lib/data";
@@ -40,7 +41,13 @@ export default function DiscoverMore() {
   const campaigns = getFrontpageCampaigns();
 
   return (
-    <section id="discover-more" className="fw-discover">
+    <motion.section
+      id="discover-more"
+      className="fw-discover"
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0, transition: { duration: 0.6 } }}
+      viewport={{ once: true }}
+    >
       <div className="fw-section-head">
         <span className="fw-eyebrow">Discover more</span>
         <h2 className="fw-section-title">Built for how India creates</h2>
@@ -89,6 +96,6 @@ export default function DiscoverMore() {
           );
         })}
       </div>
-    </section>
+    </motion.section>
   );
 }

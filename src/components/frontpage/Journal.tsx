@@ -1,5 +1,6 @@
 "use client";
 
+import { motion } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { usePathname } from "next/navigation";
@@ -180,7 +181,13 @@ export default function Journal() {
   const nextNote = currentIndex < allNotes.length - 1 ? allNotes[currentIndex + 1] : null;
 
   return (
-    <section id="journal" className="fw-journal fw-journal-cream">
+    <motion.section
+      id="journal"
+      className="fw-journal fw-journal-cream"
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0, transition: { duration: 0.6 } }}
+      viewport={{ once: true }}
+    >
       <div className="fw-journal-section-head">
         <span className="fw-eyebrow">From the journal</span>
         <h2 className="fw-section-title">Notes for Indian creators &amp; brands</h2>
@@ -296,6 +303,6 @@ export default function Journal() {
           )}
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 }

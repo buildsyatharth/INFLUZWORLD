@@ -1,3 +1,4 @@
+import { motion } from "framer-motion";
 import { getFrontpageBrands, getFrontpageCreators } from "@/lib/data";
 
 const BRAND_COLORS: Record<string, string> = {
@@ -34,7 +35,13 @@ export default function Brands() {
   const marqueeItems = [...brands, ...brands];
 
   return (
-    <section id="brands" className="fw-brands fw-brands-cream">
+    <motion.section
+      id="brands"
+      className="fw-brands fw-brands-cream"
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0, transition: { duration: 0.6 } }}
+      viewport={{ once: true }}
+    >
       <div className="fw-section-head">
         <span className="fw-eyebrow">Trusted by Indian brands</span>
         <h2 className="fw-section-title">Brands that grow with us</h2>
@@ -95,6 +102,6 @@ export default function Brands() {
           </div>
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 }

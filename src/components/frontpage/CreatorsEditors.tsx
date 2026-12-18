@@ -1,5 +1,6 @@
 "use client";
 
+import { motion } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { getFrontpageCreators, getFrontpageEditors } from "@/lib/data";
@@ -135,7 +136,13 @@ export default function CreatorsEditors() {
   });
 
   return (
-    <section id={tab === "creators" ? "creators" : "editors"} className="fw-creators-editors">
+    <motion.section
+      id={tab === "creators" ? "creators" : "editors"}
+      className="fw-creators-editors"
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0, transition: { duration: 0.6 } }}
+      viewport={{ once: true }}
+    >
       <div className="mx-auto max-w-[1200px] px-6">
         <div className="fw-ce-section-head">
           <span className="fw-eyebrow">{tab === "creators" ? "Creators" : "Editors"}</span>
@@ -258,6 +265,6 @@ export default function CreatorsEditors() {
           )}
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 }

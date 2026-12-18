@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
+import { motion } from "framer-motion";
 
 import { IMAGES } from "@/lib/images";
 
@@ -40,9 +41,8 @@ export default function FrontpageHero() {
   });
   const [accentIndex, setAccentIndex] = useState(0);
   const [posterFailed, setPosterFailed] = useState(false);
-  const [revealed, setRevealed] = useState(false);
-
-  const posterRef = useRef<HTMLImageElement | null>(null);
+  
+    const posterRef = useRef<HTMLImageElement | null>(null);
   const heroRef = useRef<HTMLDivElement | null>(null);
   const rafRef = useRef<number | null>(null);
   const pointerRef = useRef({ x: 0, y: 0 });
@@ -57,11 +57,6 @@ export default function FrontpageHero() {
     );
     return () => clearInterval(t);
   }, [effectivePaused]);
-
-  useEffect(() => {
-    const t = setTimeout(() => setRevealed(true), reducedMotion ? 0 : 400);
-    return () => clearTimeout(t);
-  }, [reducedMotion]);
 
   useEffect(() => {
     const img = posterRef.current;
@@ -160,9 +155,11 @@ export default function FrontpageHero() {
         />
       </div>
 
-      <div
+      <motion.div
         className="fw-hero-content"
-        style={{ opacity: revealed ? 1 : 0, transition: "opacity 700ms ease" }}
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, ease: "easeOut" }}
       >
         <span className="fw-hero-eyebrow">Meet the makers</span>
         <h1 className="fw-hero-headline" id="hero-heading">
@@ -186,26 +183,33 @@ export default function FrontpageHero() {
           invoicing at every step.
         </p>
 
-        <a
+        <motion.a
           href="/auth"
           className="fw-hero-join"
+          whileHover={{ scale: 1.05, boxShadow: "0 0 20px rgba(247, 243, 236, 0.4)" }}
+          whileTap={{ scale: 0.98 }}
         >
           <span>Join Influzworld</span>
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
+          <motion.span
+            whileHover={{ x: 4 }}
+            transition={{ type: "spring", stiffness: 300, damping: 30 }}
           >
-            <path d="M5 12h14" />
-            <path d="M12 5l7 7-7 7" />
-          </svg>
-        </a>
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14" />
+              <path d="M12 5l7 7-7 7" />
+            </svg>
+          </motion.span>
+        </motion.a>
 
         <a href="/campaigns" className="fw-hero-discover">
           Discover briefs
@@ -231,7 +235,7 @@ export default function FrontpageHero() {
             <path d="M12 19V5M5 12l7 7 7-7" />
           </svg>
         </button>
-      </div>
+      </motion.div>
 
       <button
         type="button"
