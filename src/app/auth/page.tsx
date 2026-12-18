@@ -17,7 +17,7 @@ const ROLE_ICONS: Record<string, React.ReactNode> = {
       <path d="M12 3a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" />
     </svg>
   ),
-  editor: (
+  freelancer: (
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M16 7v6m0 0l-4 4m4-4-4-4" />
       <path d="M12 22h1" />
@@ -31,9 +31,11 @@ const ROLE_ICONS: Record<string, React.ReactNode> = {
   ),
 };
 
-const ROLE_OPTIONS: { value: "creator" | "editor" | "brand"; label: string; borderColor: string; tintBg: string }[] = [
+type SignupRole = "creator" | "freelancer" | "brand";
+
+const ROLE_OPTIONS: { value: SignupRole; label: string; borderColor: string; tintBg: string }[] = [
   { value: "creator", label: "Creator", borderColor: "#E0679B", tintBg: "rgba(194,65,122,0.15)" },
-  { value: "editor", label: "Editor", borderColor: "#3DB5B5", tintBg: "rgba(31,138,138,0.15)" },
+  { value: "freelancer", label: "Freelancer", borderColor: "#3DB5B5", tintBg: "rgba(31,138,138,0.15)" },
   { value: "brand", label: "Brand", borderColor: "#F2A33A", tintBg: "rgba(242,163,58,0.15)" },
 ];
 
@@ -46,13 +48,15 @@ export default function AuthPage() {
 
   const initialMode: "login" | "signup" =
     urlTab === "signup" || urlRole ? "signup" : "login";
-  const initialRole: "creator" | "editor" | "brand" =
-    ["creator", "editor", "brand"].includes(urlRole || "")
-      ? (urlRole as "creator" | "editor" | "brand")
-      : "creator";
+  const initialRole: SignupRole =
+    urlRole === "editor"
+      ? "freelancer"
+      : ["creator", "freelancer", "brand"].includes(urlRole || "")
+        ? (urlRole as SignupRole)
+        : "creator";
 
   const [mode, setMode] = useState<"login" | "signup">(initialMode);
-  const [role, setRole] = useState<"creator" | "editor" | "brand">(initialRole);
+  const [role, setRole] = useState<SignupRole>(initialRole);
 
   // Keep formData.role in sync with the selected radio role.
   useEffect(() => {
@@ -292,8 +296,8 @@ export default function AuthPage() {
 
 type AuthCardProps = {
   mode: "login" | "signup";
-  role: "creator" | "editor" | "brand";
-  setRole: (r: "creator" | "editor" | "brand") => void;
+  role: SignupRole;
+  setRole: (r: SignupRole) => void;
   setMode: (m: "login" | "signup") => void;
   subtitle: string;
   exit: boolean;
@@ -554,8 +558,8 @@ function SignupForm({
   isLoading,
   onSubmit,
 }: FormCommonProps & {
-  role: "creator" | "editor" | "brand";
-  setRole: (r: "creator" | "editor" | "brand") => void;
+  role: SignupRole;
+  setRole: (r: SignupRole) => void;
 }) {
   return (
     <form onSubmit={onSubmit} className="space-y-[16px] text-left">
