@@ -98,19 +98,6 @@
   position: relative;
 }
 
-.home-root .fw-how-step-list::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 8%;
-  bottom: 8%;
-  width: 1px;
-  transform: translateX(-50%);
-  background: linear-gradient(180deg, var(--saffron), var(--teal), var(--rose), var(--emerald));
-  opacity: 0.42;
-  box-shadow: 0 0 14px rgb(var(--glow-teal) / 0.34);
-}
-
 .home-root .fw-how-number {
   animation: frontpage-ring-pulse var(--motion-pulse-duration) ease-in-out infinite;
 }
@@ -367,7 +354,6 @@
 }
 
 @media (max-width: 767px) {
-  .home-root .fw-how-step-list::before { opacity: 0.24; }
   .signal-marquee--hero { min-height: 150px; }
   .signal-marquee--hero .signal-marquee__row:nth-child(3) { display: none; }
   .signal-marquee__copy { gap: 22px; padding-right: 22px; }
