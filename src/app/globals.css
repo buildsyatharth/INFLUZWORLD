@@ -17,6 +17,27 @@
   --ink-plum: #170f1f;
   --cream: #f7f3ec;
   --bronze: #b08968;
+
+  /* Cinematic glow palette: RGB triplets keep colour utilities composable. */
+  --glow-saffron: 242 163 58;
+  --glow-rose: 194 65 122;
+  --glow-teal: 31 138 138;
+  --glow-indigo: 59 75 168;
+  --glow-emerald: 46 158 107;
+  --glow-terracotta: 200 85 61;
+
+  /* Effect depths and shared motion vocabulary. */
+  --glow-soft: 16px;
+  --glow-medium: 34px;
+  --glow-strong: 72px;
+  --motion-float-duration: 9s;
+  --motion-pulse-duration: 6s;
+  --motion-marquee-duration: 38s;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Readable dark glass over photography and coloured light fields. */
+  --surface-glass: rgb(10 12 30 / 0.58);
+  --surface-glass-strong: rgb(8 10 24 / 0.78);
 }
 
 @theme inline {
@@ -45,6 +66,15 @@
   --color-ink-indigo: var(--ink-indigo);
   --color-ink-teal: var(--ink-teal);
   --color-ink-plum: var(--ink-plum);
+
+  /* Neon glow aliases (use with Tailwind opacity modifiers). */
+  --color-glow-saffron: rgb(var(--glow-saffron) / <alpha-value>);
+  --color-glow-rose: rgb(var(--glow-rose) / <alpha-value>);
+  --color-glow-teal: rgb(var(--glow-teal) / <alpha-value>);
+  --color-glow-indigo: rgb(var(--glow-indigo) / <alpha-value>);
+  --color-glow-emerald: rgb(var(--glow-emerald) / <alpha-value>);
+  --color-surface-glass: var(--surface-glass);
+  --color-surface-glass-strong: var(--surface-glass-strong);
 
   /* Dashboard palette */
   --color-sapphire: #4f46e5;

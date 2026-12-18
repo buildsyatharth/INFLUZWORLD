@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
@@ -14,6 +14,13 @@ const CATEGORY_COLORS: Record<string, string> = {
   Creators: "var(--rose)",
   Editors: "var(--teal)",
   Compliance: "var(--indigo)",
+};
+
+const CATEGORY_GLOWS: Record<string, string> = {
+  Brands: "var(--glow-saffron)",
+  Creators: "var(--glow-rose)",
+  Editors: "var(--glow-teal)",
+  Compliance: "var(--glow-indigo)",
 };
 
 const CATEGORIES = ["All", "Brands", "Creators", "Editors", "Compliance"] as const;
@@ -42,6 +49,9 @@ function JournalCard({ note, catColor, openNote }: JournalCardProps) {
     <article
       key={note.id}
       className="fw-journal-card"
+      style={{
+        "--journal-glow": CATEGORY_GLOWS[note.category] ?? "var(--glow-indigo)",
+      } as React.CSSProperties}
       onClick={() => openNote(note)}
       onKeyDown={(e) => { if (e.key === "Enter") openNote(note); }}
       role="button"
@@ -61,6 +71,7 @@ function JournalCard({ note, catColor, openNote }: JournalCardProps) {
           fill
           sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
           loading="lazy"
+          unoptimized
           className={`fw-journal-cover-img ${loaded ? "fw-journal-cover-img--loaded" : ""}`}
           onLoad={() => setLoaded(true)}
           style={{ objectFit: "cover", opacity: loaded ? 1 : 0 }}

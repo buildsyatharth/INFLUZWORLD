@@ -10,8 +10,10 @@ import About from "@/components/frontpage/About";
 import Journal from "@/components/frontpage/Journal";
 import ClosingCTA from "@/components/frontpage/ClosingCTA";
 import NewsletterFooter from "@/components/frontpage/NewsletterFooter";
+import SignalMarquee from "@/components/frontpage/SignalMarquee";
 
 import "@/components/home/theme.css";
+import "@/components/frontpage/aesthetics.css";
 
 export default function LandingPage() {
   return (
@@ -22,8 +24,10 @@ export default function LandingPage() {
       <HowItWorks />
       <CreatorsEditors />
       <Brands />
+      <SignalMarquee variant="hero" />
       <About />
       <Journal />
+      <SignalMarquee variant="ribbon" />
       <ClosingCTA />
       <NewsletterFooter />
     </div>

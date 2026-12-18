@@ -15,6 +15,15 @@ const NICHE_COLORS: Record<string, string> = {
   Tea: "var(--indigo)",
 };
 
+const NICHE_GLOWS: Record<string, string> = {
+  Textiles: "rgb(var(--glow-saffron))",
+  Fintech: "rgb(var(--glow-teal))",
+  Beverages: "rgb(var(--glow-terracotta))",
+  Beauty: "rgb(var(--glow-rose))",
+  "Personal Care": "rgb(var(--glow-emerald))",
+  Tea: "rgb(var(--glow-indigo))",
+};
+
 const NUMBER_COLORS: Record<string, string> = {
   "01": "var(--saffron)",
   "02": "var(--teal)",
@@ -73,14 +82,16 @@ export default function DiscoverMore() {
       <div className="fw-campaign-grid">
         {campaigns.map((campaign) => {
           const nicheColor = NICHE_COLORS[campaign.niche] || "var(--bronze)";
+          const nicheGlow = NICHE_GLOWS[campaign.niche] || "var(--glow-indigo)";
           return (
             <article
               key={campaign.id}
               className="fw-campaign-card"
               style={{
+                "--campaign-glow": nicheGlow,
                 borderTop: `3px solid ${nicheColor}`,
                 backgroundColor: "rgba(247, 243, 236, 0.06)",
-              }}
+              } as React.CSSProperties}
             >
               <Link
                 href="/campaigns"

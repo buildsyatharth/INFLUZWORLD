@@ -1,15 +1,17 @@
 "use client";
 
-import { useState, useEffect, useRef, useCallback, useSyncExternalStore } from "react";
+import { useState, useEffect, useRef, useSyncExternalStore } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { SmartImage } from "@/components/shared/SmartImage";
 import { useAuth } from "@/context/AuthContext";
 
-const FILM_GRAIN = `url("data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noise%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.7%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noise)%22 opacity=%220.5%22/%3E%3C/svg%3E")`;
+import "./auth-aesthetics.css";
 
-const BASE_GRADIENT = "linear-gradient(120deg, #0e1230 0%, #2a1f5c 40%, #3a1f4f 70%, #170f1f 100%)";
+export const instant = false;
+
+const FILM_GRAIN = `url("data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noise%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.7%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noise)%22 opacity=%220.5%22/%3E%3C/svg%3E")`;
 
 const ROLE_ICONS: Record<string, React.ReactNode> = {
   creator: (
@@ -199,8 +201,7 @@ export default function AuthPage() {
 
   return (
     <div
-      className="relative min-h-svh overflow-hidden"
-      style={{ background: BASE_GRADIENT }}
+      className="auth-cinematic relative min-h-svh overflow-hidden"
     >
       {/* Background layers (shared across both halves — no vertical seam) */}
       <div
@@ -212,6 +213,14 @@ export default function AuthPage() {
       >
         <SmartImage src="/images/hero-mountains.jpg" className="object-cover w-full h-full" />
       </div>
+      <div
+        className="absolute inset-0 pointer-events-none opacity-70"
+        style={{
+          background:
+            "radial-gradient(circle at 72% 44%, rgba(31,138,138,0.22), transparent 30%), radial-gradient(circle at 56% 58%, rgba(59,75,168,0.26), transparent 38%)",
+        }}
+        aria-hidden="true"
+      />
       {SIGNUP_ROLES.map((accentRole) => (
         <motion.div
           key={accentRole}
@@ -259,7 +268,10 @@ export default function AuthPage() {
                   opacity: 0,
                 }}
               >
-                <span className="w-[10px] h-[10px] rounded-full" style={{ backgroundColor: item.color }} />
+                <span
+                  className="auth-feature-dot w-[10px] h-[10px] rounded-full"
+                  style={{ backgroundColor: item.color, color: item.color }}
+                />
                 <span className="text-[17px] text-cream leading-none">
                   {item.text}
                 </span>
@@ -403,8 +415,19 @@ function AuthCard({
 }: AuthCardProps) {
   const loginTabRef = useRef<HTMLButtonElement>(null);
   const signupTabRef = useRef<HTMLButtonElement>(null);
+  const roleGlow =
+    role === "creator"
+      ? "var(--glow-rose)"
+      : role === "freelancer"
+        ? "var(--glow-indigo)"
+        : "var(--glow-saffron)";
   return (
-    <div className="max-w-[480px] w-full rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md p-8 md:p-10">
+    <div
+      className="auth-glow-card max-w-[480px] w-full rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md p-8 md:p-10"
+      style={{ "--role-glow": roleGlow } as React.CSSProperties}
+      data-testid="auth-glow-card"
+    >
+      <div className="auth-form-aura" aria-hidden="true" />
       <motion.div
         layout={!reducedMotion}
         initial={{ opacity: 0, y: 15 }}

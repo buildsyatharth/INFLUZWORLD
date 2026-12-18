@@ -13,6 +13,14 @@ const ROLE_COLORS: Record<string, string> = {
   "Content Creator": "var(--emerald)",
 };
 
+const ROLE_GLOWS: Record<string, string> = {
+  "Video Editor": "var(--glow-teal)",
+  Animator: "var(--glow-rose)",
+  "Graphic Designer": "var(--glow-saffron)",
+  "UI/UX Designer": "var(--glow-indigo)",
+  "Content Creator": "var(--glow-emerald)",
+};
+
 const CARD_COUNTS = { mobile: 1, tablet: 2, desktop: 3 };
 
 export default function CreatorsEditors() {
@@ -116,6 +124,7 @@ export default function CreatorsEditors() {
 
   const cardItems = items.map((item, i) => {
     const roleColor = ROLE_COLORS[item.role] || "var(--saffron)";
+    const roleGlow = ROLE_GLOWS[item.role] || "var(--glow-saffron)";
     const avatarGradient = item.avatarGradient || "var(--saffron)";
     return (
       <article
@@ -125,6 +134,7 @@ export default function CreatorsEditors() {
         onClick={() => openDialog(item)}
         onKeyDown={(e) => { if (e.key === "Enter") openDialog(item); }}
         className="fw-talent-card"
+        style={{ "--role-glow": roleGlow } as React.CSSProperties}
         aria-label={`View profile of ${item.name}`}
       >
         <div
@@ -258,7 +268,7 @@ export default function CreatorsEditors() {
                 aria-hidden="true"
                 style={{ background: selectedPerson.avatarGradient || "var(--saffron)" }}
               >
-                            {selectedPerson.initials}
+                {selectedPerson.initials}
               </div>
               <div className="fw-talent-dialog-content">
                 <h2 className="fw-talent-dialog-name">{selectedPerson.name}</h2>

@@ -20,7 +20,7 @@ interface JoinButtonProps {
 }
 
 const JOIN_BUTTON_BASE =
-  'inline-flex items-center justify-center gap-2 min-h-[48px] rounded-2xl border border-[#f7f3ec] bg-[#f7f3ec] text-[#0b0b0b] opacity-1 text-sm font-medium uppercase tracking-[0.2em] transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 hover:bg-[#b08968] hover:text-[#0b0b0b] focus-visible:bg-[#b08968] focus-visible:text-[#0b0b0b] active:bg-[#b08968] active:text-[#0b0b0b]';
+  'iw-join-button inline-flex items-center justify-center gap-2 min-h-[48px] rounded-full border border-[#f7f3ec] bg-[#f7f3ec] text-[#0b0b0b] opacity-1 text-sm font-medium uppercase tracking-[0.2em] transition-[background-color,color,border-color,box-shadow] duration-300 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-[#b08968] focus-visible:outline-offset-[3px] hover:bg-[#b08968] hover:text-[#0b0b0b] hover:shadow-[0_0_0_1px_rgba(247,243,236,0.30),0_0_24px_rgba(247,243,236,0.45),0_0_56px_rgba(247,243,236,0.22)] focus-visible:bg-[#b08968] focus-visible:text-[#0b0b0b] focus-visible:shadow-[0_0_0_1px_rgba(247,243,236,0.30),0_0_24px_rgba(247,243,236,0.45),0_0_56px_rgba(247,243,236,0.22)] active:bg-[#b08968] active:text-[#0b0b0b]';
 
 export function JoinButton({
   label,
@@ -60,8 +60,7 @@ export function JoinButton({
       <span
         style={{
           textIndent,
-          color: '#0b0b0b',
-          backgroundColor: '#f7f3ec',
+          color: 'inherit',
           opacity: 1,
           fontSize: '14px',
           fontWeight: 500,

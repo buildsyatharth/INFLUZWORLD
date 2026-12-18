@@ -47,6 +47,7 @@ export function SmartImage({ src, className }: SmartImageProps) {
       fill
       sizes="100vw"
       priority
+      unoptimized
       className={`object-cover ${className ?? ""}`}
       onError={() => setJpgFailed(true)}
       aria-hidden="true"

@@ -423,7 +423,7 @@
   text-transform: uppercase;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 400ms var(--home-ease), color 400ms var(--home-ease), border-color 400ms var(--home-ease);
+  transition: background-color 300ms var(--home-ease), color 300ms var(--home-ease), border-color 300ms var(--home-ease), box-shadow 300ms var(--home-ease), transform 300ms var(--home-ease);
 }
 
 .home-root .fw-hero-join:hover,
@@ -432,6 +432,7 @@
   background-color: #b08968;
   color: #0b0b0b;
   border-color: #b08968;
+  box-shadow: 0 0 0 1px rgba(247, 243, 236, 0.30), 0 0 24px rgba(247, 243, 236, 0.45), 0 0 56px rgba(247, 243, 236, 0.22);
 }
 
 .home-root .fw-hero-join:focus-visible {
@@ -440,8 +441,8 @@
 }
 
 .home-root .fw-hero-join > span {
-  color: #0b0b0b;
-  background-color: #f7f3ec;
+  color: inherit;
+  background-color: transparent;
   opacity: 1;
   font-size: 14px;
   font-weight: 500;
@@ -2305,7 +2306,7 @@
   text-transform: uppercase;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 400ms var(--home-ease), color 400ms var(--home-ease), border-color 400ms var(--home-ease);
+  transition: background-color 300ms var(--home-ease), color 300ms var(--home-ease), border-color 300ms var(--home-ease), box-shadow 300ms var(--home-ease);
 }
 
 .home-root .fw-cta-join:hover,
@@ -2314,6 +2315,7 @@
   background-color: #b08968;
   color: #0b0b0b;
   border-color: #b08968;
+  box-shadow: 0 0 0 1px rgba(247, 243, 236, 0.30), 0 0 24px rgba(247, 243, 236, 0.45), 0 0 56px rgba(247, 243, 236, 0.22);
 }
 
 .home-root .fw-cta-join:focus-visible {
@@ -2330,6 +2332,23 @@
   letter-spacing: 0.2em;
   text-transform: uppercase;
   text-indent: 0.22em;
+}
+
+/* Shared JoinButton used inside the home scope: keep the pill's dark text
+   and let its label inherit it instead of painting its own background. */
+.home-root .iw-join-button {
+  color: #0b0b0b;
+}
+
+.home-root .iw-join-button:hover,
+.home-root .iw-join-button:focus-visible,
+.home-root .iw-join-button:active {
+  color: #0b0b0b;
+}
+
+.home-root .iw-join-button > span {
+  color: inherit;
+  background-color: transparent;
 }
 
 .home-root .fw-cta-browse {

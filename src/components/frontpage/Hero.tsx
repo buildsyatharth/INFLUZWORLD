@@ -186,8 +186,8 @@ export default function FrontpageHero() {
         <motion.a
           href="/auth"
           className="fw-hero-join"
-          whileHover={{ scale: 1.05, boxShadow: "0 0 20px rgba(247, 243, 236, 0.4)" }}
-          whileTap={{ scale: 0.98 }}
+          whileHover={reducedMotion ? undefined : { scale: 1.05 }}
+          whileTap={reducedMotion ? undefined : { scale: 0.98 }}
         >
           <span>Join Influzworld</span>
           <motion.span
