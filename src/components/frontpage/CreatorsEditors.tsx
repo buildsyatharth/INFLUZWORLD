@@ -16,7 +16,7 @@ const ROLE_COLORS: Record<string, string> = {
 const CARD_COUNTS = { mobile: 1, tablet: 2, desktop: 3 };
 
 export default function CreatorsEditors() {
-  const [tab, setTab] = useState<"creators" | "editors">("creators");
+  const [tab, setTab] = useState<"creators" | "freelancers">("creators");
   const [scrollLeft, setScrollLeft] = useState(0);
   const [activeIndex, setActiveIndex] = useState(0);
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -25,6 +25,30 @@ export default function CreatorsEditors() {
   const dotsContainerRef = useRef<HTMLDivElement>(null);
 
   const items = tab === "creators" ? getFrontpageCreators() : getFrontpageEditors();
+
+  // The full-screen menu links to #freelancers. React to the URL hash so the
+  // freelancers list is shown and scrolled into view on arrival.
+  useEffect(() => {
+    const syncFromHash = () => {
+      const hash = window.location.hash.replace(/^#/, "");
+      if (hash === "freelancers" || hash === "editors") {
+        setTab("freelancers");
+      }
+    };
+    syncFromHash();
+    window.addEventListener("hashchange", syncFromHash);
+    return () => window.removeEventListener("hashchange", syncFromHash);
+  }, []);
+
+  useEffect(() => {
+    if (tab !== "freelancers") return;
+    const hash = window.location.hash.replace(/^#/, "");
+    if (hash !== "freelancers" && hash !== "editors") return;
+    const frame = requestAnimationFrame(() => {
+      document.getElementById("freelancers")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [tab]);
 
   // Determine cards per view based on width
   const cardsPerView = useCallback(() => {
@@ -137,7 +161,7 @@ export default function CreatorsEditors() {
 
   return (
     <motion.section
-      id={tab === "creators" ? "creators" : "editors"}
+      id={tab === "creators" ? "creators" : "freelancers"}
       className="fw-creators-editors"
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0, transition: { duration: 0.6 } }}
@@ -145,7 +169,7 @@ export default function CreatorsEditors() {
     >
       <div className="mx-auto max-w-[1200px] px-6">
         <div className="fw-ce-section-head">
-          <span className="fw-eyebrow">{tab === "creators" ? "Creators" : "Editors"}</span>
+          <span className="fw-eyebrow">{tab === "creators" ? "Creators" : "Freelancers"}</span>
           <h2 className="fw-section-title">
             {tab === "creators" ? "Creators & editors" : "Vetted editors"}
           </h2>
@@ -161,10 +185,10 @@ export default function CreatorsEditors() {
           </button>
           <button
             className="fw-ce-tab"
-            aria-selected={tab === "editors"}
-            onClick={() => setTab("editors")}
+            aria-selected={tab === "freelancers"}
+            onClick={() => setTab("freelancers")}
           >
-            Editors
+            Freelancers
           </button>
         </div>
 

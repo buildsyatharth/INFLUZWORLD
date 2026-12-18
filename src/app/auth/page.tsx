@@ -599,7 +599,7 @@ function SignupForm({
         />
       </div>
       <div className="space-y-[6px]">
-        <label className="text-[13px] font-sans text-cream/70 leading-none">
+        <label id="role-label" className="text-[13px] font-sans text-cream/70 leading-none">
           Role
         </label>
         <div
@@ -607,36 +607,55 @@ function SignupForm({
           aria-labelledby="role-label"
           className="grid grid-cols-3 gap-3"
         >
-          {ROLE_OPTIONS.map((opt) => (
-            <div key={opt.value} className="relative">
-              <input
-                type="radio"
-                name="role"
-                value={opt.value}
-                checked={role === opt.value}
-                onChange={() => setRole(opt.value)}
-                className="sr-only peer"
-              />
-              <label
-                className={`relative flex min-h-[84px] flex-col items-center justify-center gap-2 rounded-xl border p-3 text-[15px] cursor-pointer transition-all ${role === opt.value ? `border-2 border-[${opt.borderColor}] bg-[${opt.tintBg}] text-cream` : "border-white/10 bg-white/5 text-cream/60 hover:border-[${opt.borderColor}]/60"} peer-focus-visible:outline-none peer-focus-visible:ring-2 peer-focus-visible:ring-[#F2A33A]`}
-              >
-                <div
-                  className={`w-7 h-7 rounded-full flex items-center justify-center ${role === opt.value ? `bg-[${opt.borderColor}] text-[#0b0b0b]` : `border border-[${opt.borderColor}]/30 bg-[${opt.tintBg}]`}`}
+          {ROLE_OPTIONS.map((opt) => {
+            const selected = role === opt.value;
+            const inputId = `role-${opt.value}`;
+            return (
+              <div key={opt.value} className="relative">
+                <input
+                  id={inputId}
+                  type="radio"
+                  name="role"
+                  value={opt.value}
+                  checked={selected}
+                  onChange={() => setRole(opt.value)}
+                  className="sr-only peer"
+                />
+                <label
+                  htmlFor={inputId}
+                  aria-label={opt.label}
+                  className="relative flex min-h-[84px] cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border p-3 text-[15px] transition-all peer-focus-visible:outline-none peer-focus-visible:ring-2 peer-focus-visible:ring-[#F2A33A]"
+                  style={{
+                    borderWidth: selected ? 2 : 1,
+                    borderColor: selected ? opt.borderColor : "rgba(255,255,255,0.10)",
+                    backgroundColor: selected ? opt.tintBg : "rgba(255,255,255,0.05)",
+                    color: selected ? "#F6F3EE" : "rgba(246,243,238,0.60)",
+                  }}
                 >
-                  {ROLE_ICONS[opt.value]}
-                </div>
-                <span>{opt.label}</span>
-                {role === opt.value && (
-                  <span
-                    className="absolute top-2 right-2 w-3 h-3 rounded-full bg-[#0b0b0b] text-cream text-[10px] flex items-center justify-center"
-                    aria-hidden="true"
+                  <div
+                    className="flex h-7 w-7 items-center justify-center rounded-full"
+                    style={{
+                      borderWidth: selected ? 0 : 1,
+                      borderColor: opt.borderColor,
+                      backgroundColor: selected ? opt.borderColor : opt.tintBg,
+                      color: selected ? "#0b0b0b" : opt.borderColor,
+                    }}
                   >
-                    ✓
-                  </span>
-                )}
-              </label>
-            </div>
-          ))}
+                    {ROLE_ICONS[opt.value]}
+                  </div>
+                  <span>{opt.label}</span>
+                  {selected && (
+                    <span
+                      className="absolute right-2 top-2 flex h-3 w-3 items-center justify-center rounded-full bg-[#0b0b0b] text-[10px] text-cream"
+                      aria-hidden="true"
+                    >
+                      ✓
+                    </span>
+                  )}
+                </label>
+              </div>
+            );
+          })}
         </div>
       </div>
       <div className="space-y-[6px]">

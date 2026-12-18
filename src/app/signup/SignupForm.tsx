@@ -75,9 +75,8 @@ export function SignupForm() {
           value={formData.role}
           onChange={(e) => setFormData({ ...formData, role: e.target.value })}
         >
-          <option value="creator">Creator</option>
           <option value="brand">Brand</option>
-          <option value="editor">Editor</option>
+          <option value="creator">Creator</option>
           <option value="freelancer">Freelancer</option>
         </select>
       </div>

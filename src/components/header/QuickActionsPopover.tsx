@@ -1,5 +1,5 @@
 // src/components/header/QuickActionsPopover.tsx — Small quick-action menu opened
-// from the header plus icon: join, post a brief, become an editor.
+// from the header plus icon: join, post a brief, become a freelancer.
 
 'use client';
 
@@ -20,7 +20,7 @@ interface QuickActionsPopoverProps {
 const ACTIONS = [
   { label: 'Join Influzworld', href: '/auth?tab=signup' },
   { label: 'Post a brief', href: '/campaigns' },
-  { label: 'Become an editor', href: '/auth?tab=signup&role=editor' },
+  { label: 'Become a freelancer', href: '/auth?tab=signup&role=freelancer' },
 ] as const;
 
 const CHARCOAL = '#0B0B0C';

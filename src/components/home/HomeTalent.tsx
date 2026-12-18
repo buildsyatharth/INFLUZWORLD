@@ -41,7 +41,8 @@ export default function HomeTalent() {
   const section = home.creators;
   const [view, setView] = useState<View>(() => {
     if (typeof window === 'undefined') return 'creators';
-    return window.location.hash.replace(/^#/, '') === 'editors' ? 'editors' : 'creators';
+    const hash = window.location.hash.replace(/^#/, '');
+    return hash === 'freelancers' || hash === 'editors' ? 'editors' : 'creators';
   });
   const [open, setOpen] = useState(false);
   const [selected, setSelected] = useState<Person | null>(null);
@@ -75,7 +76,7 @@ export default function HomeTalent() {
   //   - Reveal immediately if already above the viewport on mount.
   //   - 1.5s no-JS fallback forces visibility so content is never stuck hidden.
   useEffect(() => {
-    const el = document.getElementById(view);
+    const el = document.getElementById(view === 'creators' ? 'creators' : 'freelancers');
     if (!el) return;
 
     const safetyTimer = setTimeout(() => setVisible(true), 1500);
@@ -253,7 +254,7 @@ export default function HomeTalent() {
 
   return (
     <section
-      id={view}
+      id={view === 'creators' ? 'creators' : 'freelancers'}
       className={`home-section home-fade-section relative ${visible ? 'visible' : ''}`}
       aria-label={section.title}
     >

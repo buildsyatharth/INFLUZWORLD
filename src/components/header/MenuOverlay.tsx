@@ -10,7 +10,7 @@ import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 
-import { anchorForLabel, scrollToAnchor } from '@/lib/anchors';
+import { ANCHORS, anchorForLabel, scrollToAnchor } from '@/lib/anchors';
 import { type Link as HomeLink } from '@/types/home';
 import { ICON_CLOSE } from './icons';
 import { useFocusTrap } from './useFocusTrap';
@@ -57,7 +57,23 @@ export default function MenuOverlay({
     (href: string) => {
       onClose();
       if (href.startsWith('#')) {
-        void scrollToAnchor(href);
+        // Update the hash first so the destination section can react to it.
+        if (window.location.hash !== href) {
+          window.location.hash = href;
+        } else {
+          // Same hash: re-announce it so the section can re-activate.
+          window.dispatchEvent(new HashChangeEvent("hashchange"));
+        }
+        // The overlay unmounts and the body scroll-lock is released after
+        // closing, so retry the scroll over a few frames until the target is
+        // present and scrollable.
+        let attempts = 0;
+        const tryScroll = () => {
+          attempts += 1;
+          if (scrollToAnchor(href) || attempts >= 20) return;
+          requestAnimationFrame(tryScroll);
+        };
+        requestAnimationFrame(() => requestAnimationFrame(tryScroll));
       } else {
         router.push(href);
       }
@@ -124,7 +140,7 @@ export default function MenuOverlay({
         <nav className="mt-16 flex-1 space-y-2">
           {items.map((item, idx) => {
             const anchorKey = anchorForLabel(item.label);
-            const href = anchorKey ? `#${anchorKey}` : item.to;
+            const href = anchorKey ? ANCHORS[anchorKey] : item.to;
             return (
               <Link
                 key={item.label}

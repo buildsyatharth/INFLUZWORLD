@@ -78,15 +78,15 @@ export default function DashboardPage() {
           </Link>
 
           <Link
-            href="/dashboard/editor"
+            href="/dashboard/freelancer"
             className="group block p-8 rounded-2xl border border-slate-200 dark:border-[#242832] bg-slate-50 dark:bg-[#11131A] hover:border-sapphire/50 hover:bg-sapphire/5 transition-colors duration-300 text-left"
           >
             <div className="w-12 h-12 bg-amber-500 rounded-xl flex items-center justify-center text-white mb-4 group-hover:bg-amber-400 transition-colors">
-              <span className="text-2xl">E</span>
+              <span className="text-2xl">F</span>
             </div>
-            <h3 className="font-display font-bold text-slate-900 dark:text-slate-100 mb-2">I&apos;m an Editor</h3>
-            <p className="text-sm text-slate-600 dark:text-slate-400 mb-4">View editing jobs, manage assignments</p>
-            <span className="text-xs font-medium text-amber-500 dark:text-amber-400 uppercase tracking-wider">→ Enter Editor Portal</span>
+            <h3 className="font-display font-bold text-slate-900 dark:text-slate-100 mb-2">I&apos;m a Freelancer</h3>
+            <p className="text-sm text-slate-600 dark:text-slate-400 mb-4">View freelance jobs, manage assignments</p>
+            <span className="text-xs font-medium text-amber-500 dark:text-amber-400 uppercase tracking-wider">→ Enter Freelancer Portal</span>
           </Link>
 
           <Link

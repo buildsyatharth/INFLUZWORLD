@@ -1,10 +1,12 @@
 // src/lib/anchors.ts — Front page section anchor ids.
 //
-// #creators, #editors, #brands and #about are created in later prompts. This
-// file keeps the header menu in sync with them so links never drift.
+// #creators, #freelancers, #brands and #about are created in later prompts.
+// This file keeps the header menu in sync with them so links never drift.
+// #editors is kept for backwards compatibility with older links.
 
 export const ANCHORS = {
   creators: '#creators',
+  freelancers: '#freelancers',
   editors: '#editors',
   brands: '#brands',
   howItWorks: '#how-it-works',
@@ -16,6 +18,7 @@ export type AnchorKey = keyof typeof ANCHORS;
 // Menu labels come from home.json ("menu"); this maps them to front page anchors.
 const ANCHOR_BY_LABEL: Record<string, AnchorKey> = {
   creators: 'creators',
+  freelancers: 'freelancers',
   editors: 'editors',
   brands: 'brands',
   'how it works': 'howItWorks',
