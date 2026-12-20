@@ -61,7 +61,7 @@ export default function SettingsPage() {
     let mounted = true;
     const loadSettings = async () => {
       try {
-        const { data } = await api<{ settings: Settings | null }>("/api/settings");
+        const { data } = await api<{ settings: Settings | null }>("/settings");
         if (mounted) {
           setSettings(data.settings);
           if (data.settings) {
@@ -93,7 +93,7 @@ export default function SettingsPage() {
       setSaving(true);
       setError(null);
       try {
-        await api<Settings>("/api/settings", {
+        await api<Settings>("/settings", {
           method: "PATCH",
           body: JSON.stringify(patch),
         });
@@ -179,7 +179,7 @@ export default function SettingsPage() {
   const handleDeleteAccount = async () => {
     setDeleteStatus({ kind: "idle", message: "" });
     try {
-      await api<Settings>("/api/settings", {
+      await api<Settings>("/settings", {
         method: "PATCH",
         body: JSON.stringify({ status: "deleted" }),
       });
@@ -200,7 +200,7 @@ export default function SettingsPage() {
   const retry = useCallback(() => {
     setError(null);
     setIsLoading(true);
-    void api<{ settings: Settings | null }>("/api/settings")
+    void api<{ settings: Settings | null }>("/settings")
       .then(({ data }) => {
         setSettings(data.settings);
         if (data.settings) {

@@ -89,7 +89,7 @@ export default function EscrowPage() {
           payouts: Payout[];
           config: EscrowConfig | null;
           balances: { availableBalance: number; pendingBalance: number };
-        }>("/api/escrow");
+        }>("/escrow");
         if (mounted) {
           setPayouts(data.payouts);
           setConfig(data.config);
@@ -130,7 +130,7 @@ export default function EscrowPage() {
       setSaving(true);
       setError(null);
       try {
-        await api<EscrowConfig>("/api/escrow", {
+        await api<EscrowConfig>("/escrow", {
           method: "PATCH",
           body: JSON.stringify(patch),
         });
@@ -152,7 +152,7 @@ export default function EscrowPage() {
       setSaving(true);
       setError(null);
       try {
-        const { data } = await api<Payout>("/api/escrow", {
+        const { data } = await api<Payout>("/escrow", {
           method: "POST",
           body: JSON.stringify({ payoutId }),
         });
