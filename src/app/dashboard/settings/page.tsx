@@ -197,20 +197,6 @@ export default function SettingsPage() {
     }
   };
 
-  if (isLoading) {
-    return (
-      <DashboardShell
-        user={{ id: user?.id ?? "", name: user?.name ?? "", role: user?.role ?? "" }}
-        role={role}
-      >
-        <div className="text-center pt-20">
-          <p className="ds-eyebrow">Settings</p>
-          <h1 className="ds-headline">Loading settings...</h1>
-        </div>
-      </DashboardShell>
-    );
-  }
-
   const retry = useCallback(() => {
     setError(null);
     setIsLoading(true);
@@ -232,6 +218,20 @@ export default function SettingsPage() {
       })
       .finally(() => setIsLoading(false));
   }, [setTheme]);
+
+  if (isLoading) {
+    return (
+      <DashboardShell
+        user={{ id: user?.id ?? "", name: user?.name ?? "", role: user?.role ?? "" }}
+        role={role}
+      >
+        <div className="text-center pt-20">
+          <p className="ds-eyebrow">Settings</p>
+          <h1 className="ds-headline">Loading settings...</h1>
+        </div>
+      </DashboardShell>
+    );
+  }
 
   if (error) {
     return (
