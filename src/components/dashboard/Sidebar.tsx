@@ -45,7 +45,10 @@ export default function Sidebar({
 
   const handleSectionClick = (id: string, e: React.MouseEvent) => {
     e.preventDefault();
-    if (pathname !== "/dashboard") {
+    const navItem = NAV_ITEMS.find((item) => item.id === id);
+    if (navItem && navItem.href !== "/dashboard") {
+      router.push(navItem.href);
+    } else if (pathname !== "/dashboard") {
       router.push("/dashboard");
     }
     onSectionChange(id);
