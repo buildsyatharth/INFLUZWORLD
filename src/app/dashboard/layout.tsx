@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { getSessionUser } from "@/lib/session";
+import "@/components/dashboard/dashboard-theme.css";
 
 async function DashboardGuard({ children }: { children: React.ReactNode }) {
   const user = await getSessionUser();

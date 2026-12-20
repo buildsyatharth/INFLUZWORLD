@@ -1,42 +1,47 @@
 import { test, expect } from "@playwright/test";
 
 test.describe("Post-login dashboard", () => {
-  test("demo creator login lands on the Creator tab", async ({ page }) => {
+  test("demo creator login lands on the Creator section", async ({ page }) => {
     await page.goto("/auth");
     await page
       .getByRole("button", { name: "Use demo account — Creator" })
       .click();
 
     await expect(page).toHaveURL(/\/dashboard$/);
-    await expect(page.getByRole("tab", { name: "Creator" })).toHaveAttribute(
+    await expect(page.getByRole("button", { name: "Creator" })).toHaveAttribute(
       "aria-selected",
       "true",
     );
     await expect(
       page.getByRole("heading", { name: "Creator Dashboard" }),
     ).toBeVisible();
-    await expect(page.getByRole("tab", { name: "Freelancer" })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Freelancer" })).toHaveCount(
+      0,
+    );
     await expect(page.getByText("Freelancer Dashboard")).toHaveCount(0);
   });
 
-  test("demo freelancer login lands on the Freelancer tab", async ({ page }) => {
+  test("demo freelancer login lands on the Freelancer section", async ({
+    page,
+  }) => {
     await page.goto("/auth");
     await page
       .getByRole("button", { name: "Use demo account — Freelancer" })
       .click();
 
     await expect(page).toHaveURL(/\/dashboard$/);
-    await expect(page.getByRole("tab", { name: "Freelancer" })).toHaveAttribute(
-      "aria-selected",
-      "true",
-    );
+    await expect(
+      page.getByRole("button", { name: "Freelancer" }),
+    ).toHaveAttribute("aria-selected", "true");
     await expect(
       page.getByRole("heading", { name: "Freelancer Dashboard" }),
     ).toBeVisible();
     await expect(page.getByText("Available Jobs")).toBeVisible();
     await expect(page.getByText("Open Jobs")).toBeVisible();
     await expect(page.locator("article").first()).toBeVisible();
-    await expect(page.getByRole("tab", { name: "Creator" })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Creator" })).toHaveCount(
+      0,
+    );
   });
 
   test("anonymous dashboard visit redirects to the login tab", async ({ page }) => {
@@ -60,7 +65,9 @@ test.describe("Post-login dashboard", () => {
     await expect(page).toHaveURL(/\/auth\?tab=login$/);
   });
 
-  test("registering a freelancer shows the Freelancer tab", async ({ page }) => {
+  test("registering a freelancer shows the Freelancer section", async ({
+    page,
+  }) => {
     const email = `freelancer-${Date.now()}@example.com`;
 
     await page.goto("/auth?tab=signup");
@@ -77,9 +84,8 @@ test.describe("Post-login dashboard", () => {
     const body = await me.json();
     expect(body.data.user.role).toBe("freelancer");
 
-    await expect(page.getByRole("tab", { name: "Freelancer" })).toHaveAttribute(
-      "aria-selected",
-      "true",
-    );
+    await expect(
+      page.getByRole("button", { name: "Freelancer" }),
+    ).toHaveAttribute("aria-selected", "true");
   });
 });

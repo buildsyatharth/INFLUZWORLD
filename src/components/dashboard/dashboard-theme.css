@@ -1,0 +1,338 @@
+/* ============================================================
+   src/components/dashboard/dashboard-theme.css
+   Influzworld Dashboard — Ink Indigo + Cream design system
+   Scoped to .dashboard-root only.
+   ============================================================ */
+
+/* --- Fonts: free Google Fonts --- */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap');
+
+/* --- Scope boundary: everything below applies only inside .dashboard-root --- */
+.dashboard-root {
+  /* Palette — from CSS variables in globals.css */
+  --dashboard-bg: var(--ink-indigo);
+  --dashboard-surface: #141414;
+  --dashboard-surface-strong: #0a1220;
+  --dashboard-cream: var(--cream);
+  --dashboard-text: var(--cream);
+  --dashboard-text-muted: rgba(247, 243, 236, 0.70);
+  --dashboard-text-dim: rgba(247, 243, 236, 0.45);
+  --dashboard-accent: var(--saffron);
+  --dashboard-accent-hover: var(--rose);
+  --dashboard-border: rgba(247, 243, 236, 0.12);
+  --dashboard-border-hover: rgba(247, 243, 236, 0.35);
+
+  /* Role colors */
+  --dashboard-role-creator: var(--teal);
+  --dashboard-role-freelancer: var(--saffron);
+  --dashboard-role-brand: var(--rose);
+
+  /* Ink backgrounds */
+  --dashboard-ink-indigo: var(--ink-indigo);
+  --dashboard-ink-teal: var(--ink-teal);
+  --dashboard-ink-plum: var(--ink-plum);
+
+  /* Typography */
+  --dashboard-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --dashboard-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Glow palette (RGB triplets for composable opacity) */
+  --dashboard-glow-saffron: 242 163 58;
+  --dashboard-glow-rose: 194 65 122;
+  --dashboard-glow-teal: 31 138 138;
+  --dashboard-glow-indigo: 59 75 168;
+  --dashboard-glow-emerald: 46 158 107;
+
+  /* Effect depths */
+  --dashboard-glow-soft: 16px;
+  --dashboard-glow-medium: 34px;
+
+  /* Root look */
+  background-color: var(--dashboard-bg);
+  color: var(--dashboard-text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Inherit root text color so Tailwind utilities don't fight us */
+.dashboard-root,
+.dashboard-root h1,
+.dashboard-root h2,
+.dashboard-root h3,
+.dashboard-root h4,
+.dashboard-root p,
+.dashboard-root a,
+.dashboard-root span,
+.dashboard-root div {
+  color: var(--dashboard-text);
+}
+
+/* --- Headlines: Cormorant Garamond serif --- */
+.dashboard-root .ds-headline,
+.dashboard-root h1 {
+  font-family: var(--dashboard-serif);
+  font-weight: 500;
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  margin: 0;
+}
+
+.dashboard-root .ds-section-head,
+.dashboard-root h2 {
+  font-family: var(--dashboard-serif);
+  font-weight: 500;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  margin: 0;
+}
+
+/* --- Eyebrow: small caps above headings --- */
+.dashboard-root .ds-eyebrow {
+  display: block;
+  font-family: var(--dashboard-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--dashboard-accent);
+  margin: 0 0 8px 0;
+}
+
+/* --- Body --- */
+.dashboard-root .ds-body,
+.dashboard-root p {
+  font-family: var(--dashboard-sans);
+  font-weight: 400;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--dashboard-text-muted);
+  margin: 0 0 16px 0;
+}
+
+/* --- Small text: captions, labels --- */
+.dashboard-root .ds-small {
+  font-family: var(--dashboard-sans);
+  font-size: 0.8125rem;
+  color: var(--dashboard-text-dim);
+}
+
+/* --- Links --- */
+.dashboard-root .ds-link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  font-family: var(--dashboard-sans);
+  font-weight: 500;
+  font-size: 0.875rem;
+  color: var(--dashboard-accent);
+  text-decoration: none;
+  position: relative;
+}
+
+.dashboard-root .ds-link:hover {
+  color: var(--dashboard-accent-hover);
+}
+
+/* --- Buttons --- */
+.dashboard-root .ds-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 24px;
+  border-radius: 9999px;
+  background: var(--dashboard-cream);
+  color: #0b0b0b;
+  font-family: var(--dashboard-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease, box-shadow 200ms ease;
+}
+
+.dashboard-root .ds-btn-primary:hover {
+  background: #b08968;
+  box-shadow: 0 0 24px rgba(247, 243, 236, 0.45), 0 0 56px rgba(247, 243, 236, 0.22);
+}
+
+.dashboard-root .ds-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 9999px;
+  border: 1px solid var(--dashboard-border);
+  background: transparent;
+  color: var(--dashboard-text);
+  font-family: var(--dashboard-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 200ms ease, color 200ms ease, box-shadow 200ms ease;
+}
+
+.dashboard-root .ds-btn-ghost:hover {
+  border-color: var(--dashboard-accent);
+  color: var(--dashboard-accent);
+  box-shadow: 0 0 20px rgba(242, 163, 58, 0.3);
+}
+
+.dashboard-root .ds-btn-ghost--rose {
+  border-color: rgba(194, 65, 122, 0.4);
+  color: var(--rose);
+}
+
+.dashboard-root .ds-btn-ghost--rose:hover {
+  border-color: var(--rose);
+  color: var(--rose);
+  box-shadow: 0 0 20px rgba(194, 65, 122, 0.35);
+}
+
+/* --- Cards --- */
+.dashboard-root .ds-card {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid var(--dashboard-border);
+  border-radius: 16px;
+  background: linear-gradient(
+    145deg,
+    rgb(var(--dashboard-glow-indigo) / 0.08),
+    rgb(10 12 30 / 0.72)
+  );
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 8px 24px rgb(0 0 0 / 0.25);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 280ms ease, box-shadow 280ms ease;
+}
+
+.dashboard-root .ds-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(242, 163, 58, 0.55);
+  box-shadow: 0 20px 55px rgb(0 0 0 / 0.35), 0 0 30px rgb(var(--dashboard-glow-saffron) / 0.25);
+}
+
+/* --- Stat cards --- */
+.dashboard-root .ds-stat-card {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid var(--dashboard-border);
+  border-radius: 16px;
+  background: var(--dashboard-surface);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04);
+  transition: border-color 280ms ease, box-shadow 280ms ease;
+}
+
+.dashboard-root .ds-stat-card:hover {
+  border-color: rgba(242, 163, 58, 0.55);
+  box-shadow: 0 0 30px rgb(var(--dashboard-glow-saffron) / 0.20);
+}
+
+.dashboard-root .ds-stat-label {
+  font-family: var(--dashboard-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--dashboard-text-dim);
+}
+
+.dashboard-root .ds-stat-value {
+  font-family: var(--dashboard-serif);
+  font-weight: 500;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.1;
+  color: var(--dashboard-text);
+}
+
+/* --- Section cards / panels --- */
+.dashboard-root .ds-panel {
+  border: 1px solid var(--dashboard-border);
+  border-radius: 16px;
+  background: var(--dashboard-surface);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04);
+}
+
+/* --- Role-colored badges --- */
+.dashboard-root .ds-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 8px;
+  padding: 4px 10px;
+  border: 1px solid var(--dashboard-border);
+  background: rgba(20 20 20 / 0.6);
+  font-family: var(--dashboard-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--dashboard-text);
+}
+
+.dashboard-root .ds-badge--creator { --badge-glow: var(--dashboard-glow-teal); }
+.dashboard-root .ds-badge--freelancer { --badge-glow: var(--dashboard-glow-saffron); }
+.dashboard-root .ds-badge--brand { --badge-glow: var(--dashboard-glow-rose); }
+
+.dashboard-root .ds-badge--creator {
+  border-color: rgb(var(--dashboard-glow-teal) / 0.4);
+  color: var(--teal);
+}
+.dashboard-root .ds-badge--freelancer {
+  border-color: rgb(var(--dashboard-glow-saffron) / 0.4);
+  color: var(--saffron);
+}
+.dashboard-root .ds-badge--brand {
+  border-color: rgb(var(--dashboard-glow-rose) / 0.4);
+  color: var(--rose);
+}
+
+/* --- Empty state --- */
+.dashboard-root .ds-empty-state {
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.dashboard-root .ds-empty-title {
+  font-family: var(--dashboard-serif);
+  font-weight: 500;
+  font-size: 1.125rem;
+  color: var(--dashboard-text);
+  margin: 0 0 6px 0;
+}
+
+.dashboard-root .ds-empty-description {
+  font-family: var(--dashboard-sans);
+  font-size: 0.875rem;
+  color: var(--dashboard-text-muted);
+  margin: 0;
+}
+
+/* --- Radial gradient section backgrounds --- */
+.dashboard-root .ds-glow-section {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 15% 25%, rgb(var(--dashboard-glow-indigo) / 0.15), transparent 30%),
+    radial-gradient(circle at 82% 64%, rgb(var(--dashboard-glow-teal) / 0.08), transparent 28%);
+}
+
+/* --- Utility: gradient text --- */
+.dashboard-root .ds-gradient-text {
+  background: linear-gradient(to right, var(--saffron), var(--rose));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* --- Layout helpers --- */
+.dashboard-root * {
+  box-sizing: border-box;
+}

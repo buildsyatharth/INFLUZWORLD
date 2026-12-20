@@ -25,52 +25,49 @@ export default function CreatorPanel({
     <div id="dashboard-panel-creator" role="tabpanel" aria-labelledby="dashboard-tab-creator">
       <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="font-display text-[clamp(1.75rem,5vw,2.5rem)] font-bold tracking-tighter text-slate-900 dark:text-slate-100">
-            Creator Dashboard
-          </h1>
-          <p className="text-sm text-slate-600 dark:text-slate-400">
-            Welcome back, {name}
-          </p>
+          <p className="ds-eyebrow">Welcome back</p>
+          <h1 className="ds-headline">Creator Dashboard</h1>
+          <p className="ds-body">Welcome back, {name}</p>
         </div>
         <Link
           href="/profile"
-          className="rounded-xl bg-cyan-500 px-6 py-3 font-medium text-alabaster transition-colors hover:bg-cyan-400"
+          className="ds-btn-primary"
         >
           My Profile
         </Link>
       </div>
 
       <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard label="Available Campaigns" value={String(stats.availableCampaigns)} />
-        <StatCard label="Active Assignments" value={String(stats.activeAssignments)} />
-        <StatCard label="Total Earned" value={`₹${stats.totalEarnedInr.toLocaleString("en-IN")}`} />
-        <StatCard label="Rating" value={`${stats.rating} ★`} />
+        <StatCard label="Available Campaigns" value={String(stats.availableCampaigns)} accent="teal" />
+        <StatCard label="Active Assignments" value={String(stats.activeAssignments)} accent="saffron" />
+        <StatCard label="Total Earned" value={`₹${stats.totalEarnedInr.toLocaleString("en-IN")}`} accent="emerald" />
+        <StatCard label="Rating" value={`${stats.rating} ★`} accent="rose" />
       </div>
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
-        <section className="rounded-2xl border border-slate-200 dark:border-[#242832] bg-slate-50 dark:bg-[#11131A] p-6">
-          <h2 className="mb-6 flex items-center gap-2 font-display font-bold text-slate-900 dark:text-slate-100">
-            <span className="flex h-6 w-6 items-center justify-center rounded bg-cyan/10 text-xs text-cyan-600">
+        <section className="ds-panel p-6">
+          <div className="mb-6 flex items-center gap-2">
+            <span className="flex h-8 w-8 items-center justify-center rounded bg-dashboard-surface-strong text-teal">
               🎯
             </span>
-            Available Campaigns
-          </h2>
+            <h2 className="ds-section-head">Available Campaigns</h2>
+          </div>
           <div className="space-y-3">
             {campaigns.map((campaign) => (
               <div
                 key={campaign.id}
-                className="rounded-xl border border-slate-200/50 p-3 transition-colors hover:border-cyan/50 dark:border-[#242832]/50"
+                className="ds-card p-4"
               >
                 <Link href={`/campaigns/${campaign.id}`} className="block">
                   <div className="mb-2 flex items-start justify-between gap-3">
-                    <h3 className="font-semibold text-slate-900 dark:text-slate-100">
+                    <h3 className="font-semibold text-dashboard-text">
                       {campaign.title}
                     </h3>
-                    <span className="rounded bg-cyan/10 px-2 py-0.5 text-[10px] font-medium text-cyan-600">
+                    <span className="rounded bg-teal/10 px-2 py-0.5 text-[10px] font-medium text-teal">
                       {campaign.status}
                     </span>
                   </div>
-                  <p className="mb-3 line-clamp-2 text-sm text-slate-600 dark:text-slate-400">
+                  <p className="mb-3 line-clamp-2 text-sm text-dashboard-text-muted">
                     {campaign.objective}
                   </p>
                 </Link>
@@ -85,13 +82,13 @@ export default function CreatorPanel({
           </div>
         </section>
 
-        <section className="rounded-2xl border border-slate-200 dark:border-[#242832] bg-slate-50 dark:bg-[#11131A] p-6">
-          <h2 className="mb-6 flex items-center gap-2 font-display font-bold text-slate-900 dark:text-slate-100">
-            <span className="flex h-6 w-6 items-center justify-center rounded bg-amber/10 text-xs text-amber-600">
+        <section className="ds-panel p-6">
+          <div className="mb-6 flex items-center gap-2">
+            <span className="flex h-8 w-8 items-center justify-center rounded bg-dashboard-surface-strong text-saffron">
               📋
             </span>
-            My Assignments
-          </h2>
+            <h2 className="ds-section-head">My Assignments</h2>
+          </div>
           <div className="space-y-3">
             {assignments.map((assignment) => (
               <AssignmentRow key={assignment.id} assignment={assignment} />
@@ -109,15 +106,33 @@ export default function CreatorPanel({
   );
 }
 
-function StatCard({ label, value }: { label: string; value: string }) {
+function StatCard({
+  label,
+  value,
+  accent,
+}: {
+  label: string;
+  value: string;
+  accent: "teal" | "saffron" | "emerald" | "rose";
+}) {
+  const accentColors: Record<string, { bg: string; text: string }> = {
+    teal: { bg: "bg-teal/10", text: "text-teal" },
+    saffron: { bg: "bg-saffron/10", text: "text-saffron" },
+    emerald: { bg: "bg-emerald/10", text: "text-emerald" },
+    rose: { bg: "bg-rose/10", text: "text-rose" },
+  };
+  const { bg, text } = accentColors[accent];
+
   return (
-    <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5 dark:border-[#242832] dark:bg-[#11131A]">
-      <p className="mb-1 text-[10px] font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
-        {label}
-      </p>
-      <p className="font-display text-2xl font-bold text-slate-900 dark:text-slate-100">
+    <div className="ds-stat-card p-5">
+      <p className="mb-1 ds-stat-label">{label}</p>
+      <p className={`ds-stat-value ${text}`}>
         {value}
+        {accent === "rose" ? (
+          <span className="ml-1 text-dashboard-text-muted">★</span>
+        ) : null}
       </p>
+      <div className={`mt-2 h-1 w-8 rounded-full ${bg}`} />
     </div>
   );
 }
@@ -128,16 +143,16 @@ export function AssignmentRow({
   assignment: AssignmentSummary;
 }) {
   return (
-    <div className="rounded-xl border border-slate-200/50 p-3 dark:border-[#242832]/50">
+    <div className="ds-card p-4">
       <div className="flex flex-wrap items-start justify-between gap-2">
-        <h3 className="font-semibold text-slate-900 dark:text-slate-100">
+        <h3 className="font-semibold text-dashboard-text">
           {assignment.title}
         </h3>
         <span className="rounded bg-amber/10 px-2 py-0.5 text-[10px] font-medium uppercase text-amber-600">
           {assignment.status}
         </span>
       </div>
-      <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
+      <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-dashboard-text-dim">
         <span>₹{assignment.budgetInr.toLocaleString("en-IN")}</span>
         <span>
           Assigned {new Date(assignment.assignedAt).toLocaleDateString("en-IN", {

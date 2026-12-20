@@ -6,10 +6,10 @@ export default function EmptyState({
   description?: string;
 }) {
   return (
-    <div className="py-10 text-center">
-      <p className="text-sm font-medium text-slate-500 dark:text-slate-400">{title}</p>
+    <div className="ds-empty-state">
+      <p className="ds-empty-title">{title}</p>
       {description ? (
-        <p className="mt-1 text-xs text-slate-400 dark:text-slate-500">{description}</p>
+        <p className="ds-empty-description">{description}</p>
       ) : null}
     </div>
   );
