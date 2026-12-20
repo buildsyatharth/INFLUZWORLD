@@ -1,0 +1,98 @@
+[
+  {
+    "id": "set_demo_00000001",
+    "userId": "usr_demo_00000001",
+    "notifications": { "email": true, "push": true, "marketing": false },
+    "language": "English (IN)",
+    "timezone": "Asia/Kolkata",
+    "profileVisibility": "public",
+    "emailDigest": "weekly",
+    "websiteTheme": "system",
+        "status": "active",
+        "platformFeePercent": 20,
+        "payoutSchedule": "weekly",
+        "minimumPayoutThreshold": 500,
+        "autoReleaseEnabled": false,
+        "autoReleaseDays": 7,
+        "payoutMethod": "bank",
+        "payoutDetails": {
+          "accountHolder": "Demo Creator",
+          "accountNumber": "",
+          "ifsc": "",
+          "upiId": "demo.creator@upi"
+        },
+        "updatedAt": "2026-11-01T09:00:00.000Z"
+      },
+      {
+        "id": "set_demo_00000002",
+    "userId": "usr_demo_00000002",
+    "notifications": { "email": true, "push": true, "marketing": true },
+    "language": "English (IN)",
+    "timezone": "Asia/Kolkata",
+    "profileVisibility": "private",
+    "emailDigest": "monthly",
+    "websiteTheme": "dark",
+        "status": "active",
+        "platformFeePercent": 15,
+        "payoutSchedule": "on-demand",
+        "minimumPayoutThreshold": 1000,
+        "autoReleaseEnabled": true,
+        "autoReleaseDays": 5,
+        "payoutMethod": "upi",
+        "payoutDetails": {
+          "accountHolder": "",
+          "accountNumber": "",
+          "ifsc": "",
+          "upiId": "demo.freelancer@upi"
+        },
+        "updatedAt": "2026-11-01T09:05:00.000Z"
+      },
+      {
+        "id": "set_demo_00000003",
+    "userId": "usr_demo_00000003",
+    "notifications": { "email": false, "push": true, "marketing": false },
+    "language": "English (IN)",
+    "timezone": "Asia/Kolkata",
+    "profileVisibility": "public",
+    "emailDigest": "daily",
+    "websiteTheme": "light",
+        "status": "active",
+        "platformFeePercent": 20,
+        "payoutSchedule": "monthly",
+        "minimumPayoutThreshold": 0,
+        "autoReleaseEnabled": false,
+        "autoReleaseDays": 7,
+        "payoutMethod": "bank",
+        "payoutDetails": {
+          "accountHolder": "Demo Brand",
+          "accountNumber": "",
+          "ifsc": "",
+          "upiId": ""
+        },
+        "updatedAt": "2026-11-01T09:10:00.000Z"
+      },
+      {
+        "id": "set_00000001",
+    "userId": "usr_00000001",
+    "notifications": { "email": true, "push": true, "marketing": false },
+    "language": "English (IN)",
+    "timezone": "Asia/Kolkata",
+    "profileVisibility": "public",
+    "emailDigest": "weekly",
+    "websiteTheme": "system",
+        "status": "active",
+        "platformFeePercent": 20,
+        "payoutSchedule": "weekly",
+        "minimumPayoutThreshold": 500,
+        "autoReleaseEnabled": false,
+        "autoReleaseDays": 7,
+        "payoutMethod": "bank",
+        "payoutDetails": {
+          "accountHolder": "Aarav Patel",
+          "accountNumber": "",
+          "ifsc": "",
+          "upiId": ""
+        },
+        "updatedAt": "2026-11-06T13:00:08.398Z"
+      }
+    ]

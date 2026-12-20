@@ -19,11 +19,13 @@ import editors from "@/data/demo/editors.json";
 import brands from "@/data/demo/brands.json";
 import assignments from "@/data/demo/assignments.json";
 import payouts from "@/data/demo/payouts.json";
+import settings from "@/data/demo/settings.json";
 import mediaAssets from "@/data/demo/media_assets.json";
 import loginEvents from "@/data/demo/login_events.json";
 import jobs from "@/data/demo/jobs.json";
 import demoAccounts from "@/data/demo/demo-accounts.json";
 import type { CreatorProfile, EditorProfile, User } from "@/lib/schemas";
+import type { Settings } from "@/types/settings";
 import type { Job } from "@/types/jobs";
 
 type AssignmentRow = typeof assignments[number];
@@ -56,6 +58,7 @@ export const repos = {
   brands: new JsonRepo<typeof brands[number]>(brands, "brd_"),
   assignments: new JsonRepo<AssignmentRow>(allAssignments, "asg_"),
   payouts: new JsonRepo<typeof payouts[number]>(payouts, "pay_"),
+  settings: new JsonRepo<Settings>(settings as Settings[], "set_"),
   mediaAssets: new JsonRepo<typeof mediaAssets[number]>(mediaAssets, "ma_"),
   loginEvents: new JsonRepo<typeof loginEvents[number]>(loginEvents, "le_"),
   jobs: new JsonRepo<Job>(allJobs, "job_"),

@@ -78,7 +78,7 @@ export default function Sidebar({
 
         {/* Navigation links */}
         <nav className="flex-1 px-4 space-y-1" aria-label="Sections">
-          {NAV_ITEMS.map((item) => {
+          {NAV_ITEMS.filter((item) => item.id !== "escrow" || role !== "brand").map((item) => {
             const isActive =
               item.id === "settings" || item.id === "escrow"
                 ? isRouteActive(item.href)

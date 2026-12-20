@@ -1,34 +1,75 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
+import { dashboardRoleFor, roleLabel } from "@/lib/roles";
+import { api } from "@/services/apiClient";
 import DashboardShell from "@/components/dashboard/DashboardShell";
-import payouts from "@/data/demo/payouts.json";
 
-type Payout = (typeof payouts)[number];
+type Payout = {
+  id: string;
+  assignmentId: string;
+  creatorInr: number;
+  editorInr: number;
+  platformInr: number;
+  status: "pending" | "released";
+};
+
+type EscrowConfig = {
+  platformFeePercent?: number;
+  payoutSchedule?: "weekly" | "monthly" | "on-demand";
+  minimumPayoutThreshold?: number;
+  autoReleaseEnabled?: boolean;
+  autoReleaseDays?: number;
+  payoutMethod?: "bank" | "upi";
+  payoutDetails?: {
+    accountHolder: string;
+    accountNumber: string;
+    ifsc: string;
+    upiId: string;
+  };
+};
 
 function formatInr(value: number): string {
   return `₹${value.toLocaleString("en-IN")}`;
 }
 
 export default function EscrowPage() {
-  const { logout } = useAuth();
+  const { user, logout } = useAuth();
   const router = useRouter();
 
-  const handleLogout = async () => {
-    await logout();
-    router.push("/auth?tab=login");
-    router.refresh();
-  };
+  const role = dashboardRoleFor(user?.role);
 
-  // In-memory overlay of payouts for the session
-  const [allPayouts, setAllPayouts] = useState<Payout[]>(() => [...payouts]);
+  // Role gate: only creator / freelancer / editor can access escrow
+  const allowedRoles = ["creator", "freelancer", "editor"];
+  const isEscrowAllowed = user?.role ? allowedRoles.includes(user.role) : false;
 
-  // Genuine escrow settings that change data
+  useEffect(() => {
+    if (!isEscrowAllowed) {
+      router.push("/dashboard");
+    }
+  }, [isEscrowAllowed, router]);
+
+  if (!isEscrowAllowed) {
+    return null;
+  }
+
+  // Loading / error state
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+
+  // Data from API
+  const [payouts, setPayouts] = useState<Payout[]>([]);
+  const [config, setConfig] = useState<EscrowConfig | null>(null);
+  const [availableBalance, setAvailableBalance] = useState(0);
+  const [pendingBalance, setPendingBalance] = useState(0);
+
+  // Local UI state (initialized from API config)
   const [platformFeePercent, setPlatformFeePercent] = useState(20);
   const [payoutSchedule, setPayoutSchedule] = useState<"weekly" | "monthly" | "on-demand">("weekly");
-  const [minimumPayoutThreshold, setMinimumPayoutThreshold] = useState<number>(500);
+  const [minimumPayoutThreshold, setMinimumPayoutThreshold] = useState(500);
   const [autoReleaseEnabled, setAutoReleaseEnabled] = useState(false);
   const [autoReleaseDays, setAutoReleaseDays] = useState(7);
   const [payoutMethod, setPayoutMethod] = useState<"bank" | "upi">("bank");
@@ -39,12 +80,138 @@ export default function EscrowPage() {
     upiId: "",
   });
 
-  const releasedPayouts = allPayouts.filter((p) => p.status === "released");
-  const pendingPayouts = allPayouts.filter((p) => p.status === "pending");
+  // Fetch payouts + config + balances on mount
+  useEffect(() => {
+    let mounted = true;
+    const loadEscrow = async () => {
+      try {
+        const { data } = await api<{
+          payouts: Payout[];
+          config: EscrowConfig | null;
+          balances: { availableBalance: number; pendingBalance: number };
+        }>("/api/escrow");
+        if (mounted) {
+          setPayouts(data.payouts);
+          setConfig(data.config);
+          setAvailableBalance(data.balances.availableBalance);
+          setPendingBalance(data.balances.pendingBalance);
+
+          // Initialize local UI state from config
+          if (data.config) {
+            setPlatformFeePercent(data.config.platformFeePercent ?? 20);
+            setPayoutSchedule(data.config.payoutSchedule ?? "weekly");
+            setMinimumPayoutThreshold(data.config.minimumPayoutThreshold ?? 500);
+            setAutoReleaseEnabled(data.config.autoReleaseEnabled ?? false);
+            setAutoReleaseDays(data.config.autoReleaseDays ?? 7);
+            setPayoutMethod(data.config.payoutMethod ?? "bank");
+            setPayoutDetails(data.config.payoutDetails ?? {
+              accountHolder: "",
+              accountNumber: "",
+              ifsc: "",
+              upiId: "",
+            });
+          }
+        }
+      } catch (err) {
+        if (mounted) {
+          setError(err instanceof Error ? err.message : "Failed to load escrow data.");
+        }
+      } finally {
+        if (mounted) setIsLoading(false);
+      }
+    };
+    loadEscrow();
+    return () => { mounted = false; };
+  }, []);
+
+  // Persist escrow config via PATCH /api/escrow
+  const saveConfig = useCallback(
+    async (patch: EscrowConfig) => {
+      setSaving(true);
+      setError(null);
+      try {
+        await api<EscrowConfig>("/api/escrow", {
+          method: "PATCH",
+          body: JSON.stringify(patch),
+        });
+      } catch (err) {
+        const message =
+          err instanceof Error ? err.message : "Failed to save escrow config.";
+        setError(message);
+        throw err;
+      } finally {
+        setSaving(false);
+      }
+    },
+    []
+  );
+
+  // Release payout via POST /api/escrow
+  const handleRelease = useCallback(
+    async (payoutId: string) => {
+      setSaving(true);
+      setError(null);
+      try {
+        const { data } = await api<Payout>("/api/escrow", {
+          method: "POST",
+          body: JSON.stringify({ payoutId }),
+        });
+        setPayouts((current) =>
+          current.map((p) => (p.id === payoutId ? data : p))
+        );
+      } catch (err) {
+        setError(
+          err instanceof Error ? err.message : "Failed to release payout."
+        );
+      } finally {
+        setSaving(false);
+      }
+    },
+    []
+  );
+
+  // Config change handlers
+  const handleFeeChange = (value: number) => {
+    setPlatformFeePercent(value);
+    void saveConfig({ platformFeePercent: value });
+  };
+
+  const handleToggleAutoRelease = () => {
+    const next = !autoReleaseEnabled;
+    setAutoReleaseEnabled(next);
+    void saveConfig({ autoReleaseEnabled: next });
+  };
+
+  const handleAutoReleaseDaysChange = (value: number) => {
+    setAutoReleaseDays(value);
+    void saveConfig({ autoReleaseDays: value });
+  };
+
+  const handlePayoutScheduleChange = (value: "weekly" | "monthly" | "on-demand") => {
+    setPayoutSchedule(value);
+    void saveConfig({ payoutSchedule: value });
+  };
+
+  const handleMinimumThresholdChange = (value: number) => {
+    setMinimumPayoutThreshold(value);
+    void saveConfig({ minimumPayoutThreshold: value });
+  };
+
+  const handlePayoutMethodChange = (method: "bank" | "upi") => {
+    setPayoutMethod(method);
+    void saveConfig({ payoutMethod: method });
+  };
+
+  const handlePayoutDetailChange = (
+    field: keyof typeof payoutDetails,
+    value: string
+  ) => {
+    setPayoutDetails({ ...payoutDetails, [field]: value });
+    void saveConfig({ payoutDetails: { ...payoutDetails, [field]: value } });
+  };
 
   const totalPayout = (p: Payout) => p.creatorInr + p.editorInr + p.platformInr;
 
-  // Recalculate splits based on current platform fee %
   const recalculateSplit = (totalBudget: number) => {
     const platformFee = Math.round((totalBudget * platformFeePercent) / 100);
     const remaining = totalBudget - platformFee;
@@ -53,41 +220,28 @@ export default function EscrowPage() {
     return { platformFee, creatorShare, editorShare };
   };
 
-  const availableBalance = releasedPayouts.reduce((sum, p) => sum + totalPayout(p), 0);
-  const pendingBalance = pendingPayouts.reduce((sum, p) => sum + totalPayout(p), 0);
+  const releasedPayouts = payouts.filter((p) => p.status === "released");
+  const pendingPayouts = payouts.filter((p) => p.status === "pending");
 
-  // Recalculated totals with current fee %
-  const grandTotalBudget = allPayouts.reduce((sum, p) => sum + totalPayout(p), 0);
-  const { platformFee, creatorShare, editorShare } = recalculateSplit(grandTotalBudget);
+  const grandTotalBudget = payouts.reduce((sum, p) => sum + totalPayout(p), 0);
+  const { platformFee, creatorShare, editorShare } = recalculateSplit(
+    grandTotalBudget
+  );
 
-  const handleRelease = (id: string) => {
-    setAllPayouts((current) =>
-      current.map((p) =>
-        p.id === id && p.status === "pending" ? { ...p, status: "released" } : p
-      )
-    );
-  };
-
-  const handleFeeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setPlatformFeePercent(parseInt(e.target.value) || 0);
-  };
-
-  const handleToggleAutoRelease = () => {
-    setAutoReleaseEnabled((prev) => !prev);
-  };
-
-  const handlePayoutMethodChange = (method: "bank" | "upi") => {
-    setPayoutMethod(method);
+  const handleLogout = async () => {
+    await logout();
+    router.push("/auth?tab=login");
+    router.refresh();
   };
 
   return (
     <DashboardShell
       user={{
-        id: "",
-        name: "Demo User",
-        role: "creator",
+        id: user?.id ?? "",
+        name: user?.name ?? "",
+        role: user?.role ?? "",
       }}
-      role="creator"
+      role={role}
     >
       <div className="text-center">
         <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-dashboard-surface-strong border border-dashboard-border text-rose">
@@ -99,6 +253,14 @@ export default function EscrowPage() {
           Configure escrow splits, release pending payouts, and manage payout methods.
         </p>
       </div>
+
+      {error && (
+        <div className="mx-auto max-w-5xl">
+          <div className="rounded-lg border border-rose/20 bg-rose/10 px-4 py-3 text-sm text-rose mb-6">
+            {error}
+          </div>
+        </div>
+      )}
 
       <div className="mx-auto max-w-5xl space-y-8">
         {/* Balance strip */}
@@ -130,7 +292,7 @@ export default function EscrowPage() {
           </div>
         </div>
 
-        {/* Escrow Settings - genuine data changes */}
+        {/* Escrow Configuration */}
         <div className="ds-card p-6 ds-animate-in ds-lift" style={{ animationDelay: "100ms" }}>
           <h2 className="mb-6 ds-section-head">Escrow Configuration</h2>
           <p className="text-sm text-dashboard-text-muted mb-6">
@@ -156,7 +318,8 @@ export default function EscrowPage() {
                 max="30"
                 step="1"
                 value={platformFeePercent}
-                onChange={handleFeeChange}
+                onChange={(e) => handleFeeChange(parseInt(e.target.value) || 0)}
+                disabled={saving}
                 className="w-full h-2 bg-dashboard-surface rounded-lg appearance-none cursor-pointer accent-saffron"
               />
               <p className="text-xs text-dashboard-text-dim mt-1">
@@ -175,6 +338,7 @@ export default function EscrowPage() {
               <button
                 type="button"
                 onClick={handleToggleAutoRelease}
+                disabled={saving}
                 className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-all ${
                   autoReleaseEnabled
                     ? "bg-dashboard-accent/10 text-dashboard-accent border border-dashboard-accent/20"
@@ -196,7 +360,8 @@ export default function EscrowPage() {
                     min="1"
                     max="30"
                     value={autoReleaseDays}
-                    onChange={(e) => setAutoReleaseDays(parseInt(e.target.value) || 1)}
+                    onChange={(e) => handleAutoReleaseDaysChange(parseInt(e.target.value) || 1)}
+                    disabled={saving}
                     className="w-24 rounded-lg border border-dashboard-border bg-dashboard-surface px-3 py-1.5 text-sm text-dashboard-text focus:border-dashboard-accent"
                   />
                 </div>
@@ -205,7 +370,7 @@ export default function EscrowPage() {
           </div>
         </div>
 
-        {/* Recalculated Split Breakdown - reflects current fee % */}
+        {/* Recalculated Split Breakdown */}
         <div className="ds-card p-6 ds-animate-in ds-lift" style={{ animationDelay: "200ms" }}>
           <h2 className="mb-6 ds-section-head">Escrow Split Breakdown</h2>
           <p className="text-sm text-dashboard-text-muted mb-6">
@@ -231,7 +396,7 @@ export default function EscrowPage() {
           </div>
         </div>
 
-        {/* Payout Method Settings - genuine data change */}
+        {/* Payout Method */}
         <div className="ds-card p-6 ds-animate-in ds-lift" style={{ animationDelay: "300ms" }}>
           <h2 className="mb-6 ds-section-head">Payout Method</h2>
           <div className="space-y-4">
@@ -239,6 +404,7 @@ export default function EscrowPage() {
               <button
                 type="button"
                 onClick={() => handlePayoutMethodChange("bank")}
+                disabled={saving}
                 className={`flex-1 py-3 rounded-lg border transition-all ${
                   payoutMethod === "bank"
                     ? "bg-dashboard-accent/10 text-dashboard-accent border-dashboard-accent"
@@ -250,6 +416,7 @@ export default function EscrowPage() {
               <button
                 type="button"
                 onClick={() => handlePayoutMethodChange("upi")}
+                disabled={saving}
                 className={`flex-1 py-3 rounded-lg border transition-all ${
                   payoutMethod === "upi"
                     ? "bg-dashboard-accent/10 text-dashboard-accent border-dashboard-accent"
@@ -267,7 +434,8 @@ export default function EscrowPage() {
                   </label>
                   <input
                     value={payoutDetails.accountHolder}
-                    onChange={(e) => setPayoutDetails({ ...payoutDetails, accountHolder: e.target.value })}
+                    onChange={(e) => handlePayoutDetailChange("accountHolder", e.target.value)}
+                    disabled={saving}
                     className="w-full rounded-lg border border-dashboard-border bg-dashboard-surface-strong px-4 py-2 text-sm text-dashboard-text focus:border-dashboard-accent"
                     placeholder="e.g. Rahul Sharma"
                   />
@@ -278,7 +446,8 @@ export default function EscrowPage() {
                   </label>
                   <input
                     value={payoutDetails.accountNumber}
-                    onChange={(e) => setPayoutDetails({ ...payoutDetails, accountNumber: e.target.value })}
+                    onChange={(e) => handlePayoutDetailChange("accountNumber", e.target.value)}
+                    disabled={saving}
                     className="w-full rounded-lg border border-dashboard-border bg-dashboard-surface-strong px-4 py-2 text-sm text-dashboard-text focus:border-dashboard-accent"
                     placeholder="e.g. 1234567890"
                   />
@@ -289,7 +458,8 @@ export default function EscrowPage() {
                   </label>
                   <input
                     value={payoutDetails.ifsc}
-                    onChange={(e) => setPayoutDetails({ ...payoutDetails, ifsc: e.target.value })}
+                    onChange={(e) => handlePayoutDetailChange("ifsc", e.target.value)}
+                    disabled={saving}
                     className="w-full rounded-lg border border-dashboard-border bg-dashboard-surface-strong px-4 py-2 text-sm text-dashboard-text focus:border-dashboard-accent"
                     placeholder="e.g. HDFC0001234"
                   />
@@ -303,14 +473,15 @@ export default function EscrowPage() {
                 </label>
                 <input
                   value={payoutDetails.upiId}
-                  onChange={(e) => setPayoutDetails({ ...payoutDetails, upiId: e.target.value })}
+                  onChange={(e) => handlePayoutDetailChange("upiId", e.target.value)}
+                  disabled={saving}
                   className="w-full rounded-lg border border-dashboard-border bg-dashboard-surface-strong px-4 py-2 text-sm text-dashboard-text focus:border-dashboard-accent"
                   placeholder="e.g. rahul@upi"
                 />
               </div>
             )}
             <p className="text-xs text-dashboard-text-dim mt-2">
-              Payout method is saved for this session and used for future withdrawals.
+              Payout method is saved to your account and used for future withdrawals.
             </p>
           </div>
         </div>
@@ -325,7 +496,8 @@ export default function EscrowPage() {
               </label>
               <select
                 value={payoutSchedule}
-                onChange={(e) => setPayoutSchedule(e.target.value as "weekly" | "monthly" | "on-demand")}
+                onChange={(e) => handlePayoutScheduleChange(e.target.value as "weekly" | "monthly" | "on-demand")}
+                disabled={saving}
                 className="w-full rounded-lg border border-dashboard-border bg-dashboard-surface-strong px-4 py-2 text-sm text-dashboard-text focus:border-dashboard-accent focus:outline-none"
               >
                 <option value="weekly">Weekly</option>
@@ -334,7 +506,7 @@ export default function EscrowPage() {
               </select>
             </div>
             <p className="text-xs text-dashboard-text-dim mt-2">
-              Payout schedule is saved for this session.
+              Payout schedule is saved to your account.
             </p>
           </div>
         </div>
@@ -351,7 +523,8 @@ export default function EscrowPage() {
                 type="number"
                 min="0"
                 value={minimumPayoutThreshold}
-                onChange={(e) => setMinimumPayoutThreshold(parseInt(e.target.value) || 0)}
+                onChange={(e) => handleMinimumThresholdChange(parseInt(e.target.value) || 0)}
+                disabled={saving}
                 className="w-full rounded-lg border border-dashboard-border bg-dashboard-surface-strong px-4 py-2 text-sm text-dashboard-text focus:border-dashboard-accent focus:outline-none"
                 placeholder="e.g. 500"
               />
@@ -392,9 +565,7 @@ export default function EscrowPage() {
                       <td className="py-3 text-right text-dashboard-text">{formatInr(split.platformFee)}</td>
                       <td className="py-3 text-right text-dashboard-text font-semibold">{formatInr(heldTotal)}</td>
                       <td className="py-3">
-                        <span
-                          className="px-2 py-0.5 rounded text-[10px] font-medium bg-amber/10 text-amber-600 border border-amber/20"
-                        >
+                        <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-amber/10 text-amber-600 border border-amber/20">
                           Pending
                         </span>
                       </td>
@@ -450,6 +621,7 @@ export default function EscrowPage() {
                       <button
                         type="button"
                         onClick={() => handleRelease(payout.id)}
+                        disabled={saving}
                         className="ds-btn-glow text-xs px-3 py-1.5"
                       >
                         Release funds
@@ -479,7 +651,7 @@ export default function EscrowPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-dashboard-border">
-                {allPayouts.map((payout) => {
+                {payouts.map((payout) => {
                   const split = recalculateSplit(totalPayout(payout));
                   return (
                     <tr key={payout.id} className="text-sm">
@@ -503,6 +675,13 @@ export default function EscrowPage() {
                     </tr>
                   );
                 })}
+                {payouts.length === 0 && (
+                  <tr>
+                    <td colSpan={7} className="py-8 text-center text-dashboard-text-muted">
+                      No transactions.
+                    </td>
+                  </tr>
+                )}
               </tbody>
             </table>
           </div>
