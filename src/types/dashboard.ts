@@ -1,5 +1,6 @@
 // src/types/dashboard.ts -- payload shapes returned by GET /api/dashboard
 import type { Job } from "./jobs";
+import type { Campaign } from "@/lib/schemas";
 
 export type DashboardStats = {
   availableCampaigns: number;
@@ -27,7 +28,7 @@ export type AssignmentSummary = {
 export type DashboardData = {
   role: "creator" | "freelancer" | "brand" | "both";
   stats: DashboardStats;
-  campaigns: CampaignSummary[];
+  campaigns: Campaign[];
   jobs: Job[];
   assignments: AssignmentSummary[];
 };

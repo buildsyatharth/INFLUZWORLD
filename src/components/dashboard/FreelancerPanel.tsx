@@ -1,9 +1,13 @@
 "use client";
 
+import { useCallback, useState } from "react";
+import { useRouter } from "next/navigation";
 import EmptyState from "./EmptyState";
 import { AssignmentRow } from "./CreatorPanel";
 import type { AssignmentSummary, DashboardStats } from "@/types/dashboard";
 import type { Job } from "@/types/jobs";
+
+const APPLIED_KEY = "iw_applied_jobs";
 
 function compactInr(value: number): string {
   if (value >= 100000) {
@@ -26,6 +30,35 @@ export default function FreelancerPanel({
   assignments: AssignmentSummary[];
   isLoading?: boolean;
 }) {
+  const router = useRouter();
+
+  const [applied, setApplied] = useState<Set<string>>(() => {
+    try {
+      const raw = localStorage.getItem(APPLIED_KEY);
+      return raw ? new Set(JSON.parse(raw)) : new Set();
+    } catch {
+      return new Set();
+    }
+  });
+
+  const handleApply = useCallback(
+    (job: Job) => {
+      if (applied.has(job.id)) return;
+      const next = new Set(applied);
+      next.add(job.id);
+      setApplied(next);
+      try {
+        localStorage.setItem(APPLIED_KEY, JSON.stringify([...next]));
+      } catch {
+        // localStorage may be unavailable in some environments; ignore.
+      }
+      router.push("/dashboard/applications");
+    },
+    [applied, router],
+  );
+
+  const isApplied = (id: string) => applied.has(id);
+
   return (
     <div
       id="dashboard-panel-freelancer"
@@ -148,15 +181,20 @@ export default function FreelancerPanel({
 
                 <div className="mt-4 flex items-center justify-between gap-3">
                   <span className="text-[11px] text-dashboard-text-dim">
-                    Applications open soon
+                    {isApplied(job.id) ? "Applied" : "Apply now"}
                   </span>
                   <button
                     type="button"
-                    disabled
-                    title="Applications open soon"
-                    className="cursor-not-allowed rounded-lg border border-dashboard-border px-5 py-2 text-sm font-medium text-dashboard-text-dim"
+                    onClick={() => handleApply(job)}
+                    disabled={isApplied(job.id)}
+                    title={isApplied(job.id) ? "Already applied" : "Apply to this job"}
+                    className={`rounded-lg border px-5 py-2 text-sm font-medium transition-all duration-200 ${
+                      isApplied(job.id)
+                        ? "bg-dashboard-surface-strong text-dashboard-text-muted border-transparent cursor-default"
+                        : "border-dashboard-accent text-dashboard-accent hover:bg-dashboard-accent/10 hover:text-dashboard-accent"
+                    }`}
                   >
-                    Apply
+                    {isApplied(job.id) ? "Applied" : "Apply"}
                   </button>
                 </div>
               </article>

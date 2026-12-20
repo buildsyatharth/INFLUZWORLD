@@ -21,6 +21,17 @@
       "avatarUrl": null,
       "createdAt": "2026-11-01T09:05:00.000Z",
       "lastLoginAt": null
+    },
+    {
+      "id": "usr_demo_00000003",
+      "email": "demo.brand@influzworld.dev",
+      "passwordHash": "$2b$10$abcdefghijklmnopqrstuu0SYq8twpcthS10uxQ26rv0s3Obj8Ufu",
+      "role": "brand",
+      "name": "Demo Brand",
+      "displayName": "Demo Brand",
+      "avatarUrl": null,
+      "createdAt": "2026-11-01T09:10:00.000Z",
+      "lastLoginAt": null
     }
   ],
   "creatorProfiles": [

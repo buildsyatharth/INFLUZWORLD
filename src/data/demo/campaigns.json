@@ -631,5 +631,130 @@
     },
     "applicantsCount": 21,
     "createdAt": "2026-10-24T13:00:08.404Z"
+  },
+  {
+    "id": "cmp_demo_00000001",
+    "brandId": "brd_demo_00000001",
+    "title": "Demo Brand × Summer Collection Launch Campaign",
+    "niche": "ethnic wear and wedding",
+    "platforms": [
+      "instagram",
+      "youtube"
+    ],
+    "objective": "Promote Demo Brand summer collection launch to fashion community",
+    "deliverables": [
+      {
+        "type": "Instagram Reel",
+        "count": 2
+      },
+      {
+        "type": "YouTube Short",
+        "count": 1
+      }
+    ],
+    "budgetInr": 450000,
+    "deadline": "2027-03-15T18:00:00.000Z",
+    "status": "open",
+    "brief": {
+      "objective": "Promote Demo Brand summer collection launch to fashion community",
+      "deliverables": [
+        "Instagram Reel",
+        "YouTube Short"
+      ],
+      "hooks": [
+        "Summer vibes start here",
+        "New collection drop"
+      ],
+      "tone": "desi, Hinglish, energetic"
+    },
+    "followerRange": {
+      "min": 5000,
+      "max": 500000
+    },
+    "applicantsCount": 12,
+    "createdAt": "2026-12-10T10:00:00.000Z"
+  },
+  {
+    "id": "cmp_demo_00000002",
+    "brandId": "brd_demo_00000001",
+    "title": "Demo Brand × Festive Wear Campaign",
+    "niche": "ethnic wear and wedding",
+    "platforms": [
+      "instagram",
+      "shorts"
+    ],
+    "objective": "Drive pre-orders for Demo Brand festive wear line",
+    "deliverables": [
+      {
+        "type": "Instagram Reel",
+        "count": 3
+      },
+      {
+        "type": "YouTube Short",
+        "count": 2
+      }
+    ],
+    "budgetInr": 620000,
+    "deadline": "2027-04-20T18:00:00.000Z",
+    "status": "in_progress",
+    "brief": {
+      "objective": "Drive pre-orders for Demo Brand festive wear line",
+      "deliverables": [
+        "Instagram Reel",
+        "YouTube Short"
+      ],
+      "hooks": [
+        "Festive season is coming",
+        "Get ready for the celebrations"
+      ],
+      "tone": "desi, Hinglish, energetic"
+    },
+    "followerRange": {
+      "min": 10000,
+      "max": 500000
+    },
+    "applicantsCount": 8,
+    "createdAt": "2026-12-11T10:00:00.000Z"
+  },
+  {
+    "id": "cmp_demo_00000003",
+    "brandId": "brd_demo_00000001",
+    "title": "Demo Brand × Winter Collection Wrap Campaign",
+    "niche": "ethnic wear and wedding",
+    "platforms": [
+      "instagram"
+    ],
+    "objective": "Close out Demo Brand winter collection with creator referrals",
+    "deliverables": [
+      {
+        "type": "Instagram Reel",
+        "count": 1
+      },
+      {
+        "type": "YouTube Short",
+        "count": 1
+      }
+    ],
+    "budgetInr": 300000,
+    "deadline": "2027-01-15T18:00:00.000Z",
+    "status": "completed",
+    "brief": {
+      "objective": "Close out Demo Brand winter collection with creator referrals",
+      "deliverables": [
+        "Instagram Reel",
+        "YouTube Short"
+      ],
+      "hooks": [
+        "Winter collection finale",
+        "Last chance to grab"
+      ],
+      "tone": "desi, Hinglish, energetic"
+    },
+    "followerRange": {
+      "min": 5000,
+      "max": 300000
+    },
+    "applicantsCount": 6,
+    "createdAt": "2026-12-12T10:00:00.000Z"
   }
 ]

@@ -1,5 +1,20 @@
 [
   {
+    "id": "brd_demo_00000001",
+    "userId": "usr_demo_00000003",
+    "companyName": "Demo Brand",
+    "industry": "fashion",
+    "city": "Mumbai",
+    "companySize": "11-50",
+    "monthlyBudgetBandInr": {
+      "min": 300000,
+      "max": 700000
+    },
+    "website": "https://www.demo_brand.example.com",
+    "verified": false,
+    "description": "Demo brand account for InfluzWorld walkthroughs."
+  },
+  {
     "id": "brd_00000003",
     "userId": "usr_00000003",
     "companyName": "DesiWeave Threads",

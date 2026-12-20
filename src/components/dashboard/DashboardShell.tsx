@@ -7,7 +7,7 @@ import Sidebar from "./Sidebar";
 import CursorGlow from "./CursorGlow";
 import CreatorPanel from "./CreatorPanel";
 import FreelancerPanel from "./FreelancerPanel";
-import BrandComingSoonPanel from "./BrandComingSoonPanel";
+import BrandPanel from "./BrandPanel";
 import {
   dashboardTabsFor,
   type DashboardRole,
@@ -95,7 +95,13 @@ export default function DashboardShell({
         />
       ) : null}
 
-      {effectiveSection === "brand" ? <BrandComingSoonPanel /> : null}
+      {effectiveSection === "brand" ? (
+        <BrandPanel
+          stats={stats}
+          campaigns={data?.campaigns ?? []}
+          isLoading={isLoading}
+        />
+      ) : null}
     </div>
   );
 

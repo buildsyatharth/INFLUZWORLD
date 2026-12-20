@@ -4,10 +4,10 @@ import { requireUser } from "@/lib/auth";
 import { dashboardRoleFor } from "@/lib/roles";
 import type {
   AssignmentSummary,
-  CampaignSummary,
   DashboardData,
 } from "@/types/dashboard";
 import type { Job } from "@/types/jobs";
+import type { Campaign } from "@/lib/schemas";
 
 const SETTLED_STATUSES = ["approved", "paid"];
 
@@ -17,16 +17,34 @@ export const GET = handle(async (req) => {
 
   const wantsCreator = role === "creator" || role === "both";
   const wantsFreelancer = role === "freelancer" || role === "both";
+  const wantsBrand = role === "brand";
 
-  const campaigns: CampaignSummary[] = wantsCreator
-    ? (
-        await repos.campaigns.list({
+  let campaigns: Campaign[] = [];
+  if (wantsCreator) {
+    campaigns = (
+      await repos.campaigns.list({
+        page: 1,
+        limit: 50,
+        filter: { status: "open" },
+      })
+    ).items as Campaign[];
+  } else if (wantsBrand) {
+    const brands = await repos.brands.list({
+      page: 1,
+      limit: 1,
+      filter: { userId: session.id },
+    });
+    const brandCampaigns = await Promise.all(
+      brands.items.map((brand) =>
+        repos.campaigns.list({
           page: 1,
-          limit: 50,
-          filter: { status: "open" },
-        })
-      ).items
-    : [];
+          limit: 100,
+          filter: { brandId: brand.id },
+        }).then(({ items }) => items),
+      ),
+    );
+    campaigns = brandCampaigns.flat() as Campaign[];
+  }
 
   const jobs: Job[] = wantsFreelancer
     ? (
@@ -70,13 +88,28 @@ export const GET = handle(async (req) => {
     )
   ).flatMap(({ items }) => items);
 
+  // For brand role, also include assignments tied to the brand's campaigns so
+  // the brand dashboard can show active assignments and earned budget.
+  let brandAssignments: typeof rawAssignments = [];
+  if (wantsBrand) {
+    const brandCampaignIds = new Set(campaigns.map((c) => c.id));
+    const allAssignments = (
+      await repos.assignments.list({ page: 1, limit: 200 })
+    ).items;
+    brandAssignments = allAssignments.filter((a) =>
+      brandCampaignIds.has(a.campaignId),
+    );
+  }
+
+  const allAssignments = [...rawAssignments, ...brandAssignments];
+
   const campaignTitles = new Map(
     (await repos.campaigns.list({ page: 1, limit: 100 })).items.map(
       (campaign) => [campaign.id, campaign.title] as const,
     ),
   );
 
-  const assignments: AssignmentSummary[] = rawAssignments.map((assignment) => ({
+  const assignments: AssignmentSummary[] = allAssignments.map((assignment) => ({
     id: assignment.id,
     title: campaignTitles.get(assignment.campaignId) ?? "Assignment",
     status: assignment.status,
@@ -84,10 +117,10 @@ export const GET = handle(async (req) => {
     assignedAt: assignment.assignedAt,
   }));
 
-  const activeAssignments = rawAssignments.filter(
+  const activeAssignments = allAssignments.filter(
     (assignment) => !SETTLED_STATUSES.includes(assignment.status),
   ).length;
-  const totalEarnedInr = rawAssignments
+  const totalEarnedInr = allAssignments
     .filter((assignment) => SETTLED_STATUSES.includes(assignment.status))
     .reduce((sum, assignment) => sum + assignment.budgetInr, 0);
 
@@ -103,12 +136,7 @@ export const GET = handle(async (req) => {
         (editorProfile?.ratingAvg as number | undefined) ??
         0,
     },
-    campaigns: campaigns.map((campaign) => ({
-      id: campaign.id,
-      title: campaign.title,
-      status: campaign.status,
-      objective: campaign.objective,
-    })),
+    campaigns,
     jobs,
     assignments,
   };

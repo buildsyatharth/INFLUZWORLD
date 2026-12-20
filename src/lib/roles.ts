@@ -36,7 +36,7 @@ export function dashboardTabsFor(role: DashboardRole): DashboardTab[] {
     case "freelancer":
       return [{ id: "freelancer", label: "Freelancer" }];
     case "brand":
-      return [{ id: "brand", label: "Brand", soon: true }];
+      return [{ id: "brand", label: "Brand" }];
     case "both":
       return [
         { id: "creator", label: "Creator" },

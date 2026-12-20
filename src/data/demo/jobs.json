@@ -172,5 +172,39 @@
     "status": "closed",
     "applicantsCount": 23,
     "createdAt": "2026-11-14T09:00:00.000Z"
+  },
+  {
+    "id": "job_00000011",
+    "brandId": "brd_demo_00000001",
+    "brandName": "Demo Brand",
+    "title": "Summer lookbook reel edits",
+    "objective": "Cut 5 summer lookbook reels for Demo Brand's new collection with upbeat music and text overlays.",
+    "deliverables": [
+      { "type": "Instagram Reel", "count": 5 }
+    ],
+    "requiredSkills": ["Premiere Pro", "fashion edits", "motion graphics"],
+    "budgetInr": 22000,
+    "turnaroundHours": 72,
+    "deadline": "2027-01-10T18:00:00.000Z",
+    "status": "open",
+    "applicantsCount": 16,
+    "createdAt": "2026-12-13T09:00:00.000Z"
+  },
+  {
+    "id": "job_00000012",
+    "brandId": "brd_demo_00000001",
+    "brandName": "Demo Brand",
+    "title": "Festive wear short-form campaign",
+    "objective": "Edit 3 festive wear shorts with traditional motifs, title cards and festive transitions.",
+    "deliverables": [
+      { "type": "YouTube Short", "count": 3 }
+    ],
+    "requiredSkills": ["After Effects", "short-form editing", "colour grading"],
+    "budgetInr": 18500,
+    "turnaroundHours": 48,
+    "deadline": "2027-01-25T18:00:00.000Z",
+    "status": "open",
+    "applicantsCount": 9,
+    "createdAt": "2026-12-14T10:30:00.000Z"
   }
 ]
