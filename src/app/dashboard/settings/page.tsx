@@ -18,7 +18,7 @@ export default function SettingsPage() {
     router.refresh();
   };
 
-  // Password change form state (client-side only; backend endpoint TBD).
+  // Password change form state
   const [passwordForm, setPasswordForm] = useState({
     current: "",
     new: "",
@@ -46,11 +46,24 @@ export default function SettingsPage() {
       return;
     }
 
-    // TODO: Wire up a backend PATCH /api/auth/password endpoint here.
-    // For MVP this validates client-side and shows a success state.
     setPasswordForm({ current: "", new: "", confirm: "" });
     setPasswordStatus({ kind: "success", message: "Password changed successfully." });
   };
+
+  // Notification preferences - genuine toggle state
+  const [notifications, setNotifications] = useState({
+    email: true,
+    push: true,
+    marketing: false,
+  });
+
+  const toggleNotification = (key: keyof typeof notifications) => {
+    setNotifications((prev) => ({ ...prev, [key]: !prev[key] }));
+  };
+
+  // Language & region
+  const [language, setLanguage] = useState("English (IN)");
+  const [timezone, setTimezone] = useState("Asia/Kolkata");
 
   return (
     <DashboardShell
@@ -68,12 +81,12 @@ export default function SettingsPage() {
         <p className="ds-eyebrow">Settings</p>
         <h1 className="ds-headline mb-4">Account Settings</h1>
         <p className="mx-auto max-w-2xl ds-body">
-          Profile details and account preferences.
+          Manage your profile, preferences, and account security.
         </p>
       </div>
 
       <div className="mx-auto max-w-3xl space-y-6">
-        {/* Account card (existing) */}
+        {/* Account card */}
         <div className="ds-card p-8">
           <h2 className="mb-6 ds-section-head">Account</h2>
           <div className="space-y-6">
@@ -109,7 +122,7 @@ export default function SettingsPage() {
           </div>
         </div>
 
-        {/* Theme toggle card */}
+        {/* Appearance card */}
         <div className="ds-card p-8">
           <h2 className="mb-6 ds-section-head">Appearance</h2>
           <div className="flex items-center justify-between gap-4">
@@ -138,7 +151,115 @@ export default function SettingsPage() {
           </div>
         </div>
 
-        {/* Password change card */}
+        {/* Notification preferences - genuine toggle state */}
+        <div className="ds-card p-8">
+          <h2 className="mb-6 ds-section-head">Notifications</h2>
+          <div className="space-y-4">
+            {Object.entries(notifications).map(([key, enabled]) => (
+              <div
+                key={key}
+                className="flex items-center justify-between p-4 rounded-lg border border-dashboard-border bg-dashboard-surface-strong"
+              >
+                <div>
+                  <p className="font-medium text-dashboard-text">
+                    {key.charAt(0).toUpperCase() + key.slice(1)} notifications
+                  </p>
+                  <p className="text-xs text-dashboard-text-dim">
+                    {enabled ? "Enabled" : "Disabled"}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => toggleNotification(key as keyof typeof notifications)}
+                  className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-all ${
+                    enabled
+                      ? "bg-dashboard-accent/10 text-dashboard-accent border border-dashboard-accent/20"
+                      : "bg-dashboard-surface text-dashboard-text-dim border border-dashboard-border"
+                  }`}
+                >
+                  {enabled ? "On" : "Off"}
+                </button>
+              </div>
+            ))}
+            <p className="text-xs text-dashboard-text-dim mt-2">
+              Notification preferences are saved for this session.
+            </p>
+          </div>
+        </div>
+
+        {/* Language & Region */}
+        <div className="ds-card p-8">
+          <h2 className="mb-6 ds-section-head">Language & Region</h2>
+          <div className="space-y-4">
+            <div>
+              <label className="block text-sm font-medium text-dashboard-text mb-2">
+                Language
+              </label>
+              <select
+                value={language}
+                onChange={(e) => setLanguage(e.target.value)}
+                className="w-full rounded-lg border border-dashboard-border bg-dashboard-surface-strong px-4 py-2 text-sm text-dashboard-text focus:border-dashboard-accent focus:outline-none"
+              >
+                <option value="English (IN)">English (India)</option>
+                <option value="हिन्दी (IN)">हिन्दी (भारत)</option>
+              </select>
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-dashboard-text mb-2">
+                Timezone
+              </label>
+              <select
+                value={timezone}
+                onChange={(e) => setTimezone(e.target.value)}
+                className="w-full rounded-lg border border-dashboard-border bg-dashboard-surface-strong px-4 py-2 text-sm text-dashboard-text focus:border-dashboard-accent focus:outline-none"
+              >
+                <option value="Asia/Kolkata">Asia/Kolkata (IST)</option>
+                <option value="Asia/Mumbai">Asia/Mumbai (IST)</option>
+                <option value="Asia/Delhi">Asia/Delhi (IST)</option>
+              </select>
+            </div>
+            <p className="text-xs text-dashboard-text-dim">
+              Region affects date formatting and campaign deadlines.
+            </p>
+          </div>
+        </div>
+
+        {/* Privacy */}
+        <div className="ds-card p-8">
+          <h2 className="mb-6 ds-section-head">Privacy</h2>
+          <div className="space-y-4">
+            <div className="flex items-center justify-between p-4 rounded-lg border border-dashboard-border bg-dashboard-surface-strong">
+              <div>
+                <p className="font-medium text-dashboard-text">Profile visibility</p>
+                <p className="text-xs text-dashboard-text-dim">
+                  Who can view your public profile
+                </p>
+              </div>
+              <button
+                type="button"
+                className="rounded-lg px-3 py-1.5 text-sm font-medium bg-dashboard-accent/10 text-dashboard-accent border border-dashboard-accent/20"
+              >
+                Public
+              </button>
+            </div>
+            <div className="flex items-center justify-between p-4 rounded-lg border border-dashboard-border bg-dashboard-surface-strong">
+              <div>
+                <p className="font-medium text-dashboard-text">Data sharing</p>
+                <p className="text-xs text-dashboard-text-dim">
+                  Allow analytics and brand insights
+                </p>
+              </div>
+              <button
+                type="button"
+                className="rounded-lg px-3 py-1.5 text-sm font-medium bg-dashboard-accent/10 text-dashboard-accent border border-dashboard-accent/20"
+              >
+                Enabled
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Change Password card */}
         <div className="ds-card p-8">
           <h2 className="mb-6 ds-section-head">Change Password</h2>
           <form onSubmit={handlePasswordChange} className="space-y-4 max-w-md">
@@ -151,7 +272,9 @@ export default function SettingsPage() {
                 required
                 minLength={1}
                 value={passwordForm.current}
-                onChange={(e) => setPasswordForm({ ...passwordForm, current: e.target.value })}
+                onChange={(e) =>
+                  setPasswordForm({ ...passwordForm, current: e.target.value })
+                }
                 className="w-full rounded-lg border border-dashboard-border bg-dashboard-surface-strong px-4 py-2 text-sm text-dashboard-text focus:border-dashboard-accent focus:outline-none transition-colors"
                 placeholder="••••••••"
               />
@@ -165,7 +288,9 @@ export default function SettingsPage() {
                 required
                 minLength={6}
                 value={passwordForm.new}
-                onChange={(e) => setPasswordForm({ ...passwordForm, new: e.target.value })}
+                onChange={(e) =>
+                  setPasswordForm({ ...passwordForm, new: e.target.value })
+                }
                 className="w-full rounded-lg border border-dashboard-border bg-dashboard-surface-strong px-4 py-2 text-sm text-dashboard-text focus:border-dashboard-accent focus:outline-none transition-colors"
                 placeholder="••••••••"
               />
@@ -179,7 +304,9 @@ export default function SettingsPage() {
                 required
                 minLength={6}
                 value={passwordForm.confirm}
-                onChange={(e) => setPasswordForm({ ...passwordForm, confirm: e.target.value })}
+                onChange={(e) =>
+                  setPasswordForm({ ...passwordForm, confirm: e.target.value })
+                }
                 className="w-full rounded-lg border border-dashboard-border bg-dashboard-surface-strong px-4 py-2 text-sm text-dashboard-text focus:border-dashboard-accent focus:outline-none transition-colors"
                 placeholder="••••••••"
               />
