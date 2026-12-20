@@ -90,9 +90,9 @@ export default function Sidebar({
                 type="button"
                 onClick={(e) => handleSectionClick(item.id, e)}
                 aria-selected={isActive}
-                className={`flex w-full items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium transition-all duration-200 ${
+                className={`ds-nav-item flex w-full items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium transition-all duration-200 ${
                   isActive
-                    ? "bg-dashboard-accent/10 text-dashboard-accent shadow-[0_0_20px_rgba(242,163,58,0.25)]"
+                    ? "ds-nav-item--active bg-dashboard-accent/10 text-dashboard-accent"
                     : "text-dashboard-text-muted hover:text-dashboard-text hover:bg-dashboard-surface"
                 }`}
               >
@@ -108,9 +108,9 @@ export default function Sidebar({
               type="button"
               onClick={(e) => handleSectionClick(tab.id, e)}
               aria-selected={isSectionActive(tab.id)}
-              className={`flex w-full items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium transition-all duration-200 ${
+              className={`ds-nav-item flex w-full items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium transition-all duration-200 ${
                 isSectionActive(tab.id)
-                  ? "bg-dashboard-accent/10 text-dashboard-accent shadow-[0_0_20px_rgba(242,163,58,0.25)]"
+                  ? "ds-nav-item--active bg-dashboard-accent/10 text-dashboard-accent"
                   : "text-dashboard-text-muted hover:text-dashboard-text hover:bg-dashboard-surface"
               }`}
             >

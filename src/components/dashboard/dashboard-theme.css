@@ -47,11 +47,78 @@
   --dashboard-glow-soft: 16px;
   --dashboard-glow-medium: 34px;
 
+  /* Cursor-reactive background position (0-1 range) */
+  --cursor-x: 0.5;
+  --cursor-y: 0.5;
+  --trail-x: 0.5;
+  --trail-y: 0.5;
+
   /* Root look */
   background-color: var(--dashboard-bg);
   color: var(--dashboard-text);
   min-height: 100vh;
   overflow-x: hidden;
+  position: relative;
+}
+
+/* --- Cursor-reactive background (spotlight + trailing ambience) --- */
+/* Spotlight follows the cursor instantly; trailing ambience lags slightly. */
+.dashboard-root::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background: radial-gradient(
+    600px 600px at var(--cursor-x) var(--cursor-y),
+    rgb(var(--dashboard-glow-indigo) / 0.35) 0%,
+    transparent 55%
+  );
+  transition: --cursor-x 0.15s ease, --cursor-y 0.15s ease;
+}
+
+/* Trailing ambience: softer, larger blurred blob that lags behind cursor. */
+.dashboard-root::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.18;
+  background: radial-gradient(
+    900px 900px at var(--trail-x) var(--trail-y),
+    rgb(var(--dashboard-glow-saffron) / 0.25) 0%,
+    transparent 60%
+  );
+  filter: blur(40px);
+  transition: --trail-x 0.3s ease, --trail-y 0.3s ease;
+}
+
+.dashboard-root--light::before {
+  background: radial-gradient(
+    600px 600px at var(--cursor-x) var(--cursor-y),
+    rgb(var(--dashboard-glow-saffron) / 0.18) 0%,
+    transparent 55%
+  );
+  opacity: 0.25;
+}
+.dashboard-root--light::after {
+  background: radial-gradient(
+    900px 900px at var(--trail-x) var(--trail-y),
+    rgb(var(--dashboard-glow-indigo) / 0.12) 0%,
+    transparent 60%
+  );
+  opacity: 0.15;
+}
+
+/* Disable cursor motion when reduced motion is preferred. */
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-root::before,
+  .dashboard-root::after {
+    transition: none !important;
+    opacity: 0.15 !important;
+  }
 }
 
 /* Inherit root text color so Tailwind utilities don't fight us */
@@ -197,6 +264,58 @@
   box-shadow: 0 0 20px rgba(194, 65, 122, 0.35);
 }
 
+/* --- Glow button variants --- */
+.dashboard-root .ds-btn-glow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 24px;
+  border-radius: 9999px;
+  background: var(--dashboard-accent);
+  color: #0b0b0b;
+  font-family: var(--dashboard-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: transform 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
+}
+
+.dashboard-root .ds-btn-glow:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 24px rgb(var(--dashboard-glow-saffron) / 0.5);
+}
+
+.dashboard-root .ds-btn-ghost-glow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 9999px;
+  border: 1px solid var(--dashboard-border);
+  background: transparent;
+  color: var(--dashboard-text);
+  font-family: var(--dashboard-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease, color 200ms ease;
+}
+
+.dashboard-root .ds-btn-ghost-glow:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 24px rgb(var(--dashboard-glow-saffron) / 0.5);
+  border-color: var(--dashboard-accent);
+  color: var(--dashboard-accent);
+}
+
 /* --- Cards --- */
 .dashboard-root .ds-card {
   position: relative;
@@ -258,6 +377,108 @@
   border-radius: 16px;
   background: var(--dashboard-surface);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04);
+}
+
+/* --- Entrance animation (fade-in + slide-up) --- */
+.dashboard-root .ds-animate-in {
+  animation: dsFadeInUp var(--ds-animate-duration, 400ms)
+    var(--ds-animate-ease, cubic-bezier(0.22, 1, 0.36, 1))
+    var(--ds-animate-delay, 0ms) both;
+}
+
+@keyframes dsFadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-root .ds-animate-in {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* --- Hover lift + glow (reinforces .ds-card / .ds-stat-card / .ds-panel) --- */
+.dashboard-root .ds-lift {
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 280ms ease, box-shadow 280ms ease;
+}
+
+.dashboard-root .ds-lift:hover {
+  transform: translateY(-4px);
+  border-color: rgba(242, 163, 58, 0.55);
+  box-shadow: 0 20px 55px rgb(0 0 0 / 0.35),
+    0 0 30px rgb(var(--dashboard-glow-saffron) / 0.25);
+}
+
+/* --- Sidebar nav glow + active pulse --- */
+.dashboard-root .ds-nav-item {
+  position: relative;
+  isolation: isolate;
+  transition: transform 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
+}
+
+.dashboard-root .ds-nav-item:hover {
+  transform: translateX(4px);
+  box-shadow: 0 0 20px rgb(var(--dashboard-glow-saffron) / 0.35);
+}
+
+.dashboard-root .ds-nav-item--active {
+  box-shadow: 0 0 20px rgba(242, 163, 58, 0.25);
+  animation: dsNavPulse var(--ds-pulse-duration, 3s) ease-in-out infinite;
+}
+
+@keyframes dsNavPulse {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(242, 163, 58, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(242, 163, 58, 0.45);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-root .ds-nav-item--active {
+    animation: none !important;
+  }
+  .dashboard-root .ds-nav-item:hover {
+    transform: none !important;
+  }
+}
+
+/* --- Light theme override for dashboard --- */
+.dashboard-root--light {
+  --dashboard-bg: #f7f3ec;
+  --dashboard-surface: #ffffff;
+  --dashboard-surface-strong: #f3eee5;
+  --dashboard-text: #171717;
+  --dashboard-text-muted: rgba(23, 23, 23, 0.70);
+  --dashboard-text-dim: rgba(23, 23, 23, 0.45);
+  --dashboard-border: rgba(23, 23, 23, 0.12);
+  --dashboard-border-hover: rgba(23, 23, 23, 0.35);
+}
+
+.dashboard-root--light .ds-card {
+  background: linear-gradient(
+    145deg,
+    rgb(247 243 236 / 0.12),
+    rgb(255 255 255 / 0.72)
+  );
+}
+
+.dashboard-root--light .ds-stat-card {
+  background: #ffffff;
+}
+
+.dashboard-root--light .ds-panel {
+  background: #ffffff;
 }
 
 /* --- Role-colored badges --- */

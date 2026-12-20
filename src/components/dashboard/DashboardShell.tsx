@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { api } from "@/services/apiClient";
 import { useAuth } from "@/context/AuthContext";
 import Sidebar from "./Sidebar";
+import CursorGlow from "./CursorGlow";
 import CreatorPanel from "./CreatorPanel";
 import FreelancerPanel from "./FreelancerPanel";
 import BrandComingSoonPanel from "./BrandComingSoonPanel";
@@ -100,6 +101,7 @@ export default function DashboardShell({
 
   return (
     <div className="dashboard-root flex min-h-screen">
+      <CursorGlow />
       <Sidebar
         activeSection={activeSection}
         onSectionChange={(id) => setActiveSection(id)}

@@ -41,14 +41,24 @@ export default function FreelancerPanel({
       </div>
 
       <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard label="Open Jobs" value={String(stats.openJobs)} accent="saffron" />
-        <StatCard label="Active Assignments" value={String(stats.activeAssignments)} accent="emerald" />
-        <StatCard label="Total Earned" value={`₹${stats.totalEarnedInr.toLocaleString("en-IN")}`} accent="teal" />
-        <StatCard label="Rating" value={`${stats.rating} ★`} accent="rose" />
+        <StatCard label="Open Jobs" value={String(stats.openJobs)} accent="saffron" delay="0ms" />
+        <StatCard
+          label="Active Assignments"
+          value={String(stats.activeAssignments)}
+          accent="emerald"
+          delay="100ms"
+        />
+        <StatCard
+          label="Total Earned"
+          value={`₹${stats.totalEarnedInr.toLocaleString("en-IN")}`}
+          accent="teal"
+          delay="200ms"
+        />
+        <StatCard label="Rating" value={`${stats.rating} ★`} accent="rose" delay="300ms" />
       </div>
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
-        <section className="ds-panel p-6">
+        <section className="ds-animate-in ds-lift ds-panel p-6" style={{ animationDelay: "400ms" }}>
           <div className="mb-6 flex items-center gap-2">
             <span className="flex h-8 w-8 items-center justify-center rounded bg-dashboard-surface-strong text-saffron">
               💼
@@ -57,7 +67,7 @@ export default function FreelancerPanel({
           </div>
           <div className="space-y-3">
             {jobs.map((job) => (
-              <article key={job.id} className="ds-card p-4">
+              <article key={job.id} className="ds-card ds-lift p-4">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div>
                     <h3 className="font-semibold text-dashboard-text">
@@ -160,7 +170,7 @@ export default function FreelancerPanel({
           </div>
         </section>
 
-        <section className="ds-panel p-6">
+        <section className="ds-animate-in ds-lift ds-panel p-6" style={{ animationDelay: "500ms" }}>
           <div className="mb-6 flex items-center gap-2">
             <span className="flex h-8 w-8 items-center justify-center rounded bg-dashboard-surface-strong text-teal">
               🤝
@@ -188,10 +198,12 @@ function StatCard({
   label,
   value,
   accent,
+  delay = "0ms",
 }: {
   label: string;
   value: string;
   accent: "teal" | "saffron" | "emerald" | "rose";
+  delay?: string;
 }) {
   const accentColors: Record<string, { bg: string; text: string }> = {
     teal: { bg: "bg-teal/10", text: "text-teal" },
@@ -202,7 +214,7 @@ function StatCard({
   const { bg, text } = accentColors[accent];
 
   return (
-    <div className="ds-stat-card p-5">
+    <div className="ds-animate-in ds-lift ds-stat-card p-5" style={{ animationDelay: delay }}>
       <p className="mb-1 ds-stat-label">{label}</p>
       <p className={`ds-stat-value ${text}`}>
         {value}
