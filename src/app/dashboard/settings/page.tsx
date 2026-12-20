@@ -65,6 +65,15 @@ export default function SettingsPage() {
   const [language, setLanguage] = useState("English (IN)");
   const [timezone, setTimezone] = useState("Asia/Kolkata");
 
+  // Profile Visibility
+  const [profileVisibility, setProfileVisibility] = useState<"public" | "private">("public");
+
+  // Email Digest
+  const [emailDigest, setEmailDigest] = useState<"daily" | "weekly" | "monthly">("weekly");
+
+  // Website Settings
+  const [websiteTheme, setWebsiteTheme] = useState<"light" | "dark" | "system">("system");
+
   return (
     <DashboardShell
       user={{
@@ -256,6 +265,110 @@ export default function SettingsPage() {
                 Enabled
               </button>
             </div>
+          </div>
+        </div>
+
+        {/* Profile Visibility */}
+        <div className="ds-card p-8">
+          <h2 className="mb-6 ds-section-head">Profile Visibility</h2>
+          <div className="space-y-4">
+            <div className="flex items-center justify-between p-4 rounded-lg border border-dashboard-border bg-dashboard-surface-strong">
+              <div>
+                <p className="font-medium text-dashboard-text">Profile visibility</p>
+                <p className="text-xs text-dashboard-text-dim">
+                  Who can view your public profile
+                </p>
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setProfileVisibility("public")}
+                  className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-all ${
+                    profileVisibility === "public"
+                      ? "bg-dashboard-accent/10 text-dashboard-accent border border-dashboard-accent/20"
+                      : "bg-dashboard-surface text-dashboard-text-dim border border-dashboard-border"
+                  }`}
+                >
+                  Public
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setProfileVisibility("private")}
+                  className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-all ${
+                    profileVisibility === "private"
+                      ? "bg-dashboard-accent/10 text-dashboard-accent border border-dashboard-accent/20"
+                      : "bg-dashboard-surface text-dashboard-text-dim border border-dashboard-border"
+                  }`}
+                >
+                  Private
+                </button>
+              </div>
+            </div>
+            <p className="text-xs text-dashboard-text-dim mt-2">
+              Profile visibility is saved for this session.
+            </p>
+          </div>
+        </div>
+
+        {/* Email Digest */}
+        <div className="ds-card p-8">
+          <h2 className="mb-6 ds-section-head">Email Digest</h2>
+          <div className="space-y-4">
+            <div>
+              <label className="block text-sm font-medium text-dashboard-text mb-2">
+                Digest frequency
+              </label>
+              <select
+                value={emailDigest}
+                onChange={(e) => setEmailDigest(e.target.value as "daily" | "weekly" | "monthly")}
+                className="w-full rounded-lg border border-dashboard-border bg-dashboard-surface-strong px-4 py-2 text-sm text-dashboard-text focus:border-dashboard-accent focus:outline-none"
+              >
+                <option value="daily">Daily</option>
+                <option value="weekly">Weekly</option>
+                <option value="monthly">Monthly</option>
+              </select>
+            </div>
+            <p className="text-xs text-dashboard-text-dim mt-2">
+              Email digest preference is saved for this session.
+            </p>
+          </div>
+        </div>
+
+        {/* Website Settings */}
+        <div className="ds-card p-8">
+          <h2 className="mb-6 ds-section-head">Website Settings</h2>
+          <div className="space-y-4">
+            <div>
+              <label className="block text-sm font-medium text-dashboard-text mb-2">
+                Website theme
+              </label>
+              <select
+                value={websiteTheme}
+                onChange={(e) => setWebsiteTheme(e.target.value as "light" | "dark" | "system")}
+                className="w-full rounded-lg border border-dashboard-border bg-dashboard-surface-strong px-4 py-2 text-sm text-dashboard-text focus:border-dashboard-accent focus:outline-none"
+              >
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+                <option value="system">System</option>
+              </select>
+            </div>
+            <div className="flex items-center justify-between p-4 rounded-lg border border-dashboard-border bg-dashboard-surface-strong">
+              <div>
+                <p className="font-medium text-dashboard-text">General site settings</p>
+                <p className="text-xs text-dashboard-text-dim">
+                  Configure site-wide preferences
+                </p>
+              </div>
+              <button
+                type="button"
+                className="rounded-lg px-3 py-1.5 text-sm font-medium bg-dashboard-accent/10 text-dashboard-accent border border-dashboard-accent/20"
+              >
+                Configure
+              </button>
+            </div>
+            <p className="text-xs text-dashboard-text-dim mt-2">
+              Website settings are saved for this session.
+            </p>
           </div>
         </div>
 

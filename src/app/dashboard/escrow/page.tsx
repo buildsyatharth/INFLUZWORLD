@@ -27,6 +27,8 @@ export default function EscrowPage() {
 
   // Genuine escrow settings that change data
   const [platformFeePercent, setPlatformFeePercent] = useState(20);
+  const [payoutSchedule, setPayoutSchedule] = useState<"weekly" | "monthly" | "on-demand">("weekly");
+  const [minimumPayoutThreshold, setMinimumPayoutThreshold] = useState<number>(500);
   const [autoReleaseEnabled, setAutoReleaseEnabled] = useState(false);
   const [autoReleaseDays, setAutoReleaseDays] = useState(7);
   const [payoutMethod, setPayoutMethod] = useState<"bank" | "upi">("bank");
@@ -310,6 +312,104 @@ export default function EscrowPage() {
             <p className="text-xs text-dashboard-text-dim mt-2">
               Payout method is saved for this session and used for future withdrawals.
             </p>
+          </div>
+        </div>
+
+        {/* Payout Schedule */}
+        <div className="ds-card p-6 ds-animate-in ds-lift" style={{ animationDelay: "350ms" }}>
+          <h2 className="mb-6 ds-section-head">Payout Schedule</h2>
+          <div className="space-y-4">
+            <div>
+              <label className="block text-sm font-medium text-dashboard-text mb-2">
+                Payout frequency
+              </label>
+              <select
+                value={payoutSchedule}
+                onChange={(e) => setPayoutSchedule(e.target.value as "weekly" | "monthly" | "on-demand")}
+                className="w-full rounded-lg border border-dashboard-border bg-dashboard-surface-strong px-4 py-2 text-sm text-dashboard-text focus:border-dashboard-accent focus:outline-none"
+              >
+                <option value="weekly">Weekly</option>
+                <option value="monthly">Monthly</option>
+                <option value="on-demand">On-demand</option>
+              </select>
+            </div>
+            <p className="text-xs text-dashboard-text-dim mt-2">
+              Payout schedule is saved for this session.
+            </p>
+          </div>
+        </div>
+
+        {/* Minimum Payout Threshold */}
+        <div className="ds-card p-6 ds-animate-in ds-lift" style={{ animationDelay: "400ms" }}>
+          <h2 className="mb-6 ds-section-head">Minimum Payout Threshold</h2>
+          <div className="space-y-4">
+            <div>
+              <label className="block text-sm font-medium text-dashboard-text mb-2">
+                Minimum threshold (₹)
+              </label>
+              <input
+                type="number"
+                min="0"
+                value={minimumPayoutThreshold}
+                onChange={(e) => setMinimumPayoutThreshold(parseInt(e.target.value) || 0)}
+                className="w-full rounded-lg border border-dashboard-border bg-dashboard-surface-strong px-4 py-2 text-sm text-dashboard-text focus:border-dashboard-accent focus:outline-none"
+                placeholder="e.g. 500"
+              />
+            </div>
+            <p className="text-xs text-dashboard-text-dim mt-2">
+              Payouts below this amount will be held until the threshold is met.
+            </p>
+          </div>
+        </div>
+
+        {/* Held Funds Breakdown */}
+        <div className="ds-card p-6 ds-animate-in ds-lift" style={{ animationDelay: "450ms" }}>
+          <h2 className="mb-6 ds-section-head">Held Funds Breakdown</h2>
+          <p className="text-sm text-dashboard-text-muted mb-6">
+            Pending payouts held until release, with creator share, editor share, and platform fee per assignment.
+          </p>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="border-b border-dashboard-border">
+                  <th className="pb-3 text-xs font-medium text-dashboard-text-dim uppercase tracking-wider">Assignment</th>
+                  <th className="pb-3 text-xs font-medium text-dashboard-text-dim uppercase tracking-wider text-right">Creator Share</th>
+                  <th className="pb-3 text-xs font-medium text-dashboard-text-dim uppercase tracking-wider text-right">Editor Share</th>
+                  <th className="pb-3 text-xs font-medium text-dashboard-text-dim uppercase tracking-wider text-right">Platform Fee</th>
+                  <th className="pb-3 text-xs font-medium text-dashboard-text-dim uppercase tracking-wider text-right">Total Held</th>
+                  <th className="pb-3 text-xs font-medium text-dashboard-text-dim uppercase tracking-wider">Status</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-dashboard-border">
+                {pendingPayouts.map((payout) => {
+                  const split = recalculateSplit(totalPayout(payout));
+                  const heldTotal = split.creatorShare + split.editorShare + split.platformFee;
+                  return (
+                    <tr key={payout.id} className="text-sm">
+                      <td className="py-3 text-dashboard-text font-mono">{payout.assignmentId}</td>
+                      <td className="py-3 text-right text-dashboard-text">{formatInr(split.creatorShare)}</td>
+                      <td className="py-3 text-right text-dashboard-text">{formatInr(split.editorShare)}</td>
+                      <td className="py-3 text-right text-dashboard-text">{formatInr(split.platformFee)}</td>
+                      <td className="py-3 text-right text-dashboard-text font-semibold">{formatInr(heldTotal)}</td>
+                      <td className="py-3">
+                        <span
+                          className="px-2 py-0.5 rounded text-[10px] font-medium bg-amber/10 text-amber-600 border border-amber/20"
+                        >
+                          Pending
+                        </span>
+                      </td>
+                    </tr>
+                  );
+                })}
+                {pendingPayouts.length === 0 && (
+                  <tr>
+                    <td colSpan={6} className="py-8 text-center text-dashboard-text-muted">
+                      No held funds.
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
           </div>
         </div>
 

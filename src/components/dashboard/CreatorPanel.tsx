@@ -121,7 +121,7 @@ export default function CreatorPanel({
   );
 }
 
-function StatCard({
+export function StatCard({
   label,
   value,
   accent,

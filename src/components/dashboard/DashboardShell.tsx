@@ -5,8 +5,11 @@ import { api } from "@/services/apiClient";
 import { useAuth } from "@/context/AuthContext";
 import Sidebar from "./Sidebar";
 import CursorGlow from "./CursorGlow";
-import CreatorPanel from "./CreatorPanel";
-import FreelancerPanel from "./FreelancerPanel";
+import EmptyState from "./EmptyState";
+import CreatorPanel, {
+  StatCard,
+} from "./CreatorPanel";
+import { AssignmentRow } from "./CreatorPanel";
 import BrandPanel from "./BrandPanel";
 import {
   dashboardTabsFor,
@@ -85,22 +88,55 @@ export default function DashboardShell({
         />
       ) : null}
 
-      {effectiveSection === "freelancer" ? (
-        <FreelancerPanel
-          name={user.name}
-          stats={stats}
-          jobs={data?.jobs ?? []}
-          assignments={data?.assignments ?? []}
-          isLoading={isLoading}
-        />
-      ) : null}
-
       {effectiveSection === "brand" ? (
         <BrandPanel
           stats={stats}
           campaigns={data?.campaigns ?? []}
           isLoading={isLoading}
         />
+      ) : null}
+
+      {/* Fallback: stats + assignments overview for roles without a dedicated panel (e.g. freelancer) */}
+      {effectiveSection !== "creator" && effectiveSection !== "brand" ? (
+        <div className="ds-card p-6 ds-animate-in ds-lift">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <p className="ds-eyebrow">Dashboard Overview</p>
+              <h1 className="ds-headline">Welcome back, {user.name}</h1>
+              <p className="ds-body">Here’s a snapshot of your account activity.</p>
+            </div>
+          </div>
+
+          <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <StatCard label="Open Jobs" value={String(stats.openJobs)} accent="saffron" delay="0ms" />
+            <StatCard
+              label="Active Assignments"
+              value={String(stats.activeAssignments)}
+              accent="emerald"
+              delay="100ms"
+            />
+            <StatCard
+              label="Total Earned"
+              value={`₹${stats.totalEarnedInr.toLocaleString("en-IN")}`}
+              accent="teal"
+              delay="200ms"
+            />
+            <StatCard label="Rating" value={`${stats.rating} ★`} accent="rose" delay="300ms" />
+          </div>
+
+          <div className="space-y-3">
+            {data?.assignments.length ? (
+              data.assignments.map((assignment) => (
+                <AssignmentRow key={assignment.id} assignment={assignment} />
+              ))
+            ) : (
+              <EmptyState
+                title="No assignments yet."
+                description="Accepted jobs will show up here."
+              />
+            )}
+          </div>
+        </div>
       ) : null}
     </div>
   );
