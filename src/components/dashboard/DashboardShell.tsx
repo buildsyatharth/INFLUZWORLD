@@ -27,6 +27,7 @@ export default function DashboardShell({
   const tabs = useMemo(() => dashboardTabsFor(role), [role]);
   const defaultSection = tabs[0]?.id ?? "brand";
   const [activeSection, setActiveSection] = useState<string>(defaultSection);
+  const [sectionTransition, setSectionTransition] = useState(true);
   const [data, setData] = useState<DashboardData | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -46,6 +47,12 @@ export default function DashboardShell({
       active = false;
     };
   }, []);
+
+  useEffect(() => {
+    setSectionTransition(false);
+    const timer = setTimeout(() => setSectionTransition(true), 300);
+    return () => clearTimeout(timer);
+  }, [activeSection]);
 
   const handleLogout = async () => {
     await logout();
@@ -102,7 +109,14 @@ export default function DashboardShell({
 
       <main className="flex-1 overflow-y-auto bg-dashboard-bg text-dashboard-text">
         <div className="mx-auto max-w-4xl px-6 py-8">
-          {mainContent}
+          <div
+            key={activeSection}
+            className={`transition-opacity duration-300 ease-in-out ${
+              sectionTransition ? "opacity-100" : "opacity-0"
+            }`}
+          >
+            {mainContent}
+          </div>
         </div>
       </main>
     </div>
