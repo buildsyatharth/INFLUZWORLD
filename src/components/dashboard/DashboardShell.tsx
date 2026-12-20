@@ -107,6 +107,9 @@ export default function DashboardShell({
         user={user}
       />
 
+      {/* Transition column: vertical divider between sidebar and main content */}
+      <div className="w-px bg-dashboard-border self-stretch" />
+
       <main className="flex-1 overflow-y-auto bg-dashboard-bg text-dashboard-text">
         <div className="mx-auto max-w-4xl px-6 py-8">
           <div

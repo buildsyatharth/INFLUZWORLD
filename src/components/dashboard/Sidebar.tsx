@@ -56,7 +56,7 @@ export default function Sidebar({
 
   return (
     <aside
-      className="fixed inset-y-0 left-0 z-50 w-64 border-r border-dashboard-border bg-dashboard-surface-strong"
+      className="fixed inset-y-0 left-0 z-50 w-64 bg-dashboard-surface-strong"
       aria-label="Dashboard navigation"
     >
       <div className="flex h-full flex-col">
