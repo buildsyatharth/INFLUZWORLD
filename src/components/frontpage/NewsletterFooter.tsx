@@ -1,9 +1,16 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { useCallback, useState } from "react";
+import {
+  REVEAL_EASE,
+  VIEWPORT_ONCE,
+  staggerContainer,
+  staggerItem,
+} from "./motion";
 
 export default function NewsletterFooter() {
+  const reducedMotion = useReducedMotion() ?? false;
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error" | "duplicate">("idle");
   const [email, setEmail] = useState("");
   const [submittedEmails, setSubmittedEmails] = useState<Set<string>>(() => {
@@ -59,13 +66,14 @@ export default function NewsletterFooter() {
           : "";
 
   return (
-    <motion.section
-      className="fw-newsletter-footer"
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0, transition: { duration: 0.6 } }}
-      viewport={{ once: true }}
-    >
-      <div className="fw-newsletter">
+    <section className="fw-newsletter-footer">
+      <motion.div
+        className="fw-newsletter"
+        initial={reducedMotion ? false : { opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={VIEWPORT_ONCE}
+        transition={{ duration: 0.6, ease: REVEAL_EASE }}
+      >
         <span className="fw-newsletter-eyebrow">Newsletter</span>
         <h2 className="fw-newsletter-title">New briefs every week.</h2>
         <p className="fw-newsletter-body">
@@ -96,43 +104,56 @@ export default function NewsletterFooter() {
             {statusText}
           </p>
         )}
-      </div>
+      </motion.div>
 
       <footer className="fw-footer">
-        <div className="fw-footer-wordmark" aria-hidden="true">
-                  Influzworld
-        </div>
+        <motion.div
+          className="fw-footer-wordmark"
+          aria-hidden="true"
+          initial={reducedMotion ? false : { opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={VIEWPORT_ONCE}
+          transition={{ duration: 0.6, ease: REVEAL_EASE }}
+        >
+          Influzworld
+        </motion.div>
 
-        <div className="fw-footer-grid">
-          <div className="fw-footer-col">
+        <motion.div
+          className="fw-footer-grid"
+          variants={reducedMotion ? undefined : staggerContainer}
+          initial={reducedMotion ? false : "hidden"}
+          whileInView="visible"
+          viewport={VIEWPORT_ONCE}
+        >
+          <motion.div className="fw-footer-col" variants={reducedMotion ? undefined : staggerItem}>
             <p className="fw-footer-col-heading" style={{ color: "var(--saffron)" }}>Platform</p>
             <a href="/" className="fw-footer-link">Browse</a>
             <a href="#creators" className="fw-footer-link">Create</a>
             <a href="/campaigns" className="fw-footer-link">Briefs</a>
             <a href="#creators" className="fw-footer-link">Talents</a>
-          </div>
-          <div className="fw-footer-col">
+          </motion.div>
+          <motion.div className="fw-footer-col" variants={reducedMotion ? undefined : staggerItem}>
             <p className="fw-footer-col-heading" style={{ color: "var(--rose)" }}>Company</p>
             <a href="#about" className="fw-footer-link">About</a>
             <a href="#journal" className="fw-footer-link">Journal</a>
             <a href="#" className="fw-footer-link" onClick={(e) => { e.preventDefault(); alert("Coming soon"); }}>Careers</a>
             <a href="#" className="fw-footer-link" onClick={(e) => { e.preventDefault(); alert("Coming soon"); }}>Press</a>
-          </div>
-          <div className="fw-footer-col">
+          </motion.div>
+          <motion.div className="fw-footer-col" variants={reducedMotion ? undefined : staggerItem}>
             <p className="fw-footer-col-heading" style={{ color: "var(--teal)" }}>Support</p>
             <a href="#" className="fw-footer-link" onClick={(e) => { e.preventDefault(); alert("Coming soon"); }}>Help center</a>
             <a href="#" className="fw-footer-link" onClick={(e) => { e.preventDefault(); alert("Coming soon"); }}>Contact us</a>
             <a href="#/terms" className="fw-footer-link">Terms of service</a>
             <a href="#/privacy" className="fw-footer-link">Privacy policy</a>
-          </div>
-          <div className="fw-footer-col">
+          </motion.div>
+          <motion.div className="fw-footer-col" variants={reducedMotion ? undefined : staggerItem}>
             <p className="fw-footer-col-heading" style={{ color: "var(--emerald)" }}>Legal</p>
             <a href="#" className="fw-footer-link" onClick={(e) => { e.preventDefault(); alert("Coming soon"); }}>Copyright</a>
             <a href="#" className="fw-footer-link" onClick={(e) => { e.preventDefault(); alert("Coming soon"); }}>Licensing</a>
             <a href="#" className="fw-footer-link" onClick={(e) => { e.preventDefault(); alert("Coming soon"); }}>Community guidelines</a>
             <a href="#" className="fw-footer-link" onClick={(e) => { e.preventDefault(); alert("Coming soon"); }}>Status</a>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
 
         <div className="fw-footer-bottom">
           <p className="fw-footer-copyright">
@@ -168,6 +189,6 @@ export default function NewsletterFooter() {
           </button>
         </div>
       </footer>
-    </motion.section>
+    </section>
   );
 }

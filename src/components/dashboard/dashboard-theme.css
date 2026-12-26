@@ -9,39 +9,39 @@
 
 /* --- Scope boundary: everything below applies only inside .dashboard-root --- */
 .dashboard-root {
-  /* Palette — from CSS variables in globals.css */
-  --dashboard-bg: var(--ink-indigo);
-  --dashboard-surface: #141414;
-  --dashboard-surface-strong: #0a1220;
-  --dashboard-cream: var(--cream);
-  --dashboard-text: var(--cream);
-  --dashboard-text-muted: rgba(247, 243, 236, 0.70);
-  --dashboard-text-dim: rgba(247, 243, 236, 0.45);
-  --dashboard-accent: var(--saffron);
-  --dashboard-accent-hover: var(--rose);
-  --dashboard-border: rgba(247, 243, 236, 0.12);
-  --dashboard-border-hover: rgba(247, 243, 236, 0.35);
+  /* Palette — synced to global dual-theme CSS variables */
+  --dashboard-bg: var(--iw-bg);
+  --dashboard-surface: var(--iw-surface);
+  --dashboard-surface-strong: var(--iw-surface-alt);
+  --dashboard-cream: var(--iw-text);
+  --dashboard-text: var(--iw-text);
+  --dashboard-text-muted: var(--iw-muted);
+  --dashboard-text-dim: var(--iw-muted);
+  --dashboard-accent: #082567;
+  --dashboard-accent-hover: #2EF2C9;
+  --dashboard-border: var(--iw-border);
+  --dashboard-border-hover: #082567;
 
   /* Role colors */
-  --dashboard-role-creator: var(--teal);
-  --dashboard-role-freelancer: var(--saffron);
-  --dashboard-role-brand: var(--rose);
+  --dashboard-role-creator: #2EF2C9;
+  --dashboard-role-freelancer: #082567;
+  --dashboard-role-brand: #F4F7FA;
 
   /* Ink backgrounds */
-  --dashboard-ink-indigo: var(--ink-indigo);
-  --dashboard-ink-teal: var(--ink-teal);
-  --dashboard-ink-plum: var(--ink-plum);
+  --dashboard-ink-indigo: #0E1117;
+  --dashboard-ink-teal: #0E1117;
+  --dashboard-ink-plum: #161B22;
 
   /* Typography */
   --dashboard-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --dashboard-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
   /* Glow palette (RGB triplets for composable opacity) */
-  --dashboard-glow-saffron: 242 163 58;
-  --dashboard-glow-rose: 194 65 122;
-  --dashboard-glow-teal: 31 138 138;
-  --dashboard-glow-indigo: 59 75 168;
-  --dashboard-glow-emerald: 46 158 107;
+  --dashboard-glow-saffron: 8 37 103;
+  --dashboard-glow-rose: 46 242 201;
+  --dashboard-glow-teal: 46 242 201;
+  --dashboard-glow-indigo: 8 37 103;
+  --dashboard-glow-emerald: 46 242 201;
 
   /* Effect depths */
   --dashboard-glow-soft: 16px;
@@ -121,16 +121,18 @@
   }
 }
 
-/* Inherit root text color so Tailwind utilities don't fight us */
-.dashboard-root,
-.dashboard-root h1,
-.dashboard-root h2,
-.dashboard-root h3,
-.dashboard-root h4,
-.dashboard-root p,
-.dashboard-root a,
-.dashboard-root span,
-.dashboard-root div {
+/* Low-specificity fallback so Tailwind text utilities always win */
+:where(
+  .dashboard-root,
+  .dashboard-root h1,
+  .dashboard-root h2,
+  .dashboard-root h3,
+  .dashboard-root h4,
+  .dashboard-root p,
+  .dashboard-root a,
+  .dashboard-root span,
+  .dashboard-root div
+) {
   color: var(--dashboard-text);
 }
 
@@ -211,22 +213,24 @@
   min-height: 44px;
   padding: 0 24px;
   border-radius: 9999px;
-  background: var(--dashboard-cream);
-  color: #0b0b0b;
+  background: #082567;
+  color: #F4F7FA;
   font-family: var(--dashboard-sans);
   font-size: 0.875rem;
-  font-weight: 500;
-  letter-spacing: 0.2em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   text-decoration: none;
-  border: none;
+  border: 2px solid #2EF2C9;
+  box-shadow: 4px 4px 0px #2EF2C9;
   cursor: pointer;
-  transition: background-color 200ms ease, color 200ms ease, box-shadow 200ms ease;
+  transition: background-color 180ms ease, color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
 }
 
 .dashboard-root .ds-btn-primary:hover {
-  background: #b08968;
-  box-shadow: 0 0 24px rgba(247, 243, 236, 0.45), 0 0 56px rgba(247, 243, 236, 0.22);
+  background: #0D348C;
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0px #2EF2C9;
 }
 
 .dashboard-root .ds-btn-ghost {
@@ -248,20 +252,21 @@
 }
 
 .dashboard-root .ds-btn-ghost:hover {
-  border-color: var(--dashboard-accent);
-  color: var(--dashboard-accent);
-  box-shadow: 0 0 20px rgba(242, 163, 58, 0.3);
+  border-color: #2EF2C9;
+  color: #2EF2C9;
+  box-shadow: 3px 3px 0px #082567;
 }
 
 .dashboard-root .ds-btn-ghost--rose {
-  border-color: rgba(194, 65, 122, 0.4);
-  color: var(--rose);
+  border-color: #2D3748;
+  color: #2EF2C9;
 }
 
 .dashboard-root .ds-btn-ghost--rose:hover {
-  border-color: var(--rose);
-  color: var(--rose);
-  box-shadow: 0 0 20px rgba(194, 65, 122, 0.35);
+  border-color: #2EF2C9;
+  color: #0E1117;
+  background: #2EF2C9;
+  box-shadow: 3px 3px 0px #082567;
 }
 
 /* --- Glow button variants --- */
@@ -273,22 +278,23 @@
   min-height: 44px;
   padding: 0 24px;
   border-radius: 9999px;
-  background: var(--dashboard-accent);
-  color: #0b0b0b;
+  background: #2EF2C9;
+  color: #0E1117;
   font-family: var(--dashboard-sans);
   font-size: 0.875rem;
-  font-weight: 500;
-  letter-spacing: 0.2em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   text-decoration: none;
-  border: none;
+  border: 2px solid #0E1117;
+  box-shadow: 4px 4px 0px #082567;
   cursor: pointer;
-  transition: transform 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
+  transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
 }
 
 .dashboard-root .ds-btn-glow:hover {
-  transform: scale(1.05);
-  box-shadow: 0 0 24px rgb(var(--dashboard-glow-saffron) / 0.5);
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0px #082567;
 }
 
 .dashboard-root .ds-btn-ghost-glow {
@@ -320,38 +326,34 @@
 .dashboard-root .ds-card {
   position: relative;
   isolation: isolate;
-  border: 1px solid var(--dashboard-border);
+  border: 2px solid #2D3748;
   border-radius: 16px;
-  background: linear-gradient(
-    145deg,
-    rgb(var(--dashboard-glow-indigo) / 0.08),
-    rgb(10 12 30 / 0.72)
-  );
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 8px 24px rgb(0 0 0 / 0.25);
-  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 280ms ease, box-shadow 280ms ease;
+  background: #161B22;
+  box-shadow: 4px 4px 0px #2D3748;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms ease, box-shadow 240ms ease;
 }
 
 .dashboard-root .ds-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(242, 163, 58, 0.55);
-  box-shadow: 0 20px 55px rgb(0 0 0 / 0.35), 0 0 30px rgb(var(--dashboard-glow-saffron) / 0.25);
+  transform: translateY(-2px);
+  border-color: #2EF2C9;
+  box-shadow: 4px 4px 0px #082567;
 }
 
 /* --- Stat cards --- */
 .dashboard-root .ds-stat-card {
   position: relative;
   isolation: isolate;
-  border: 1px solid var(--dashboard-border);
+  border: 2px solid #2D3748;
   border-radius: 16px;
-  background: var(--dashboard-surface);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04);
-  transition: border-color 280ms ease, box-shadow 280ms ease;
+  background: #161B22;
+  box-shadow: 4px 4px 0px #2D3748;
+  transition: border-color 240ms ease, box-shadow 240ms ease;
 }
 
 .dashboard-root .ds-stat-card:hover {
-  border-color: rgba(242, 163, 58, 0.55);
-  box-shadow: 0 0 30px rgb(var(--dashboard-glow-saffron) / 0.20);
+  border-color: #082567;
+  box-shadow: 4px 4px 0px #2EF2C9;
 }
 
 .dashboard-root .ds-stat-label {
@@ -412,10 +414,9 @@
 }
 
 .dashboard-root .ds-lift:hover {
-  transform: translateY(-4px);
-  border-color: rgba(242, 163, 58, 0.55);
-  box-shadow: 0 20px 55px rgb(0 0 0 / 0.35),
-    0 0 30px rgb(var(--dashboard-glow-saffron) / 0.25);
+  transform: translateY(-2px);
+  border-color: #2EF2C9;
+  box-shadow: 4px 4px 0px #082567;
 }
 
 /* --- Sidebar nav glow + active pulse --- */
@@ -427,20 +428,20 @@
 
 .dashboard-root .ds-nav-item:hover {
   transform: translateX(4px);
-  box-shadow: 0 0 20px rgb(var(--dashboard-glow-saffron) / 0.35);
+  box-shadow: 3px 3px 0px #082567;
 }
 
 .dashboard-root .ds-nav-item--active {
-  box-shadow: 0 0 20px rgba(242, 163, 58, 0.25);
+  box-shadow: 3px 3px 0px #2EF2C9;
   animation: dsNavPulse var(--ds-pulse-duration, 3s) ease-in-out infinite;
 }
 
 @keyframes dsNavPulse {
   0%, 100% {
-    box-shadow: 0 0 20px rgba(242, 163, 58, 0.25);
+    box-shadow: 3px 3px 0px #2EF2C9;
   }
   50% {
-    box-shadow: 0 0 30px rgba(242, 163, 58, 0.45);
+    box-shadow: 3px 3px 0px #082567;
   }
 }
 
@@ -547,7 +548,7 @@
 
 /* --- Utility: gradient text --- */
 .dashboard-root .ds-gradient-text {
-  background: linear-gradient(to right, var(--saffron), var(--rose));
+  background: linear-gradient(to right, #082567, #2EF2C9);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;

@@ -1,32 +1,31 @@
 export const instant = false;
 
-import SiteHeader from "@/components/home/SiteHeader";
-import FrontpageHero from "@/components/frontpage/Hero";
-import DiscoverMore from "@/components/frontpage/DiscoverMore";
-import HowItWorks from "@/components/frontpage/HowItWorks";
-import CreatorsEditors from "@/components/frontpage/CreatorsEditors";
-import Brands from "@/components/frontpage/Brands";
-import About from "@/components/frontpage/About";
-import Journal from "@/components/frontpage/Journal";
-import ClosingCTA from "@/components/frontpage/ClosingCTA";
-import NewsletterFooter from "@/components/frontpage/NewsletterFooter";
-
-import "@/components/home/theme.css";
-import "@/components/frontpage/aesthetics.css";
+import LandingNav from "@/components/landing/LandingNav";
+import Hero from "@/components/landing/Hero";
+import MarqueeBand from "@/components/landing/MarqueeBand";
+import TheMath from "@/components/landing/TheMath";
+import MarketplaceGrid from "@/components/landing/MarketplaceGrid";
+import DemoProfilesSection from "@/components/landing/DemoProfilesSection";
+import HowItWorks from "@/components/landing/HowItWorks";
+import TeamSection from "@/components/landing/TeamSection";
+import FaqSection from "@/components/landing/FaqSection";
+import LandingFooter from "@/components/landing/LandingFooter";
 
 export default function LandingPage() {
   return (
-    <div className="home-root">
-      <SiteHeader />
-      <FrontpageHero />
-      <DiscoverMore />
-      <HowItWorks />
-      <CreatorsEditors />
-      <Brands />
-      <About />
-      <Journal />
-      <ClosingCTA />
-      <NewsletterFooter />
+    <div className="min-h-screen overflow-x-clip bg-[var(--iw-bg)] text-[var(--iw-text)]">
+      <LandingNav />
+      <main>
+        <Hero />
+        <MarqueeBand />
+        <TheMath />
+        <MarketplaceGrid />
+        <DemoProfilesSection />
+        <HowItWorks />
+        <TeamSection />
+        <FaqSection />
+      </main>
+      <LandingFooter />
     </div>
   );
 }

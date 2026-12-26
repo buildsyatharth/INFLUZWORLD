@@ -1,6 +1,8 @@
 "use client";
 
+import { useRef } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import { gsap, useGSAP } from "@/lib/gsap";
 
 const STEP_COLORS: Record<string, string> = {
   "1": "var(--saffron)",
@@ -58,18 +60,33 @@ const STEPS = [
 
 export default function HowItWorks() {
   const reducedMotion = useReducedMotion() ?? false;
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useGSAP(
+    () => {
+      if (reducedMotion) return;
+      gsap.from(".gsap-how-heading", {
+        y: 36,
+        opacity: 0,
+        duration: 0.75,
+        ease: "power3.out",
+        clearProps: "transform",
+        scrollTrigger: {
+          trigger: ".gsap-how-heading",
+          start: "top 80%",
+          toggleActions: "play none none reverse",
+        },
+      });
+    },
+    { scope: sectionRef, dependencies: [reducedMotion] }
+  );
 
   return (
-    <section id="how-it-works" className="fw-how-it-works">
-      <motion.div
-        className="fw-section-head"
-        initial={reducedMotion ? false : { opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0, transition: { duration: 0.6 } }}
-        viewport={{ once: true }}
-      >
+    <section ref={sectionRef} id="how-it-works" className="fw-how-it-works">
+      <div className="fw-section-head gsap-how-heading">
         <span className="fw-eyebrow">How it works</span>
         <h2 className="fw-section-title">Four steps, four days at most</h2>
-      </motion.div>
+      </div>
 
       <div className="fw-how-steps">
         <ol className="fw-how-step-list">
@@ -86,7 +103,11 @@ export default function HowItWorks() {
                 whileInView={{
                   opacity: 1,
                   x: 0,
-                  transition: { duration: reducedMotion ? 0 : 0.6, ease: "easeOut" },
+                  transition: {
+                    duration: reducedMotion ? 0 : 0.6,
+                    delay: reducedMotion ? 0 : i * 0.06,
+                    ease: [0.22, 1, 0.36, 1],
+                  },
                 }}
                 viewport={{ once: false, amount: 0.3 }}
               >

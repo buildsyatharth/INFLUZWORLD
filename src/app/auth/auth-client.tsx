@@ -2,12 +2,36 @@
 
 import { useState, useEffect, useRef, useSyncExternalStore } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { Clock, ShieldCheck, Layers, Eye, EyeOff } from "lucide-react";
 import { SmartImage } from "@/components/shared/SmartImage";
 import { useAuth } from "@/context/AuthContext";
+import ThemeToggle from "@/components/ui/ThemeToggle";
 
 import "./auth-aesthetics.css";
+
+const VALUE_PILLARS = [
+  {
+    title: "48-Hour Video Edit SLA",
+    description: "Guaranteed turnaround strictly for managed video editors.",
+    iconClass: "bg-[#2EF2C9] text-[#0E1117] border-[#0E1117]",
+    Icon: Clock,
+  },
+  {
+    title: "Protected Escrow",
+    description: "Milestone-protected payouts for every deal.",
+    iconClass: "bg-[#082567] text-[#F4F7FA] border-[#2D3748]",
+    Icon: ShieldCheck,
+  },
+  {
+    title: "All Freelance Categories",
+    description: "Creators, freelancers & brands connecting directly.",
+    iconClass: "bg-[#0E1117] text-[#2EF2C9] border-[#2EF2C9]",
+    Icon: Layers,
+  },
+] as const;
 
 const FILM_GRAIN = `url("data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noise%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.7%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noise)%22 opacity=%220.5%22/%3E%3C/svg%3E")`;
 
@@ -45,27 +69,27 @@ type RoleTheme = {
 const ROLE_THEMES: Record<SignupRole, RoleTheme> = {
   creator: {
     label: "Creator",
-    accentColor: "#E0679B",
-    borderColor: "#E0679B",
-    tintBg: "rgba(194,65,122,0.15)",
+    accentColor: "#2EF2C9",
+    borderColor: "#2EF2C9",
+    tintBg: "#2EF2C9",
     gradient:
-      "radial-gradient(circle at 18% 78%, rgba(224,63,140,0.58) 0%, rgba(190,42,120,0.32) 30%, transparent 68%), radial-gradient(circle at 84% 12%, rgba(157,42,112,0.28) 0%, transparent 56%)",
+      "radial-gradient(circle at 18% 78%, rgba(46,242,201,0.14) 0%, transparent 58%), radial-gradient(circle at 86% 14%, rgba(8,37,103,0.14) 0%, transparent 56%)",
   },
   freelancer: {
     label: "Freelancer",
-    accentColor: "#6C7BF2",
-    borderColor: "#6C7BF2",
-    tintBg: "rgba(76,94,214,0.20)",
+    accentColor: "#2EF2C9",
+    borderColor: "#2EF2C9",
+    tintBg: "#2EF2C9",
     gradient:
-      "radial-gradient(circle at 18% 78%, rgba(76,94,214,0.62) 0%, rgba(52,62,170,0.38) 32%, transparent 70%), radial-gradient(circle at 84% 12%, rgba(63,81,201,0.30) 0%, transparent 58%)",
+      "radial-gradient(circle at 18% 78%, rgba(46,242,201,0.18) 0%, transparent 58%), radial-gradient(circle at 86% 14%, rgba(8,37,103,0.12) 0%, transparent 56%)",
   },
   brand: {
     label: "Brand",
-    accentColor: "#F2A33A",
-    borderColor: "#F2A33A",
-    tintBg: "rgba(242,163,58,0.15)",
+    accentColor: "#082567",
+    borderColor: "#082567",
+    tintBg: "#082567",
     gradient:
-      "radial-gradient(circle at 18% 78%, rgba(242,163,58,0.56) 0%, rgba(214,111,42,0.34) 30%, transparent 68%), radial-gradient(circle at 84% 12%, rgba(242,163,58,0.26) 0%, transparent 56%)",
+      "radial-gradient(circle at 18% 78%, rgba(8,37,103,0.18) 0%, transparent 58%), radial-gradient(circle at 86% 14%, rgba(46,242,201,0.12) 0%, transparent 56%)",
   },
 };
 
@@ -199,78 +223,118 @@ export default function AuthPage() {
 
   return (
     <div
-      className="auth-cinematic relative min-h-svh overflow-hidden"
+      className="auth-cinematic relative min-h-svh overflow-x-clip bg-[var(--iw-bg)] text-[var(--iw-text)]"
     >
       {/* Background layers (shared across both halves — no vertical seam) */}
-      <div
-        className="absolute left-0 top-0 h-[100svh] w-[65vw] pointer-events-none opacity-55"
-        style={{
-          maskImage: "linear-gradient(to right, black 40%, transparent 100%)",
-          WebkitMaskImage: "linear-gradient(to right, black 40%, transparent 100%)",
-        }}
-      >
-        <SmartImage src="/images/hero-mountains.jpg" className="object-cover w-full h-full" />
-      </div>
-      <div
-        className="absolute inset-0 pointer-events-none opacity-70"
-        style={{
-          background:
-            "radial-gradient(circle at 72% 44%, rgba(31,138,138,0.22), transparent 30%), radial-gradient(circle at 56% 58%, rgba(59,75,168,0.26), transparent 38%)",
-        }}
-        aria-hidden="true"
-      />
-      {SIGNUP_ROLES.map((accentRole) => (
-        <motion.div
-          key={accentRole}
-          data-testid={`auth-role-accent-${accentRole}`}
-          aria-hidden="true"
-          className="absolute inset-0 pointer-events-none"
-          style={{ background: ROLE_THEMES[accentRole].gradient }}
-          initial={false}
-          animate={{ opacity: mode === "signup" && role === accentRole ? 1 : 0 }}
-          transition={
-            reducedMotion
-              ? { duration: 0 }
-              : { duration: 0.8, ease: "easeInOut" }
-          }
+      <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+        <div
+          className="absolute inset-0 pointer-events-none opacity-80"
+          style={{
+            background:
+              "radial-gradient(circle at 16% 18%, rgba(8,37,103,0.14), transparent 38%), radial-gradient(circle at 82% 84%, rgba(46,242,201,0.10), transparent 40%)",
+          }}
         />
-      ))}
-      <div className="absolute inset-0 pointer-events-none opacity-10" style={{ backgroundImage: FILM_GRAIN }} />
+        {SIGNUP_ROLES.map((accentRole) => (
+          <motion.div
+            key={accentRole}
+            data-testid={`auth-role-accent-${accentRole}`}
+            className="absolute inset-0 pointer-events-none"
+            style={{ background: ROLE_THEMES[accentRole].gradient }}
+            initial={false}
+            animate={{ opacity: mode === "signup" && role === accentRole ? 1 : 0 }}
+            transition={
+              reducedMotion
+                ? { duration: 0 }
+                : { duration: 0.6, ease: "easeInOut" }
+            }
+          />
+        ))}
+        <div className="absolute inset-0 pointer-events-none opacity-[0.03]" style={{ backgroundImage: FILM_GRAIN }} />
+        <div className="sr-only">
+          <SmartImage src="/images/hero-mountains.jpg" className="object-cover w-full h-full" />
+        </div>
+      </div>
 
       {/* Desktop: two equal transparent columns */}
       <div className="hidden lg:grid lg:grid-cols-2 min-h-svh w-full">
         {/* Left column: content placed directly on the background */}
-        <div className="relative z-10 p-10 xl:p-14 flex flex-col justify-between">
-          <div>
-            <Link href="/" className="no-underline block">
-              <h2 className="font-serif uppercase tracking-[0.28em] pl-[calc(0.28em)] text-cream text-[clamp(1.3rem,1.8vw,1.9rem)] leading-none">
-                INFLUZWORLD
-              </h2>
-            </Link>
-            <p className="mt-[8px] font-serif italic text-[17px] text-cream/85 leading-none">
-              Where talent meets brands
-            </p>
+        <div className="relative z-10 p-10 xl:p-14 flex flex-col justify-between gap-8">
+          <div className="flex items-start justify-between gap-4">
+            <div>
+              <Link href="/" className="group inline-flex items-center gap-3 no-underline">
+                <Image
+                  src="/logo.png"
+                  alt="InfluZWorld logo"
+                  width={40}
+                  height={40}
+                  priority
+                  className="h-10 w-10 rounded-xl border border-[var(--iw-border)] bg-black p-1 object-contain transition-transform duration-200 group-hover:scale-105"
+                />
+                <h2 className="text-2xl font-bold tracking-[-0.03em] text-[var(--iw-text)] leading-none">
+                  INFLUZWORLD
+                </h2>
+              </Link>
+              <p className="mt-3 font-serif italic text-[19px] text-[var(--iw-muted)] leading-none">
+                Creators × Freelancers × Brands
+              </p>
+            </div>
+            <ThemeToggle />
           </div>
-          <div className="space-y-[14px]">
+          <div
+            className="my-auto max-w-[440px] space-y-4"
+            data-testid="auth-value-pillars"
+          >
+            {VALUE_PILLARS.map(({ title, description, iconClass, Icon }, idx) => (
+              <motion.div
+                key={title}
+                initial={reducedMotion ? false : { opacity: 1, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={
+                  reducedMotion
+                    ? { duration: 0 }
+                    : {
+                        duration: 0.45,
+                        delay: 0.1 + idx * 0.07,
+                        ease: [0.22, 1, 0.36, 1],
+                      }
+                }
+                className="group flex items-start gap-4 rounded-[22px] border-2 border-[var(--iw-border)] bg-[var(--iw-surface)] px-5 py-4 shadow-[4px_4px_0px_var(--iw-shadow-neutral)] transition-all hover:-translate-y-0.5 hover:border-[#2EF2C9] hover:shadow-[4px_4px_0px_#082567]"
+              >
+                <div
+                  className={`mt-0.5 flex h-11 w-11 shrink-0 -rotate-6 items-center justify-center rounded-xl border-2 shadow-[3px_3px_0px_#082567] transition-transform duration-200 group-hover:rotate-0 ${iconClass}`}
+                >
+                  <Icon
+                    className="h-5 w-5"
+                    strokeWidth={2.2}
+                    aria-hidden="true"
+                  />
+                </div>
+                <div className="min-w-0">
+                  <h3 className="text-[16px] font-bold leading-tight text-[var(--iw-text)]">
+                    {title}
+                  </h3>
+                  <p className="mt-1 text-[13.5px] leading-snug text-[var(--iw-muted)]">
+                    {description}
+                  </p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+          <div className="space-y-[12px]">
             {[
-              { text: "48-hour managed edits", color: "#F2A33A", delay: 400 },
-              { text: "Escrow-backed payouts", color: "#1F8A8A", delay: 500 },
-              { text: "GST/TDS-compliant invoicing", color: "#C2417A", delay: 600 },
-            ].map((item, i) => (
+              { text: "48-hour managed edits", color: "#2EF2C9", delay: 200 },
+              { text: "Escrow-backed payouts", color: "#082567", delay: 280 },
+              { text: "GST/TDS-compliant invoicing", color: "#2EF2C9", delay: 360 },
+            ].map((item) => (
               <div
                 key={item.text}
                 className="flex items-center gap-3 shrink-0"
-                style={{
-                  animation: "slide-up 400ms ease-out forwards",
-                  animationDelay: `${item.delay}ms`,
-                  opacity: 0,
-                }}
               >
                 <span
-                  className="auth-feature-dot w-[10px] h-[10px] rounded-full"
-                  style={{ backgroundColor: item.color, color: item.color }}
+                  className="auth-feature-dot w-3 h-3 rounded-full"
+                  style={{ backgroundColor: item.color }}
                 />
-                <span className="text-[17px] text-cream leading-none">
+                <span className="text-[15px] font-semibold text-[var(--iw-text)] leading-none">
                   {item.text}
                 </span>
               </div>
@@ -278,8 +342,8 @@ export default function AuthPage() {
           </div>
         </div>
 
-        {/* Right column: content-sized card aligned to the top */}
-        <div className="relative z-10 flex flex-col items-center pt-[10vh] px-6 lg:px-12">
+        {/* Right column: content-sized card aligned with comfortable top/bottom clearance */}
+        <div className="relative z-10 flex flex-col items-center justify-center py-10 lg:py-12 px-6 lg:px-12">
           <AuthCard
             mode={mode}
             role={role}
@@ -307,17 +371,28 @@ export default function AuthPage() {
 
       {/* Mobile & tablet: single column, wordmark + tagline centered at top */}
       <div className="lg:hidden min-h-svh flex flex-col">
-        <div className="relative z-10 px-6 pt-10 pb-12 text-center">
-          <Link href="/" className="no-underline inline-block">
-            <h2 className="font-serif uppercase tracking-[0.28em] pl-[calc(0.28em)] text-cream text-[clamp(1.3rem,1.8vw,1.9rem)] leading-none">
-              INFLUZWORLD
-            </h2>
-          </Link>
-          <p className="mt-[8px] font-serif italic text-[17px] text-cream/85 leading-none">
-            Where talent meets brands
+        <div className="relative z-10 px-6 pt-8 pb-6 text-center">
+          <div className="inline-flex items-center gap-3">
+            <Link href="/" className="group no-underline inline-flex items-center gap-2.5">
+              <Image
+                src="/logo.png"
+                alt="InfluZWorld logo"
+                width={36}
+                height={36}
+                priority
+                className="h-9 w-9 rounded-xl border border-[var(--iw-border)] bg-black p-1 object-contain"
+              />
+              <h2 className="text-xl font-bold tracking-[-0.03em] text-[var(--iw-text)] leading-none">
+                INFLUZWORLD
+              </h2>
+            </Link>
+            <ThemeToggle />
+          </div>
+          <p className="mt-2 font-serif italic text-[17px] text-[var(--iw-muted)] leading-none">
+            Creators × Freelancers × Brands
           </p>
         </div>
-        <div className="flex-1 px-6 pt-[6vh]">
+        <div className="relative z-10 flex-1 flex justify-center px-6 pt-4 pb-12">
           <AuthCard
             mode={mode}
             role={role}
@@ -421,36 +496,36 @@ function AuthCard({
         : "var(--glow-saffron)";
   return (
     <div
-      className="auth-glow-card max-w-[480px] w-full rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md p-8 md:p-10"
+      className="auth-glow-card max-w-[480px] w-full rounded-[28px] border-2 border-[var(--iw-border)] bg-[var(--iw-surface)] p-8 md:p-10"
       style={{ "--role-glow": roleGlow } as React.CSSProperties}
       data-testid="auth-glow-card"
     >
       <div className="auth-form-aura" aria-hidden="true" />
       <motion.div
         layout={!reducedMotion}
-        initial={{ opacity: 0, y: 15 }}
+        initial={{ opacity: 1, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, ease: "easeOut" }}
+        transition={{ duration: 0.45, ease: "easeOut" }}
         className="space-y-6"
       >
         <div
-          className={`auth-form-panel transition-all duration-250 ease-out ${
+          className={`auth-form-panel transition-all duration-200 ease-out ${
             exit ? "opacity-0 translate-y-2" : "opacity-100 translate-y-0"
-          } ${enter ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"}`}
+          }`}
         >
-          <h1 className="font-serif text-[clamp(1.6rem,2.3vw,2.25rem)] font-light italic tracking-wide text-cream leading-none">
+          <h1 className="text-[clamp(1.7rem,2.4vw,2.2rem)] font-bold tracking-[-0.03em] text-[var(--iw-text)] leading-tight">
             Welcome to{" "}
-            <span className="bg-gradient-to-r from-[#F2A33A] to-[#C2417A] bg-clip-text text-transparent">
-              Influzworld
+            <span className="font-serif font-medium italic text-[var(--iw-accent-text)]">
+              InfluZWorld
             </span>
           </h1>
-          <p className="mt-2 mb-7 text-[15px] font-sans text-cream/60">{subtitle}</p>
+          <p className="mt-2 mb-7 text-[15px] font-sans text-[var(--iw-muted)]">{subtitle}</p>
 
           {/* Tabs: segmented control */}
           <div
             role="tablist"
             aria-label="Account action"
-            className="relative grid grid-cols-2 rounded-xl border border-white/10 bg-white/5 p-1 mb-7"
+            className="relative grid grid-cols-2 rounded-full border-2 border-[var(--iw-border)] bg-[var(--iw-surface-alt)] p-1 mb-7"
           >
             <button
               ref={loginTabRef}
@@ -464,8 +539,8 @@ function AuthCard({
                   signupTabRef.current?.focus();
                 }
               }}
-              className={`relative z-10 h-11 rounded-lg text-[15px] font-medium text-center transition-colors ${
-                mode === "login" ? "text-[#0b0b0b]" : "text-cream/75"
+              className={`relative z-10 h-10 rounded-full text-[14px] font-bold text-center transition-colors ${
+                mode === "login" ? "text-[#F4F7FA]" : "text-[#9CA3AF]"
               }`}
             >
               Log in
@@ -482,14 +557,14 @@ function AuthCard({
                   loginTabRef.current?.focus();
                 }
               }}
-              className={`relative z-10 h-11 rounded-lg text-[15px] font-medium text-center transition-colors ${
-                mode === "signup" ? "text-[#0b0b0b]" : "text-cream/75"
+              className={`relative z-10 h-10 rounded-full text-[14px] font-bold text-center transition-colors ${
+                mode === "signup" ? "text-[#F4F7FA]" : "text-[#9CA3AF]"
               }`}
             >
               Create account
             </button>
             <div
-              className={`absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-lg bg-[#F2A33A] transition-transform duration-250 ease-out ${
+              className={`absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-full bg-[#082567] transition-transform duration-200 ease-out ${
                 mode === "login" ? "translate-x-0" : "translate-x-full"
               }`}
               aria-hidden="true"
@@ -521,14 +596,14 @@ function AuthCard({
 
         {/* Integrated Back to home: divider + "or" + ghost pill */}
         <div className="relative mt-4">
-          <div className="border-t border-white/12" />
-          <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-white/5 px-1.5 text-[12px] font-sans text-cream/70">
+          <div className="border-t-2 border-dashed border-[var(--iw-dashed)]" />
+          <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-[var(--iw-surface)] px-2 text-[12px] font-semibold font-sans text-[var(--iw-muted)]">
             or
           </span>
         </div>
         <Link
           href="/"
-          className="block w-full h-11 rounded-full border border-white/20 px-4 text-[15px] font-sans text-cream/90 transition-colors hover:bg-white/10 hover:border-white/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/30 flex items-center justify-center gap-2"
+          className="w-full h-11 rounded-full border-2 border-[var(--iw-border)] bg-[var(--iw-surface-alt)] px-4 text-[14px] font-bold text-[var(--iw-text)] shadow-[3px_3px_0px_var(--iw-shadow-neutral)] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:border-[#2EF2C9] hover:text-[var(--iw-accent-text)] hover:shadow-[4px_4px_0px_#082567] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2EF2C9] flex items-center justify-center gap-2"
         >
           <svg
             width="18"
@@ -571,41 +646,57 @@ function LoginForm({
   onDemo: (kind: "creator" | "freelancer") => void;
   demoLoading: "creator" | "freelancer" | null;
 }) {
+  const [showPassword, setShowPassword] = useState(false);
+
   return (
     <form onSubmit={onSubmit} className="space-y-[16px] text-left">
       <div className="space-y-[6px]">
-        <label className="text-[13px] font-sans text-cream/70 leading-none">
+        <label className="text-[13px] font-semibold font-sans text-[#0F172A] dark:text-[#F4F7FA] leading-none">
           Email Address
         </label>
         <input
           type="email"
-          className="w-full h-12 rounded-xl px-4 border border-white/14 bg-white/6 text-cream text-[16px] placeholder-cream/50 focus:outline-none focus:border-[#F2A33A] focus:ring-2 focus:ring-[#F2A33A]/40 transition-all duration-150"
+          className="w-full h-12 rounded-xl px-4 border border-[#CBD5E1] bg-white text-[#0F172A] text-[15px] placeholder:text-slate-400 focus:outline-none focus:border-[#082567] focus:ring-2 focus:ring-[#082567]/15 dark:border-[#2C303A] dark:bg-[#1A1D24] dark:text-white dark:placeholder:text-slate-400 dark:focus:border-[#082567] dark:focus:ring-2 dark:focus:ring-[#082567]/30 transition-all duration-150"
           placeholder="you@example.com"
           value={formData.email}
           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
         />
       </div>
       <div className="space-y-[6px]">
-        <label className="text-[13px] font-sans text-cream/70 leading-none">
+        <label className="text-[13px] font-semibold font-sans text-[#0F172A] dark:text-[#F4F7FA] leading-none">
           Password
         </label>
-        <input
-          type="password"
-          className="w-full h-12 rounded-xl px-4 border border-white/14 bg-white/6 text-cream text-[16px] placeholder-cream/50 focus:outline-none focus:border-[#F2A33A] focus:ring-2 focus:ring-[#F2A33A]/40 transition-all duration-150"
-          placeholder="••••••••"
-          value={formData.password}
-          onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-        />
+        <div className="relative">
+          <input
+            type={showPassword ? "text" : "password"}
+            className="w-full h-12 rounded-xl pl-4 pr-11 border border-[#CBD5E1] bg-white text-[#0F172A] text-[15px] placeholder:text-slate-400 focus:outline-none focus:border-[#082567] focus:ring-2 focus:ring-[#082567]/15 dark:border-[#2C303A] dark:bg-[#1A1D24] dark:text-white dark:placeholder:text-slate-400 dark:focus:border-[#082567] dark:focus:ring-2 dark:focus:ring-[#082567]/30 transition-all duration-150"
+            placeholder="••••••••"
+            value={formData.password}
+            onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+          />
+          <button
+            type="button"
+            onClick={() => setShowPassword((prev) => !prev)}
+            aria-label="Toggle password visibility"
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-[#082567] dark:text-slate-400 dark:hover:text-white transition-colors"
+          >
+            {showPassword ? (
+              <EyeOff className="h-4 w-4" aria-hidden="true" />
+            ) : (
+              <Eye className="h-4 w-4" aria-hidden="true" />
+            )}
+          </button>
+        </div>
       </div>
       {error && (
-        <div className="p-3 rounded-lg bg-[#C2417A]/10 border border-[#C2417A]/20 text-[#ff9aa8] text-sm">
+        <div className="p-3 rounded-xl bg-[#0E1117] border-2 border-rose-500 text-rose-300 text-sm font-medium">
           {error}
         </div>
       )}
       <button
         type="submit"
         disabled={isLoading}
-        className="w-full h-12 rounded-xl bg-gradient-to-r from-[#F2A33A] to-[#E08A3A] text-[#0b0b0b] text-[16px] font-semibold transition-all duration-150 hover:brightness-110 hover:-translate-y-1 active:translate-y-[2px] disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+        className="w-full h-12 rounded-full border-2 border-[#2EF2C9] bg-[#082567] text-[#F4F7FA] text-[15px] font-bold shadow-[4px_4px_0px_#2EF2C9] transition-all duration-150 hover:bg-[#0D348C] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_#2EF2C9] disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
       >
         {isLoading ? (
           <>
@@ -630,7 +721,7 @@ function LoginForm({
           type="button"
           onClick={() => onDemo("creator")}
           disabled={isLoading || demoLoading !== null}
-          className="w-full h-11 rounded-xl border border-white/14 bg-white/5 px-4 text-[14px] font-sans text-cream/75 transition-colors hover:bg-white/10 hover:border-white/30 hover:text-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/30 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+          className="w-full h-11 rounded-full border-2 border-[#2EF2C9] bg-[#0E1117] px-4 text-[13.5px] font-bold text-[#2EF2C9] transition-colors hover:bg-[#2EF2C9] hover:text-[#0E1117] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2EF2C9] disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
         >
           {demoLoading === "creator" ? "Signing in…" : "Use demo account — Creator"}
         </button>
@@ -638,7 +729,7 @@ function LoginForm({
           type="button"
           onClick={() => onDemo("freelancer")}
           disabled={isLoading || demoLoading !== null}
-          className="w-full h-11 rounded-xl border border-white/14 bg-white/5 px-4 text-[14px] font-sans text-cream/75 transition-colors hover:bg-white/10 hover:border-white/30 hover:text-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/30 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+          className="w-full h-11 rounded-full border-2 border-[#0E1117] bg-[#2EF2C9] px-4 text-[13.5px] font-bold text-[#0E1117] transition-all hover:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#082567] disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
         >
           {demoLoading === "freelancer"
             ? "Signing in…"
@@ -661,45 +752,70 @@ function SignupForm({
   role: SignupRole;
   setRole: (r: SignupRole) => void;
 }) {
+  const [showPassword, setShowPassword] = useState(false);
+  const [agreedTerms, setAgreedTerms] = useState(false);
+
+  const handleFormSubmit = (e: React.FormEvent) => {
+    if (!agreedTerms) {
+      e.preventDefault();
+      return;
+    }
+    onSubmit(e);
+  };
+
   return (
-    <form onSubmit={onSubmit} className="space-y-[16px] text-left">
+    <form onSubmit={handleFormSubmit} className="space-y-[16px] text-left">
       <div className="space-y-[6px]">
-        <label className="text-[13px] font-sans text-cream/70 leading-none">
+        <label className="text-[13px] font-semibold font-sans text-[#0F172A] dark:text-[#F4F7FA] leading-none">
           Full Name
         </label>
         <input
-          className="w-full h-12 rounded-xl px-4 border border-white/14 bg-white/6 text-cream text-[16px] placeholder-cream/50 focus:outline-none focus:border-[#F2A33A] focus:ring-2 focus:ring-[#F2A33A]/40 transition-all duration-150"
-          placeholder="John Doe"
+          className="w-full h-12 rounded-xl px-4 border border-[#CBD5E1] bg-white text-[#0F172A] text-[15px] placeholder:text-slate-400 focus:outline-none focus:border-[#082567] focus:ring-2 focus:ring-[#082567]/15 dark:border-[#2C303A] dark:bg-[#1A1D24] dark:text-white dark:placeholder:text-slate-400 dark:focus:border-[#082567] dark:focus:ring-2 dark:focus:ring-[#082567]/30 transition-all duration-150"
+          placeholder="Rohan Verma"
           value={formData.name}
           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
         />
       </div>
       <div className="space-y-[6px]">
-        <label className="text-[13px] font-sans text-cream/70 leading-none">
+        <label className="text-[13px] font-semibold font-sans text-[#0F172A] dark:text-[#F4F7FA] leading-none">
           Email Address
         </label>
         <input
           type="email"
-          className="w-full h-12 rounded-xl px-4 border border-white/14 bg-white/6 text-cream text-[16px] placeholder-cream/50 focus:outline-none focus:border-[#F2A33A] focus:ring-2 focus:ring-[#F2A33A]/40 transition-all duration-150"
+          className="w-full h-12 rounded-xl px-4 border border-[#CBD5E1] bg-white text-[#0F172A] text-[15px] placeholder:text-slate-400 focus:outline-none focus:border-[#082567] focus:ring-2 focus:ring-[#082567]/15 dark:border-[#2C303A] dark:bg-[#1A1D24] dark:text-white dark:placeholder:text-slate-400 dark:focus:border-[#082567] dark:focus:ring-2 dark:focus:ring-[#082567]/30 transition-all duration-150"
           placeholder="you@example.com"
           value={formData.email}
           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
         />
       </div>
       <div className="space-y-[6px]">
-        <label className="text-[13px] font-sans text-cream/70 leading-none">
+        <label className="text-[13px] font-semibold font-sans text-[#0F172A] dark:text-[#F4F7FA] leading-none">
           Password
         </label>
-        <input
-          type="password"
-          className="w-full h-12 rounded-xl px-4 border border-white/14 bg-white/6 text-cream text-[16px] placeholder-cream/50 focus:outline-none focus:border-[#F2A33A] focus:ring-2 focus:ring-[#F2A33A]/40 transition-all duration-150"
-          placeholder="••••••••"
-          value={formData.password}
-          onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-        />
+        <div className="relative">
+          <input
+            type={showPassword ? "text" : "password"}
+            className="w-full h-12 rounded-xl pl-4 pr-11 border border-[#CBD5E1] bg-white text-[#0F172A] text-[15px] placeholder:text-slate-400 focus:outline-none focus:border-[#082567] focus:ring-2 focus:ring-[#082567]/15 dark:border-[#2C303A] dark:bg-[#1A1D24] dark:text-white dark:placeholder:text-slate-400 dark:focus:border-[#082567] dark:focus:ring-2 dark:focus:ring-[#082567]/30 transition-all duration-150"
+            placeholder="••••••••"
+            value={formData.password}
+            onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+          />
+          <button
+            type="button"
+            onClick={() => setShowPassword((prev) => !prev)}
+            aria-label="Toggle password visibility"
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-[#082567] dark:text-slate-400 dark:hover:text-white transition-colors"
+          >
+            {showPassword ? (
+              <EyeOff className="h-4 w-4" aria-hidden="true" />
+            ) : (
+              <Eye className="h-4 w-4" aria-hidden="true" />
+            )}
+          </button>
+        </div>
       </div>
       <div className="space-y-[6px]">
-        <label id="role-label" className="text-[13px] font-sans text-cream/70 leading-none">
+        <label id="role-label" className="text-[13px] font-semibold font-sans text-[#0F172A] dark:text-[#F4F7FA] leading-none">
           Role
         </label>
         <div
@@ -710,6 +826,7 @@ function SignupForm({
           {ROLE_OPTIONS.map((opt) => {
             const selected = role === opt.value;
             const inputId = `role-${opt.value}`;
+            const isBrand = opt.value === "brand";
             return (
               <div key={opt.value} className="relative">
                 <input
@@ -724,21 +841,24 @@ function SignupForm({
                 <label
                   htmlFor={inputId}
                   aria-label={opt.label}
-                  className="relative flex min-h-[84px] cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border p-3 text-[15px] transition-all peer-focus-visible:outline-none peer-focus-visible:ring-2 peer-focus-visible:ring-[#F2A33A]"
+                  className="relative flex min-h-[84px] cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 p-3 text-[13.5px] font-bold transition-all peer-focus-visible:outline-none peer-focus-visible:ring-2 peer-focus-visible:ring-[#2EF2C9]"
                   style={{
-                    borderWidth: selected ? 2 : 1,
-                    borderColor: selected ? opt.borderColor : "rgba(255,255,255,0.10)",
-                    backgroundColor: selected ? opt.tintBg : "rgba(255,255,255,0.05)",
-                    color: selected ? "#F6F3EE" : "rgba(246,243,238,0.60)",
+                    backgroundColor: selected ? opt.tintBg : "#0E1117",
+                    borderColor: selected ? (isBrand ? "#2EF2C9" : "#0E1117") : "#2D3748",
+                    color: selected ? (isBrand ? "#F4F7FA" : "#0E1117") : "#F4F7FA",
+                    boxShadow: selected
+                      ? isBrand
+                        ? "3px 3px 0px #2EF2C9"
+                        : "3px 3px 0px #082567"
+                      : "none",
                   }}
                 >
                   <div
-                    className="flex h-7 w-7 items-center justify-center rounded-full"
+                    className="flex h-7 w-7 items-center justify-center rounded-full border-2"
                     style={{
-                      borderWidth: selected ? 0 : 1,
-                      borderColor: opt.borderColor,
-                      backgroundColor: selected ? opt.borderColor : opt.tintBg,
-                      color: selected ? "#0b0b0b" : opt.borderColor,
+                      backgroundColor: selected ? "#0E1117" : "#161B22",
+                      borderColor: selected ? (isBrand ? "#2EF2C9" : "#0E1117") : "#2D3748",
+                      color: selected ? "#2EF2C9" : "#9CA3AF",
                     }}
                   >
                     {ROLE_ICONS[opt.value]}
@@ -746,7 +866,7 @@ function SignupForm({
                   <span>{opt.label}</span>
                   {selected && (
                     <span
-                      className="absolute right-2 top-2 flex h-3 w-3 items-center justify-center rounded-full bg-[#0b0b0b] text-[10px] text-cream"
+                      className="absolute right-2 top-2 flex h-4 w-4 items-center justify-center rounded-full bg-[#0E1117] text-[10px] text-[#2EF2C9]"
                       aria-hidden="true"
                     >
                       ✓
@@ -759,11 +879,11 @@ function SignupForm({
         </div>
       </div>
       <div className="space-y-[6px]">
-        <label className="text-[13px] font-sans text-cream/70 leading-none">
+        <label className="text-[13px] font-semibold font-sans text-[#0F172A] dark:text-[#F4F7FA] leading-none">
           Display Name (optional)
         </label>
         <input
-          className="w-full h-12 rounded-xl px-4 border border-white/14 bg-white/6 text-cream text-[16px] placeholder-cream/50 focus:outline-none focus:border-[#F2A33A] focus:ring-2 focus:ring-[#F2A33A]/40 transition-all duration-150"
+          className="w-full h-12 rounded-xl px-4 border border-[#CBD5E1] bg-white text-[#0F172A] text-[15px] placeholder:text-slate-400 focus:outline-none focus:border-[#082567] focus:ring-2 focus:ring-[#082567]/15 dark:border-[#2C303A] dark:bg-[#1A1D24] dark:text-white dark:placeholder:text-slate-400 dark:focus:border-[#082567] dark:focus:ring-2 dark:focus:ring-[#082567]/30 transition-all duration-150"
           placeholder="yourname"
           value={formData.displayName}
           onChange={(e) =>
@@ -772,14 +892,39 @@ function SignupForm({
         />
       </div>
       {error && (
-        <div className="p-3 rounded-lg bg-[#C2417A]/10 border border-[#C2417A]/20 text-[#ff9aa8] text-sm">
+        <div className="p-3 rounded-xl bg-rose-50 border border-rose-300 text-rose-700 dark:bg-[#1A1D24] dark:border-rose-500 dark:text-rose-300 text-sm font-medium">
           {error}
         </div>
       )}
+      <label className="flex items-start gap-2.5 text-[13px] leading-snug text-slate-600 dark:text-slate-300 cursor-pointer select-none">
+        <input
+          type="checkbox"
+          required
+          checked={agreedTerms}
+          onChange={(e) => setAgreedTerms(e.target.checked)}
+          className="mt-0.5 h-4 w-4 shrink-0 rounded border border-[#CBD5E1] accent-[#082567] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#082567]/30 dark:border-[#2C303A]"
+        />
+        <span>
+          I agree to the{" "}
+          <Link
+            href="/terms"
+            className="font-semibold text-[#082567] underline underline-offset-2 hover:opacity-80 dark:text-[#2EF2C9]"
+          >
+            Terms &amp; Conditions
+          </Link>{" "}
+          and{" "}
+          <Link
+            href="/privacy"
+            className="font-semibold text-[#082567] underline underline-offset-2 hover:opacity-80 dark:text-[#2EF2C9]"
+          >
+            Privacy Policy
+          </Link>
+        </span>
+      </label>
       <button
         type="submit"
-        disabled={isLoading}
-        className="w-full h-12 rounded-xl bg-gradient-to-r from-[#F2A33A] to-[#E08A3A] text-[#0b0b0b] text-[16px] font-semibold transition-all duration-150 hover:brightness-110 hover:-translate-y-1 active:translate-y-[2px] disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+        disabled={isLoading || !agreedTerms}
+        className="w-full h-12 rounded-full border-2 border-[#2EF2C9] bg-[#082567] text-[#F4F7FA] text-[15px] font-bold shadow-[4px_4px_0px_#2EF2C9] transition-all duration-150 hover:bg-[#0D348C] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_#2EF2C9] disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
       >
         {isLoading ? (
           <>

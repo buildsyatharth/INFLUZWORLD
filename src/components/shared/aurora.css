@@ -48,9 +48,9 @@
   min-height: 100svh;
   overflow: hidden;
   background:
-    radial-gradient(circle at 50% -10%, rgb(var(--glow-indigo) / 0.28), transparent 48%),
-    linear-gradient(180deg, #080a1b 0%, #0e1230 52%, #070916 100%);
-  color: var(--cream);
+    radial-gradient(circle at 50% -10%, rgb(8 37 103 / 0.16), transparent 48%),
+    linear-gradient(180deg, #0E1117 0%, #161B22 52%, #0E1117 100%);
+  color: #F4F7FA;
 }
 
 .public-shell__content {
@@ -66,8 +66,8 @@
 .public-shell__footer {
   position: relative;
   z-index: 2;
-  border-top: 1px solid rgb(247 243 236 / 0.12);
-  background: rgb(5 7 20 / 0.72);
+  border-top: 2px solid #2D3748;
+  background: #0E1117;
   padding: 28px clamp(16px, 5vw, 64px);
   display: flex;
   align-items: center;

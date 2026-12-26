@@ -163,7 +163,7 @@ export function getFrontpageJournal(): FrontpageJournal[] {
   );
 }
 
-/** Three founders for the About strip. */
+/** Founders and leadership team for the About strip. */
 export function getFounders(): FrontpageFounder[] {
   return load(
     "founders.json",

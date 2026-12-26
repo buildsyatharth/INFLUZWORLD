@@ -648,7 +648,6 @@
   background: rgba(247, 243, 236, 0.03);
   min-height: 320px;
   transition: transform 400ms var(--home-ease), border-color 300ms var(--home-ease);
-  display: contents;
 }
 
 .home-root .fw-value-card > * {
@@ -1672,14 +1671,21 @@
 .home-root .fw-founders-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: clamp(24px, 4vw, 40px);
-  max-width: 900px;
+  gap: clamp(20px, 3vw, 32px);
+  max-width: 1200px;
   margin: 0 auto;
+  align-items: stretch;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 640px) {
   .home-root .fw-founders-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-root .fw-founders-grid {
+    grid-template-columns: repeat(4, 1fr);
   }
 }
 
@@ -1734,6 +1740,15 @@
   text-transform: uppercase;
   color: var(--saffron);
   margin: 4px 0 0 0;
+}
+
+.home-root .fw-founder-title {
+  font-family: var(--home-serif);
+  font-style: italic;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  color: rgba(247, 243, 236, 0.8);
+  margin: -8px 0 0 0;
 }
 
 .home-root .fw-founder-bio {

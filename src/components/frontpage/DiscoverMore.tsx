@@ -1,10 +1,17 @@
 "use client";
 
+import { useRef } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+import { gsap, useGSAP } from "@/lib/gsap";
 
 import { formatINRCompact } from "@/lib/format";
 import { getFrontpageCampaigns } from "@/lib/data";
+import {
+  VIEWPORT_ONCE,
+  staggerContainer,
+  staggerItem,
+} from "./motion";
 
 const NICHE_COLORS: Record<string, string> = {
   Textiles: "var(--saffron)",
@@ -50,22 +57,52 @@ const VALUE_CARDS = [
 
 export default function DiscoverMore() {
   const campaigns = getFrontpageCampaigns();
+  const reducedMotion = useReducedMotion() ?? false;
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useGSAP(
+    () => {
+      if (reducedMotion) return;
+
+      gsap.from(".gsap-discover-heading", {
+        y: 36,
+        opacity: 0,
+        duration: 0.75,
+        ease: "power3.out",
+        clearProps: "transform",
+        scrollTrigger: {
+          trigger: ".gsap-discover-heading",
+          start: "top 80%",
+          toggleActions: "play none none reverse",
+        },
+      });
+
+      gsap.from(".fw-value-card", {
+        y: 36,
+        opacity: 0,
+        duration: 0.8,
+        ease: "power3.out",
+        stagger: 0.12,
+        clearProps: "transform",
+        scrollTrigger: {
+          trigger: ".fw-value-grid",
+          start: "top 80%",
+          toggleActions: "play none none reverse",
+        },
+      });
+    },
+    { scope: sectionRef, dependencies: [reducedMotion] }
+  );
 
   return (
-    <motion.section
-      id="discover-more"
-      className="fw-discover"
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0, transition: { duration: 0.6 } }}
-      viewport={{ once: true }}
-    >
-      <div className="fw-section-head">
+    <section ref={sectionRef} id="discover-more" className="fw-discover">
+      <div className="fw-section-head gsap-discover-heading">
         <span className="fw-eyebrow">Discover more</span>
         <h2 className="fw-section-title">Built for how India creates</h2>
       </div>
 
       <div className="fw-value-grid">
-        {VALUE_CARDS.map((card, i) => (
+        {VALUE_CARDS.map((card) => (
           <article key={card.number} className="fw-value-card">
             <span
               className="fw-value-number"
@@ -79,14 +116,21 @@ export default function DiscoverMore() {
         ))}
       </div>
 
-      <div className="fw-campaign-grid">
+      <motion.div
+        className="fw-campaign-grid"
+        variants={reducedMotion ? undefined : staggerContainer}
+        initial={reducedMotion ? false : "hidden"}
+        whileInView="visible"
+        viewport={VIEWPORT_ONCE}
+      >
         {campaigns.map((campaign) => {
           const nicheColor = NICHE_COLORS[campaign.niche] || "var(--bronze)";
           const nicheGlow = NICHE_GLOWS[campaign.niche] || "var(--glow-indigo)";
           return (
-            <article
+            <motion.article
               key={campaign.id}
               className="fw-campaign-card"
+              variants={reducedMotion ? undefined : staggerItem}
               style={{
                 "--campaign-glow": nicheGlow,
                 borderTop: `3px solid ${nicheColor}`,
@@ -105,10 +149,10 @@ export default function DiscoverMore() {
                   {formatINRCompact(campaign.budgetInr)}
                 </p>
               </Link>
-            </article>
+            </motion.article>
           );
         })}
-      </div>
-    </motion.section>
+      </motion.div>
+    </section>
   );
 }

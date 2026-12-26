@@ -70,6 +70,7 @@ export const FrontpageFounderSchema = z.object({
   id: z.string().min(1),
   name: z.string().min(2),
   role: z.string().min(1),
+  title: z.string().min(1).optional(),
   initials: z.string().min(1).max(4),
   bio: z.string().min(1),
   avatarGradient: z.string().min(1),

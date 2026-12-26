@@ -1,13 +1,15 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { gsap, useGSAP } from "@/lib/gsap";
 import { useRouter, useSearchParams } from "next/navigation";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
 
 import { getJournalCover } from "@/lib/images";
 import { getFrontpageJournal } from "@/lib/data";
+import { REVEAL_EASE, VIEWPORT_ONCE } from "./motion";
 
 const CATEGORY_COLORS: Record<string, string> = {
   Brands: "var(--saffron)",
@@ -29,9 +31,17 @@ interface JournalCardProps {
   note: any;
   catColor: string;
   openNote: (note: any) => void;
+  index: number;
+  reducedMotion: boolean;
 }
 
-function JournalCard({ note, catColor, openNote }: JournalCardProps) {
+function JournalCard({
+  note,
+  catColor,
+  openNote,
+  index,
+  reducedMotion,
+}: JournalCardProps) {
   const [loaded, setLoaded] = useState(false);
   const imgRef = useRef<HTMLImageElement>(null);
 
@@ -46,9 +56,17 @@ function JournalCard({ note, catColor, openNote }: JournalCardProps) {
   const imageSrc = getJournalCover(note.category);
 
   return (
-    <article
+    <motion.article
       key={note.id}
       className="fw-journal-card"
+      initial={reducedMotion ? false : { opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={VIEWPORT_ONCE}
+      transition={{
+        duration: 0.5,
+        delay: reducedMotion ? 0 : Math.min(index * 0.06, 0.3),
+        ease: REVEAL_EASE,
+      }}
       style={{
         "--journal-glow": CATEGORY_GLOWS[note.category] ?? "var(--glow-indigo)",
       } as React.CSSProperties}
@@ -115,7 +133,7 @@ function JournalCard({ note, catColor, openNote }: JournalCardProps) {
           </svg>
         </button>
       </div>
-    </article>
+    </motion.article>
   );
 }
 
@@ -123,12 +141,33 @@ export default function Journal() {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  const reducedMotion = useReducedMotion() ?? false;
 
   const [filter, setFilter] = useState<typeof CATEGORIES[number]>("All");
   const [sheetOpen, setSheetOpen] = useState(false);
   const [currentNote, setCurrentNote] = useState<any>(null);
   const [allNotes, setAllNotes] = useState<any[]>([]);
   const backdropRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useGSAP(
+    () => {
+      if (reducedMotion) return;
+      gsap.from(".gsap-journal-heading", {
+        y: 36,
+        opacity: 0,
+        duration: 0.75,
+        ease: "power3.out",
+        clearProps: "transform",
+        scrollTrigger: {
+          trigger: ".gsap-journal-heading",
+          start: "top 80%",
+          toggleActions: "play none none reverse",
+        },
+      });
+    },
+    { scope: sectionRef, dependencies: [reducedMotion] }
+  );
 
   useEffect(() => {
     setAllNotes(getFrontpageJournal());
@@ -172,19 +211,19 @@ export default function Journal() {
   const nextNote = currentIndex < allNotes.length - 1 ? allNotes[currentIndex + 1] : null;
 
   return (
-    <motion.section
-      id="journal"
-      className="fw-journal fw-journal-cream"
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0, transition: { duration: 0.6 } }}
-      viewport={{ once: true }}
-    >
-      <div className="fw-journal-section-head">
+    <section ref={sectionRef} id="journal" className="fw-journal fw-journal-cream">
+      <div className="fw-journal-section-head gsap-journal-heading">
         <span className="fw-eyebrow">From the journal</span>
         <h2 className="fw-section-title">Notes for Indian creators &amp; brands</h2>
       </div>
 
-      <div className="fw-journal-filter">
+      <motion.div
+        className="fw-journal-filter"
+        initial={reducedMotion ? false : { opacity: 0, y: 12 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={VIEWPORT_ONCE}
+        transition={{ duration: 0.5, delay: reducedMotion ? 0 : 0.08, ease: REVEAL_EASE }}
+      >
         {CATEGORIES.map((cat) => (
           <button
             key={cat}
@@ -199,10 +238,10 @@ export default function Journal() {
             {cat}
           </button>
         ))}
-      </div>
+      </motion.div>
 
       <div className="fw-journal-grid">
-        {filteredNotes.map((note) => {
+        {filteredNotes.map((note, idx) => {
           const catColor = CATEGORY_COLORS[note.category] || "var(--saffron)";
           return (
             <JournalCard
@@ -210,6 +249,8 @@ export default function Journal() {
               note={note}
               catColor={catColor}
               openNote={openNote}
+              index={idx}
+              reducedMotion={reducedMotion}
             />
           );
         })}
@@ -287,6 +328,6 @@ export default function Journal() {
           )}
         </div>
       </div>
-    </motion.section>
+    </section>
   );
 }

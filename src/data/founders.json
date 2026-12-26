@@ -1,26 +1,38 @@
 [
   {
     "id": "fd_001",
-    "name": "Yatharth Dewangan",
-    "role": "CEO",
-    "initials": "YD",
-    "bio": "Formerly at a creator economy unicorn, building the infrastructure for India's micro-creator middle class.",
-    "avatarGradient": "linear-gradient(135deg, var(--indigo), rgba(14,18,48,0.6))"
+    "name": "Aaradhy Srivastava",
+    "role": "CTO",
+    "title": "CTO",
+    "initials": "AS",
+    "bio": "CTO",
+    "avatarGradient": "linear-gradient(135deg, #082567, #0E1117)"
   },
   {
     "id": "fd_002",
-    "name": "Aaradhy Shrivastava",
-    "role": "CTO",
-    "initials": "AS",
-    "bio": "Systems engineer who built escrow and payout rails at scale for Indian marketplaces.",
-    "avatarGradient": "linear-gradient(135deg, var(--emerald), rgba(14,18,48,0.6))"
+    "name": "Yatharth Devangan",
+    "role": "CEO",
+    "title": "CEO",
+    "initials": "YD",
+    "bio": "CEO",
+    "avatarGradient": "linear-gradient(135deg, #2EF2C9, #0E1117)"
+  },
+  {
+    "id": "fd_004",
+    "name": "Vatsal Shukla",
+    "role": "CMO",
+    "title": "CMO",
+    "initials": "VS",
+    "bio": "CMO",
+    "avatarGradient": "linear-gradient(135deg, #2EF2C9, #082567)"
   },
   {
     "id": "fd_003",
-    "name": "Vatsal Shukla",
+    "name": "Yug Garhwal",
     "role": "COO",
-    "initials": "VS",
-    "bio": "Operations lead with experience scaling D2C brands and creator networks across Tier-2 India.",
-    "avatarGradient": "linear-gradient(135deg, var(--saffron), rgba(14,18,48,0.6))"
+    "title": "COO",
+    "initials": "YG",
+    "bio": "COO",
+    "avatarGradient": "linear-gradient(135deg, #082567, #2EF2C9)"
   }
 ]

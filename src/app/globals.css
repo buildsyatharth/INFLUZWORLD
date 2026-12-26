@@ -1,32 +1,73 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+:root,
+[data-theme="dark"] {
+  /* Semantic dual-theme variables (Dark default) */
+  --iw-bg: #0E1117;
+  --iw-surface: #161B22;
+  --iw-surface-alt: #0E1117;
+  --iw-border: #2D3748;
+  --iw-shadow-neutral: #2D3748;
+  --iw-text: #FFFFFF;
+  --iw-body: #E6EDF3;
+  --iw-muted: #A8B3C2;
+  --iw-nav-bg: rgba(14, 17, 23, 0.9);
+  --iw-blue: #082567;
+  --iw-blue-hover: #0D348C;
+  --iw-mint: #2EF2C9;
+  --iw-mint-ink: #0E1117;
+  --iw-accent-text: #2EF2C9;
+  --role-accent: #2EF2C9;
+  --role-accent-ink: #0E1117;
+  --role-accent-text: #2EF2C9;
+  --iw-badge-bg: #161B22;
+  --iw-dashed: rgba(45, 55, 72, 0.95);
 
-:root {
-  --saffron: #F2A33A;
-  --terracotta: #C8553D;
-  --rose: #C2417A;
-  --teal: #1F8A8A;
-  --indigo: #3B4BA8;
-  --emerald: #2E9E6B;
-  --ink-indigo: #0e1230;
-  --ink-teal: #0a1c22;
-  --ink-plum: #170f1f;
-  --cream: #f7f3ec;
-  --bronze: #b08968;
+  /* Existing design system tokens */
+  --bg-base: var(--iw-bg);
+  --surface-card: var(--iw-surface);
+  --surface-border: var(--iw-border);
+  --text-primary: var(--iw-text);
+  --text-muted: var(--iw-muted);
+  --accent-blue: var(--iw-blue);
+  --accent-blue-hover: var(--iw-blue-hover);
+  --accent-mint: var(--iw-mint);
 
-  /* Cinematic glow palette: RGB triplets keep colour utilities composable. */
-  --glow-saffron: 242 163 58;
-  --glow-rose: 194 65 122;
-  --glow-teal: 31 138 138;
-  --glow-indigo: 59 75 168;
-  --glow-emerald: 46 158 107;
-  --glow-terracotta: 200 85 61;
+  --background: var(--iw-bg);
+  --foreground: var(--iw-text);
 
-  /* Effect depths and shared motion vocabulary. */
+  --alabaster: var(--iw-text);
+  --half-baked: var(--iw-mint);
+  --hoki: var(--iw-muted);
+  --crayola: var(--iw-blue);
+  --classic-rose: var(--iw-mint);
+  --deep-slate: var(--iw-bg);
+
+  --saffron: var(--iw-blue);
+  --terracotta: var(--iw-mint);
+  --rose: var(--iw-mint);
+  --teal: var(--iw-mint);
+  --indigo: var(--iw-blue);
+  --emerald: var(--iw-mint);
+  --ink-indigo: var(--iw-bg);
+  --ink-teal: var(--iw-bg);
+  --ink-plum: var(--iw-surface);
+  --cream: var(--iw-text);
+  --bronze: var(--iw-muted);
+
+  --glow-alabaster: 244 247 250;
+  --glow-half-baked: 46 242 201;
+  --glow-hoki: 156 163 175;
+  --glow-crayola: 8 37 103;
+  --glow-classic-rose: 46 242 201;
+  --glow-saffron: 8 37 103;
+  --glow-rose: 46 242 201;
+  --glow-teal: 46 242 201;
+  --glow-indigo: 8 37 103;
+  --glow-emerald: 46 242 201;
+  --glow-terracotta: 8 37 103;
+
   --glow-soft: 16px;
   --glow-medium: 34px;
   --glow-strong: 72px;
@@ -35,9 +76,47 @@
   --motion-marquee-duration: 38s;
   --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* Readable dark glass over photography and coloured light fields. */
-  --surface-glass: rgb(10 12 30 / 0.58);
-  --surface-glass-strong: rgb(8 10 24 / 0.78);
+  --surface-glass: rgb(22 27 34 / 0.78);
+  --surface-glass-strong: rgb(22 27 34 / 0.94);
+}
+
+[data-theme="light"] {
+  --iw-bg: #FAF5E9;
+  --iw-surface: #FFFFFF;
+  --iw-surface-alt: #F3ECDC;
+  --iw-border: #111111;
+  --iw-shadow-neutral: #111111;
+  --iw-text: #0E1117;
+  --iw-body: #1F2937;
+  --iw-muted: #4B5563;
+  --iw-nav-bg: rgba(250, 245, 233, 0.92);
+  --iw-blue: #082567;
+  --iw-blue-hover: #0D348C;
+  --iw-mint: #2EF2C9;
+  --iw-mint-ink: #0E1117;
+  --iw-accent-text: #082567;
+  --role-accent: #2EF2C9;
+  --role-accent-ink: #0E1117;
+  --role-accent-text: #082567;
+  --iw-badge-bg: #FFFFFF;
+  --iw-dashed: rgba(17, 17, 17, 0.18);
+
+  --bg-base: var(--iw-bg);
+  --surface-card: var(--iw-surface);
+  --surface-border: var(--iw-border);
+  --text-primary: var(--iw-text);
+  --text-muted: var(--iw-muted);
+  --background: var(--iw-bg);
+  --foreground: var(--iw-text);
+  --ink-indigo: var(--iw-bg);
+  --ink-teal: var(--iw-bg);
+  --ink-plum: var(--iw-surface);
+  --cream: var(--iw-text);
+  --teal: #0B7A66;
+  --emerald: #0B7A66;
+  --rose: #082567;
+  --saffron: #082567;
+  --terracotta: #082567;
 }
 
 @theme inline {
@@ -46,17 +125,29 @@
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 
-  /* Influzworld design tokens */
-  --color-charcoal: #0b0b0b;
-  --color-surface: #141414;
-  --color-cream: #f7f3ec;
-  --color-bronze: #b08968;
-  --color-bronze-hover: #a37653;
-  --color-text-muted: rgba(247, 243, 236, 0.7);
-  --color-border-hairline: rgba(247, 243, 236, 0.12);
-  --header-h: 72px;
+  --color-charcoal: #0E1117;
+  --color-surface: #161B22;
+  --color-border-crisp: #2D3748;
+  --color-cream: #F4F7FA;
+  --color-bronze: #9CA3AF;
+  --color-bronze-hover: #2EF2C9;
+  --color-text-muted: #9CA3AF;
+  --color-border-hairline: #2D3748;
+  --color-electric-blue: #082567;
+  --color-electric-blue-hover: #0D348C;
+  --color-mint: #2EF2C9;
+  --header-h: 74px;
 
-  /* Palette color tokens */
+  --color-alabaster: var(--alabaster);
+  --color-half-baked: var(--half-baked);
+  --color-hoki: var(--hoki);
+  --color-crayola: var(--crayola);
+  --color-classic-rose: var(--classic-rose);
+  --color-deep-slate: var(--deep-slate);
+
+  --color-bg-base: var(--bg-base);
+  --color-surface-border: var(--surface-border);
+  --color-text-primary: var(--text-primary);
   --color-saffron: var(--saffron);
   --color-terracotta: var(--terracotta);
   --color-rose: var(--rose);
@@ -67,7 +158,6 @@
   --color-ink-teal: var(--ink-teal);
   --color-ink-plum: var(--ink-plum);
 
-  /* Neon glow aliases (use with Tailwind opacity modifiers). */
   --color-glow-saffron: rgb(var(--glow-saffron) / <alpha-value>);
   --color-glow-rose: rgb(var(--glow-rose) / <alpha-value>);
   --color-glow-teal: rgb(var(--glow-teal) / <alpha-value>);
@@ -76,27 +166,182 @@
   --color-surface-glass: var(--surface-glass);
   --color-surface-glass-strong: var(--surface-glass-strong);
 
-  /* Dashboard palette */
-  --color-sapphire: #4f46e5;
-  --color-sapphire-400: #818cf8;
-  --color-sapphire-500: #6366f1;
-  --color-sapphire-600: #4f46e5;
-  --color-sapphire-700: #4338ca;
-  --color-alabaster: #f6f3ee;
+  --color-sapphire: #082567;
+  --color-sapphire-400: #4D94FF;
+  --color-sapphire-500: #0D348C;
+  --color-sapphire-600: #082567;
+  --color-sapphire-700: #0052CC;
 
   --font-display: var(--font-geist-sans);
   --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+body {
+  background-color: var(--iw-bg);
+  color: var(--iw-text);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Smooth radial View Transitions wipe for Dark / Light mode toggle */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+/* Role-scoped dashboard theme — inherits exact landing page --iw-* background/surfaces */
+[data-role-theme="creator"],
+[data-theme="creator"],
+[data-role-theme="freelancer"],
+[data-theme="freelancer"],
+[data-role-theme="brand"] {
+  --dash-canvas: var(--iw-bg);
+  --dash-surface: var(--iw-surface);
+  --dash-sidebar: var(--iw-surface);
+  --dash-surface-subtle: var(--iw-surface-alt);
+  --dash-border: rgba(8, 37, 103, 0.20);
+  --dash-divider-sapphire: rgba(8, 37, 103, 0.15);
+  --dash-ink: #082567;
+  --dash-body: var(--iw-body);
+  --dash-muted: var(--iw-muted);
+  --dash-header-bg: var(--iw-nav-bg);
+  --dash-font: var(--font-jakarta), var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.dark [data-role-theme="creator"],
+.dark [data-theme="creator"],
+.dark [data-role-theme="freelancer"],
+.dark [data-theme="freelancer"],
+.dark [data-role-theme="brand"] {
+  --dash-canvas: var(--iw-bg);
+  --dash-surface: var(--iw-surface);
+  --dash-sidebar: var(--iw-surface);
+  --dash-surface-subtle: var(--iw-surface-alt);
+  --dash-border: rgba(8, 37, 103, 0.40);
+  --dash-divider-sapphire: rgba(8, 37, 103, 0.35);
+  --dash-ink: #FFFFFF;
+  --dash-body: var(--iw-body);
+  --dash-muted: var(--iw-muted);
+  --dash-header-bg: var(--iw-nav-bg);
+}
+
+/* Creator role accent — Deep Vibrant Pink (#DB2777 / #BE185D) */
+[data-role-theme="creator"],
+[data-theme="creator"] {
+  --dash-accent: #DB2777;
+  --dash-accent-hover: #BE185D;
+  --dash-accent-soft: #FCE7F3;
+  --dash-accent-border: #DB2777;
+  --accent-border: #DB2777;
+  --accent-border-strong: #BE185D;
+  --accent-glow: rgba(219, 39, 119, 0.42);
+  --dash-accent-ink: #FFFFFF;
+  --role-accent: #DB2777;
+  --role-accent-ink: #FFFFFF;
+  --role-accent-text: #DB2777;
+}
+
+.dark [data-role-theme="creator"],
+.dark [data-theme="creator"] {
+  --dash-accent: #DB2777;
+  --dash-accent-hover: #BE185D;
+  --dash-accent-soft: rgba(219, 39, 119, 0.20);
+  --dash-accent-border: #DB2777;
+  --accent-border: #DB2777;
+  --accent-border-strong: #BE185D;
+  --accent-glow: rgba(219, 39, 119, 0.42);
+}
+
+/* Freelancer role accent — Deep Vibrant Orange (#EA580C / #C2410C) */
+[data-role-theme="freelancer"],
+[data-theme="freelancer"] {
+  --dash-accent: #EA580C;
+  --dash-accent-hover: #C2410C;
+  --dash-accent-soft: #FFEDD5;
+  --dash-accent-border: #EA580C;
+  --accent-border: #EA580C;
+  --accent-border-strong: #C2410C;
+  --accent-glow: rgba(234, 88, 12, 0.42);
+  --dash-accent-ink: #FFFFFF;
+  --role-accent: #EA580C;
+  --role-accent-ink: #FFFFFF;
+  --role-accent-text: #EA580C;
+}
+
+.dark [data-role-theme="freelancer"],
+.dark [data-theme="freelancer"] {
+  --dash-accent: #EA580C;
+  --dash-accent-hover: #C2410C;
+  --dash-accent-soft: rgba(234, 88, 12, 0.20);
+  --dash-accent-border: #EA580C;
+  --accent-border: #EA580C;
+  --accent-border-strong: #C2410C;
+  --accent-glow: rgba(234, 88, 12, 0.42);
+}
+
+[data-role-theme="brand"] {
+  --dash-accent: #082567;
+  --dash-accent-hover: #0D348C;
+  --dash-accent-soft: #EFF6FF;
+  --dash-accent-border: #082567;
+  --accent-border: #082567;
+  --accent-border-strong: #061B4D;
+  --accent-glow: rgba(8, 37, 103, 0.34);
+  --dash-accent-ink: #FFFFFF;
+  --role-accent: #082567;
+  --role-accent-ink: #FFFFFF;
+  --role-accent-text: #082567;
+}
+
+.dark [data-role-theme="brand"] {
+  --dash-accent: #132B66;
+  --dash-accent-hover: #1E3A8A;
+  --dash-accent-soft: rgba(19, 43, 102, 0.5);
+  --dash-accent-border: #2563EB;
+  --accent-border: #2563EB;
+  --accent-border-strong: #1D4ED8;
+  --accent-glow: rgba(37, 99, 235, 0.38);
+}
+
+.dash-editorial {
+  font-family: var(--dash-font, var(--font-geist-sans), sans-serif);
+  background-color: var(--iw-bg);
+  color: var(--iw-body);
+}
+
+.dash-card {
+  background-color: var(--iw-surface);
+  border: 2px solid var(--dash-border, rgba(8, 37, 103, 0.20));
+  border-radius: 1rem;
+  box-shadow: 0 2px 0 0 var(--dash-divider-sapphire, rgba(8, 37, 103, 0.15));
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms ease-out,
+    box-shadow 180ms ease-out;
+}
+
+.dash-card-interactive {
+  cursor: pointer;
+}
+
+.dash-card-interactive:hover {
+  transform: translate(-2px, -6px) scale(1.015);
+  border-color: var(--accent-border, #082567);
+  box-shadow:
+    4px 4px 0 0 var(--accent-border-strong, #082567),
+    0 14px 30px -10px var(--accent-glow, rgba(8, 37, 103, 0.3));
+}
+
+.dash-card-interactive:active {
+  transform: translate(0, 0) scale(0.985);
+  border-color: var(--accent-border-strong, #082567);
+  box-shadow: 1px 1px 0 0 var(--accent-border-strong, #082567);
 }

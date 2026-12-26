@@ -1,7 +1,8 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useReducedMotion } from "framer-motion";
+import { gsap, useGSAP } from "@/lib/gsap";
 
 import { getFrontpageCreators, getFrontpageEditors } from "@/lib/data";
 
@@ -24,13 +25,49 @@ const ROLE_GLOWS: Record<string, string> = {
 const CARD_COUNTS = { mobile: 1, tablet: 2, desktop: 3 };
 
 export default function CreatorsEditors() {
+  const reducedMotion = useReducedMotion() ?? false;
   const [tab, setTab] = useState<"creators" | "freelancers">("creators");
   const [scrollLeft, setScrollLeft] = useState(0);
   const [activeIndex, setActiveIndex] = useState(0);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [selectedPerson, setSelectedPerson] = useState<any>(null);
   const rowRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
   const dotsContainerRef = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      if (reducedMotion) return;
+
+      gsap.from(".gsap-ce-heading", {
+        y: 36,
+        opacity: 0,
+        duration: 0.75,
+        ease: "power3.out",
+        clearProps: "transform",
+        scrollTrigger: {
+          trigger: ".gsap-ce-heading",
+          start: "top 80%",
+          toggleActions: "play none none reverse",
+        },
+      });
+
+      gsap.from(".fw-talent-card", {
+        y: 34,
+        opacity: 0,
+        duration: 0.75,
+        ease: "power3.out",
+        stagger: 0.08,
+        clearProps: "transform",
+        scrollTrigger: {
+          trigger: ".fw-ce-wrap",
+          start: "top 80%",
+          toggleActions: "play none none reverse",
+        },
+      });
+    },
+    { scope: sectionRef, dependencies: [reducedMotion] }
+  );
 
   const items = tab === "creators" ? getFrontpageCreators() : getFrontpageEditors();
 
@@ -170,15 +207,13 @@ export default function CreatorsEditors() {
   });
 
   return (
-    <motion.section
+    <section
+      ref={sectionRef}
       id={tab === "creators" ? "creators" : "freelancers"}
       className="fw-creators-editors"
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0, transition: { duration: 0.6 } }}
-      viewport={{ once: true }}
     >
       <div className="mx-auto max-w-[1200px] px-6">
-        <div className="fw-ce-section-head">
+        <div className="fw-ce-section-head gsap-ce-heading">
           <span className="fw-eyebrow">{tab === "creators" ? "Creators" : "Freelancers"}</span>
           <h2 className="fw-section-title">
             {tab === "creators" ? "Creators & editors" : "Vetted editors"}
@@ -232,16 +267,16 @@ export default function CreatorsEditors() {
           </button>
         </div>
 
-      <div className="fw-ce-dots">
-        {Array.from({ length: totalPages }).map((_, i) => (
-          <button
-            key={i}
-            className="fw-ce-dot"
-            aria-current={i === activeIndex ? "true" : undefined}
-            onClick={() => goToPage(i)}
-          />
-        ))}
-      </div>
+        <div className="fw-ce-dots">
+          {Array.from({ length: totalPages }).map((_, i) => (
+            <button
+              key={i}
+              className="fw-ce-dot"
+              aria-current={i === activeIndex ? "true" : undefined}
+              onClick={() => goToPage(i)}
+            />
+          ))}
+        </div>
       </div>
 
       {/* Dialog */}
@@ -299,6 +334,6 @@ export default function CreatorsEditors() {
           )}
         </div>
       </div>
-    </motion.section>
+    </section>
   );
 }

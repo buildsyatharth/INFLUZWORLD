@@ -3,12 +3,12 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
+import { gsap, useGSAP } from "@/lib/gsap";
 
 import { IMAGES } from "@/lib/images";
+import RotatingWord from "@/components/home/RotatingWord";
 
-const ROTATE_INTERVAL_MS = 3200;
 const PAUSE_STORAGE_KEY = "influzworld:hero-paused";
-const ACCENT_WORDS = ["Speed", "Craft", "Clarity", "Trust"];
 
 export default function FrontpageHero() {
   const reducedMotion = useSyncExternalStore(
@@ -39,24 +39,29 @@ export default function FrontpageHero() {
       return false;
     }
   });
-  const [accentIndex, setAccentIndex] = useState(0);
   const [posterFailed, setPosterFailed] = useState(false);
-  
-    const posterRef = useRef<HTMLImageElement | null>(null);
+
+  const posterRef = useRef<HTMLImageElement | null>(null);
   const heroRef = useRef<HTMLDivElement | null>(null);
   const rafRef = useRef<number | null>(null);
   const pointerRef = useRef({ x: 0, y: 0 });
 
   const effectivePaused = manualPaused || reducedMotion || hidden || hovered;
 
-  useEffect(() => {
-    if (effectivePaused || ACCENT_WORDS.length < 2) return;
-    const t = setInterval(
-      () => setAccentIndex((i) => (i + 1) % ACCENT_WORDS.length),
-      ROTATE_INTERVAL_MS
-    );
-    return () => clearInterval(t);
-  }, [effectivePaused]);
+  useGSAP(
+    () => {
+      if (reducedMotion) return;
+      gsap.from(".gsap-hero-reveal", {
+        y: 50,
+        opacity: 0,
+        duration: 0.9,
+        ease: "power3.out",
+        stagger: 0.12,
+        clearProps: "transform",
+      });
+    },
+    { scope: heroRef, dependencies: [reducedMotion] }
+  );
 
   useEffect(() => {
     const img = posterRef.current;
@@ -148,6 +153,12 @@ export default function FrontpageHero() {
                     )}
         </div>
         <div className="fw-hero-overlay" aria-hidden="true" />
+        <div className="fw-hero-aurora" aria-hidden="true" />
+        <div className="pointer-events-none absolute inset-0 z-[3] overflow-hidden" aria-hidden="true">
+          <div className="absolute -left-24 top-1/5 h-[420px] w-[420px] rounded-full bg-[#7973D3]/20 blur-[120px] md:h-[520px] md:w-[520px]" />
+          <div className="absolute right-0 top-1/4 h-[380px] w-[380px] rounded-full bg-[#F2C8F7]/15 blur-[130px] md:h-[460px] md:w-[460px]" />
+          <div className="absolute -bottom-24 left-1/3 h-[340px] w-[340px] rounded-full bg-[#8CC6C5]/15 blur-[120px] md:h-[420px] md:w-[420px]" />
+        </div>
         <div
           className="fw-hero-grain"
           aria-hidden="true"
@@ -155,69 +166,62 @@ export default function FrontpageHero() {
         />
       </div>
 
-      <motion.div
-        className="fw-hero-content"
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, ease: "easeOut" }}
-      >
-        <span className="fw-hero-eyebrow">Meet the makers</span>
-        <h1 className="fw-hero-headline" id="hero-heading">
-          MEET
-          <span className="fw-hero-accent-wrap" aria-live="polite">
-            {ACCENT_WORDS.map((word, i) => (
-              <span
-                              key={word}
-                              className={`fw-hero-accent fw-hero-accent-gradient${i === accentIndex ? " fw-hero-accent--show" : " fw-hero-accent--hide"}`}
-                              aria-hidden={i !== accentIndex}
-                            >
-                {word}
-              </span>
-            ))}
+      <div className="fw-hero-content lg:items-start lg:text-left">
+        <span className="fw-hero-eyebrow gsap-hero-reveal">Meet the makers</span>
+        <h1 className="fw-hero-headline gsap-hero-reveal" id="hero-heading">
+          <span className="inline-block">MEET</span>
+          <span className="fw-hero-accent-wrap">
+            <RotatingWord
+              paused={effectivePaused}
+              className="text-[length:inherit]"
+            />
           </span>
         </h1>
 
-        <p className="fw-hero-subcopy">
-          India's marketplace connecting creators, vetted editors and brands:
+        <p className="fw-hero-subcopy gsap-hero-reveal">
+          India&apos;s marketplace connecting creators, vetted editors and brands:
           48-hour managed edits, escrow-backed payouts and GST/TDS-compliant
           invoicing at every step.
         </p>
 
-        <motion.a
-          href="/auth"
-          className="fw-hero-join"
-          whileHover={reducedMotion ? undefined : { scale: 1.05 }}
-          whileTap={reducedMotion ? undefined : { scale: 0.98 }}
-        >
-          <span>Join Influzworld</span>
-          <motion.span
-            whileHover={{ x: 4 }}
-            transition={{ type: "spring", stiffness: 300, damping: 30 }}
+        <div className="fw-cta-beam-wrap gsap-hero-reveal">
+          <span className="fw-cta-beam-ring" aria-hidden="true" />
+          <motion.a
+            href="/auth"
+            className="fw-hero-join"
+            whileHover={reducedMotion ? undefined : { scale: 1.03 }}
+            whileTap={reducedMotion ? undefined : { scale: 0.98 }}
           >
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
+            <span>Join Influzworld</span>
+            <motion.span
+              whileHover={{ x: 4 }}
+              transition={{ type: "spring", stiffness: 300, damping: 30 }}
             >
-              <path d="M5 12h14" />
-              <path d="M12 5l7 7-7 7" />
-            </svg>
-          </motion.span>
-        </motion.a>
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14" />
+                <path d="M12 5l7 7-7 7" />
+              </svg>
+            </motion.span>
+          </motion.a>
+        </div>
 
-        <a href="/campaigns" className="fw-hero-discover">
+        <a href="/campaigns" className="fw-hero-discover gsap-hero-reveal">
           Discover briefs
         </a>
 
         <button
           type="button"
-          className="fw-hero-scroll"
+          className="fw-hero-scroll gsap-hero-reveal"
           aria-label="Scroll to next section"
         >
           Scroll
@@ -235,7 +239,7 @@ export default function FrontpageHero() {
             <path d="M12 19V5M5 12l7 7 7-7" />
           </svg>
         </button>
-      </motion.div>
+      </div>
 
       <button
         type="button"
